@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ttr_europe",
+    "title": "Ticket to Ride. Европа",
+    "file": "games_rules/ticket to ride/ticket_to_ride_europe_rules.pdf",
+    "sha256": "fb82d28d3fd9ff31b0a268da2d1d24360b35860bb0c1cc46d104f48942fb2c24",
+    "pages": 4,
+    "excluded_pages": []
+  },
+  {
+    "id": "ttr_usa",
+    "title": "Ticket to Ride. США",
+    "file": "games_rules/ticket to ride/ticket_to_ride_usa_rules_2016_web_2017.pdf",
+    "sha256": "cc61d60b2662c2ccc63b59921a89b048830966e5bb6360044b04c5f516cdd5c4",
+    "pages": 2,
+    "excluded_pages": []
+  },
+  {
+    "id": "ttr_amsterdam",
+    "title": "Ticket to Ride. Амстердам",
+    "file": "games_rules/ticket to ride/ticket_to_ride_amsterdam_rules.pdf",
+    "sha256": "bf36ddf6b6b0a961df68f16d783ebf2ff3259b886988be6dc9de064878cf657b",
+    "pages": 2,
+    "excluded_pages": []
+  },
+  {
+    "id": "ttr_netherlands",
+    "title": "Ticket to Ride. Нидерланды",
+    "file": "games_rules/ticket to ride/ticket_to_ride_netherlands_rules.pdf",
+    "sha256": "a2db1e5b5fed190e89ac62b4c6b8d7f4206411e9249ce60db917240f3e38d80f",
+    "pages": 4,
+    "excluded_pages": [
+      4
+    ]
+  }
+]
