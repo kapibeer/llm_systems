@@ -1,11 +1,11 @@
-"""Слепая разметка и сравнение M01 на фиксированных 30 + 20 ответах baseline."""
+"""Сравнение M01 с ручной оценкой агента или с разметкой 30 + 20 примеров baseline."""
 
 import argparse
 import json
 from pathlib import Path
 
 from evaluation.judge import PARTS, select
-from evaluation.report import report_data, write_report
+from evaluation.report import read_grades, report_data, write_report
 
 
 def form(data, run):
@@ -15,6 +15,36 @@ def form(data, run):
     data["rows"] = select(data, sorted(ids))
     data["review"] = {"key": "human-calibration-v1"}
     return write_report(data, run.with_name(run.stem + "-calibration-ratings.json"))
+
+
+def agent_agreement(data, human_path, judge_path, ids=None):
+    """Только реальные пары M01. Автоматические нули не повышают согласие."""
+    human = json.loads(human_path.read_text())
+    if (human.get("review") or {}).get("key") != "agent-human-v1":
+        raise ValueError("Нужны оценки человека из формы агента")
+    human_grades = read_grades(data, human_path)
+    judge_grades = read_grades(data, judge_path)
+    keys = sorted(judge_grades if ids is None else ids)
+    pairs = {}
+    for key in keys:
+        a = human_grades.get(key, {}).get("M01")
+        b = judge_grades.get(key, {}).get("M01")
+        if a is None or b is None:
+            raise ValueError(f"Нет пары оценок M01 для {key}")
+        pairs[key] = (a, b)
+    if not pairs:
+        raise ValueError("Нет пар оценок M01")
+    diff = [k for k, (a, b) in pairs.items() if a != b]
+    errors = sum(a == 0 for a, b in pairs.values())
+    caught = sum(a == b == 0 for a, b in pairs.values())
+    return {
+        "n": len(pairs),
+        "matches": len(pairs) - len(diff),
+        "agreement": (len(pairs) - len(diff)) / len(pairs),
+        "human_errors": errors,
+        "error_recall": caught / errors if errors else None,
+        "disagreements": diff,
+    }
 
 
 def compare(data, human, judge, split):
@@ -51,9 +81,20 @@ if __name__ == "__main__":
     parser.add_argument("--human", type=Path)
     parser.add_argument("--judge", type=Path)
     parser.add_argument("--split", choices=PARTS, default="tune")
+    parser.add_argument("--current-rubric", action="store_true")
     args = parser.parse_args()
-    source = report_data(args.run)
-    if args.human and args.judge:
+    source = report_data(args.run, current_rubric=args.current_rubric)
+    if (
+        args.human
+        and args.judge
+        and (json.loads(args.human.read_text()).get("review") or {}).get("key") == "agent-human-v1"
+    ):
+        print(
+            json.dumps(
+                agent_agreement(source, args.human, args.judge), ensure_ascii=False, indent=2
+            )
+        )
+    elif args.human and args.judge:
         print(
             json.dumps(
                 compare(

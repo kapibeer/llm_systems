@@ -1,0 +1,59 @@
+{
+  "dune": {
+    "title": "Дюна: Империя",
+    "emoji": "🏜️",
+    "editions": {
+      "imperium": {
+        "title": "Дюна: Империя",
+        "aliases": ["обычная Дюна", "обычная Империя", "базовая Дюна", "базовая Империя"],
+        "short_aliases": ["Империя", "обычная", "оригинал", "базовая", "классическая", "оригинальная"]
+      },
+      "uprising": {"title": "Дюна: Империя. Восстание", "aliases": ["Восстание"]}
+    },
+    "expansions": {
+      "rise_of_ix": {"title": "Расцвет иксианцев", "component_prefix": "dune_ix"},
+      "immortality": {"title": "Бессмертие"},
+      "bloodlines": {"title": "Кровные узы"}
+    },
+    "symbol_aliases": {"удаление карты интриги": "Сброс карты интриги", "удаление интриги": "Сброс карты интриги"},
+    "document_aliases": {
+      "Дюна: Империя — правила": "imperium",
+      "Дюна: Империя — справочник ячеек": "imperium_reference",
+      "Дюна: Империя. Восстание — правила": "uprising",
+      "Дюна: Империя. Восстание — справочник ячеек": "uprising_reference",
+      "Дюна: Империя — Кровные узы": "bloodlines",
+      "Дюна: Империя — Расцвет иксианцев": "rise_of_ix"
+    }
+  },
+  "inis": {
+    "title": "Иниш",
+    "emoji": "☘️",
+    "editions": {"inis": {"title": "Иниш"}},
+    "expansions": {
+      "inis_nemed": {"title": "Немед"},
+      "inis_seasons": {"title": "Сезоны"}
+    }
+  },
+  "ticket_to_ride": {
+    "title": "Ticket to Ride",
+    "emoji": "🚂",
+    "editions": {
+      "ttr_europe": {"title": "Ticket to Ride: Европа", "aliases": ["Европа"], "component_prefix": "ttr_europe"},
+      "ttr_usa": {"title": "Ticket to Ride: США", "aliases": ["США"], "component_prefix": "ttr_usa"},
+      "ttr_amsterdam": {"title": "Ticket to Ride: Амстердам", "aliases": ["Амстердам"], "component_prefix": "ttr_amsterdam"},
+      "ttr_netherlands": {"title": "Ticket to Ride: Нидерланды", "aliases": ["Нидерланды"], "component_prefix": "ttr_netherlands"}
+    }
+  },
+  "adventure_road": {
+    "title": "Дорога приключений",
+    "emoji": "🧭",
+    "editions": {
+      "adventure_road": {"title": "Дорога приключений", "short_aliases": ["обычная", "базовая", "оригинал"]},
+      "adventure_road_origins": {"title": "Дорога приключений: Истоки", "aliases": ["Истоки"], "component_prefix": "adventure_road_origins"},
+      "adventure_road_stormlight_archive": {"title": "Дорога приключений: Архив Буресвета", "aliases": ["Архив Буресвета"], "component_prefix": "adventure_road_stormlight_archive"}
+    },
+    "expansions": {
+      "adventure_road_name_of_the_wind": {"title": "Имя ветра", "editions": ["adventure_road"]}
+    }
+  }
+}

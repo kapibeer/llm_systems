@@ -1028,5 +1028,15 @@
     "status": "pending",
     "notes": "",
     "image_source_id": "ttr_europe.02.06"
+  },
+  {
+    "id": "ttr_europe:route:москва_смоленск",
+    "kind": "route",
+    "name": "Москва — Смоленск",
+    "appearance": "Два оранжевых звена между Москвой и Смоленском.",
+    "meaning": "Обычный цветной перегон на карте Европы.",
+    "source_ids": [
+      "ttr_europe.03.02"
+    ]
   }
 ]

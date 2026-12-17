@@ -41,7 +41,7 @@ class Question:
 class PhotoReading(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    action: Literal["inspect", "clarify"]
+    action: Literal["inspect", "clarify", "refuse"]
     kind: Literal["card", "board", "symbol", "other"] = "other"
     targets: list[str] = Field(default_factory=list, max_length=30)
     selected: bool = False

@@ -9,15 +9,16 @@ from evaluation import judge
 from evaluation.calibrate import compare, form
 from evaluation.judge import PARTS, evaluate, messages, reference_pages, select
 from evaluation.report import report_data, source_score
-from infrastructure.clients.polza import Call
-from infrastructure.config.settings import ROOT
-
-RUNS = ROOT / "evaluation" / "runs"
+from evaluation.submission import RUNS
+from infrastructure.clients.models import Call
 
 
 def test_judge_cli_writes_metrics_json(tmp_path, monkeypatch, capsys):
     class Stub:
         def __init__(self, settings):
+            assert settings.chat_model == "gpt-5.4"
+            assert settings.reasoning_effort == "none"
+            assert settings.polza_api_key is None
             self.settings = settings
             self.calls = []
 
@@ -27,25 +28,25 @@ def test_judge_cli_writes_metrics_json(tmp_path, monkeypatch, capsys):
         async def close(self):
             pass
 
-    monkeypatch.setattr(judge, "PolzaClient", Stub)
-    monkeypatch.setattr(judge.Settings, "load", lambda: judge.Settings(api_key="test"))
+    monkeypatch.setattr(judge, "ModelClient", Stub)
+    monkeypatch.setattr(judge.Settings, "load", lambda: judge.Settings(openai_api_key="test"))
     run = tmp_path / "baseline.json"
     run.write_bytes((RUNS / run.name).read_bytes())
     argv = ["judge", str(run)]
     monkeypatch.setattr(sys, "argv", argv)
     asyncio.run(judge.main())
-    assert "нет оценки для 66 из 80" in capsys.readouterr().out
+    assert "нет оценки для 68 из 80" in capsys.readouterr().out
     assert list(tmp_path.iterdir()) == [run]
 
     argv.append("--execute")
     asyncio.run(judge.main())
     metrics = json.loads((tmp_path / "baseline-judge-all.json").read_text())["metrics"]
-    assert metrics["M01"]["percent"] == 82.5  # 66 единиц и 14 автоматических нулей
-    assert metrics["clarification"]["percent"] == 30
-    assert metrics["M02"]["percent"] == 45.88
-    assert metrics["M05"]["pending"] == 4 and metrics["M05"]["percent"] is None
-    assert metrics["M06"]["total"] == 16 and metrics["M07"]["total"] == 110
-    assert "M01: 66/80" in capsys.readouterr().out
+    assert metrics["M01"]["percent"] == 85  # 68 единиц и 12 автоматических нулей
+    assert metrics["clarification"]["percent"] == 42.86
+    assert metrics["M02"]["percent"] == 35.05
+    assert metrics["M05"]["pending"] == 1 and metrics["M05"]["percent"] is None
+    assert metrics["M06"]["total"] == 16 and metrics["M07"]["total"] == 123
+    assert "M01: 68/80" in capsys.readouterr().out
 
     argv.extend(["--ids", "005", "013"])
     asyncio.run(judge.main())
@@ -73,8 +74,8 @@ def test_baseline_and_agent_share_the_evaluator():
     assert rows["013"]["metrics"]["M02"] == 1
     assert rows["030"]["metrics"]["M02"] == 0
     assert rows["008"]["metrics"]["M02"] == 0
-    assert len(select(baseline)) == 66
-    assert len(select(report_data(RUNS / "dune.json"))) == 4
+    assert len(select(baseline)) == 68
+    assert len(select(report_data(RUNS / "agent.json"))) == 71
     with pytest.raises(ValueError):
         select(baseline, ["019"])
     with pytest.raises(ValueError):
@@ -118,8 +119,6 @@ def test_human_validation_is_separate(tmp_path):
     data = report_data(RUNS / "baseline.json")
     assert set(PARTS["check"]).isdisjoint(PARTS["tune"])
     assert len(select(data, PARTS["check"])) == 20 and len(select(data, PARTS["tune"])) == 30
-    pilot = json.loads((RUNS / "baseline-judge-pilot.json").read_text())
-    assert set(pilot["grades"]) <= set(PARTS["tune"])
     path = form(data, tmp_path / "baseline.json")
     assert path.name == "baseline-calibration-ratings.json"
     human = json.loads(path.read_text())
@@ -131,7 +130,8 @@ def test_human_validation_is_separate(tmp_path):
     judge["grades"][PARTS["check"][0]] = {"M01": 1}
     score = compare(data, human, judge, "check")
     assert score["agreement"] == score["error_recall"] == 0.95
-    with pytest.raises(ValueError):
-        compare(data, json.loads((RUNS / "baseline-ai-ratings.json").read_text()), judge, "check")
-    with pytest.raises(ValueError):
-        compare(data, human, pilot, "check")
+    with pytest.raises(ValueError, match="ручной калибровки"):
+        compare(data, judge, judge, "check")
+    del judge["grades"][PARTS["check"][0]]
+    with pytest.raises(ValueError, match="Нет пары"):
+        compare(data, human, judge, "check")

@@ -1,24 +1,35 @@
+from collections.abc import Mapping
 from hashlib import sha256
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from qdrant_client import QdrantClient, models
 
-from domain.entities.search import Chunk
+from domain.entities.search import Chunk, Symbol
 from domain.repositories.chunk_repository import Embedder
 
 
 class QdrantChunkRepository:
     """Версия индекса зависит от модели, идентификаторов и текста фрагментов."""
 
-    def __init__(self, path: Path, embedder: Embedder, model: str, chunks: dict[str, Chunk]):
-        self.client = QdrantClient(path=str(path))
+    def __init__(
+        self,
+        path: Path,
+        embedder: Embedder,
+        model: str,
+        chunks: Mapping[str, Chunk | Symbol],
+        *,
+        family: str,
+        client=None,
+    ):
+        self.client = client if client is not None else QdrantClient(path=str(path))
         self.embedder = embedder
         self.chunks = chunks
+        self.family = family
         digest = sha256(model.encode())
         for chunk in chunks.values():
             digest.update(f"\0{chunk.id}\0{chunk.search_text}".encode())
-        self.collection = "dune_" + digest.hexdigest()[:16]
+        self.collection = family + "_" + digest.hexdigest()[:16]
 
     def close(self):
         self.client.close()
@@ -60,9 +71,25 @@ class QdrantChunkRepository:
         return len(new)
 
     async def search(self, query: str, allowed: set[str], limit: int) -> list[str]:
+        [result] = await self.search_many([query], [allowed], limit)
+        return result
+
+    async def search_many(
+        self, queries: list[str], allowed: list[set[str]], limit: int
+    ) -> list[list[str]]:
+        if len(queries) != len(allowed):
+            raise ValueError("Для каждого запроса нужен свой набор допустимых ID")
+        if not any(allowed):
+            return [[] for _ in queries]
         if not self.ready():
-            raise ValueError("Сначала выполни python -m app.main index")
-        [vector] = await self.embedder.embed([query])
+            raise ValueError("Сначала выполни python -m app.main index --game all")
+        vectors = await self.embedder.embed(queries)
+        return [
+            self._nearest(vector, ids, limit) if ids else []
+            for vector, ids in zip(vectors, allowed, strict=True)
+        ]
+
+    def _nearest(self, vector: list[float], allowed: set[str], limit: int) -> list[str]:
         hits = self.client.query_points(
             self.collection,
             query=vector,
