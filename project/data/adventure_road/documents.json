@@ -1,0 +1,44 @@
+[
+  {
+    "id": "adventure_road",
+    "title": "Дорога приключений",
+    "file": "games_rules/adventure road/adventure_road_rules.pdf",
+    "sha256": "45bd1ebdf1090f0d970786883638c73799c75a3309e8eccfb50aa2081e84018c",
+    "pages": 16,
+    "excluded_pages": [
+      1
+    ]
+  },
+  {
+    "id": "adventure_road_origins",
+    "title": "Дорога приключений. Истоки",
+    "file": "games_rules/adventure road/adventure_road_origins_rules.pdf",
+    "sha256": "c8856e0a262a15a09440119c6787971d96b72b2455dcfcdf282cb662572ebc9e",
+    "pages": 24,
+    "excluded_pages": [
+      1
+    ]
+  },
+  {
+    "id": "adventure_road_name_of_the_wind",
+    "title": "Дорога приключений. Имя ветра",
+    "file": "games_rules/adventure road/adventure_road_name_of_the_wind_rules.pdf",
+    "sha256": "b5f1668ffee5161977f548f783d16b2d54ed5ee3a6e6e94db2fb8a6035c370a2",
+    "pages": 8,
+    "excluded_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "adventure_road_stormlight_archive",
+    "title": "Дорога приключений. Архив Буресвета",
+    "file": "games_rules/adventure road/adventure_road_stormlight_archive_rules.pdf",
+    "sha256": "056c84a012cfcf178d9578925c5872c1121f1fa529e248dc4dcb4c0090db7012",
+    "pages": 20,
+    "excluded_pages": [
+      1,
+      19
+    ]
+  }
+]
