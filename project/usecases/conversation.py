@@ -10,7 +10,7 @@ from domain.entities.dialog import Question, Reply
 from domain.entities.search import Scope
 
 MAX_MESSAGES = 6
-MAX_TOKENS = 2000
+MAX_HISTORY_BYTES = 2000
 TTL = 24 * 60 * 60
 
 
@@ -68,7 +68,7 @@ class Session(BaseModel):
             ]
         )
         evicted = 0
-        while len(self.messages) > MAX_MESSAGES or self.budget > MAX_TOKENS:
+        while len(self.messages) > MAX_MESSAGES or self.budget > MAX_HISTORY_BYTES:
             # Удаляем пару целиком, не оставляя ответ без вопроса.
             del self.messages[:2]
             evicted += 2

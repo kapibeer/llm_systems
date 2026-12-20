@@ -1,4 +1,4 @@
-"""Метрики сохранённого прогона. Только --execute включает платную оценку M01."""
+"""Метрики сохранённого прогона. Только --execute включает платную оценку."""
 
 import argparse
 import asyncio
@@ -20,6 +20,8 @@ from infrastructure.config.settings import DATA, Settings
 
 MODEL = "gpt-5.4"
 PROMPT = Path(__file__).with_name("judge_prompt.txt").read_text()
+V2 = Path(__file__).with_name("judge_v2.txt").read_text()
+GROUND = Path(__file__).with_name("groundedness.txt").read_text()
 PARTS = json.loads(Path(__file__).with_name("calibration.json").read_text())
 
 
@@ -28,6 +30,10 @@ class Verdict(BaseModel):
 
     score: int = Field(ge=0, le=1)
     reason: str = Field(min_length=1, max_length=600)
+
+
+class EvidenceVerdict(Verdict):
+    reason: str = Field(min_length=1, max_length=4000)
 
 
 def select(data, ids=None):
@@ -48,7 +54,7 @@ def reference_pages():
     return {k: "\n".join(t for _, t in sorted(v)) for k, v in pages.items()}
 
 
-def messages(row, pages):
+def messages(row, pages, prompt=PROMPT):
     ref = row["ref"]
     content = []
     for field, label in (
@@ -62,6 +68,33 @@ def messages(row, pages):
             content.extend(
                 [{"type": "text", "text": label}, {"type": "image_url", "image_url": {"url": url}}]
             )
+    if prompt == GROUND:
+        result = row["result"]
+        cited = {cid for c in result["citations"] for cid in c["citation_ids"]}
+        chunks = {
+            chunk["citation_id"]: chunk["text"]
+            for event in result["trace"]
+            if event["type"] == "tool" and event.get("status") == "ok"
+            for chunk in (event.get("output") or {}).get("rules", [])
+            if chunk["citation_id"] in cited
+        }
+        if not cited or chunks.keys() != cited:
+            raise ValueError(f"{row['id']}: неполный трейс источников")
+        facts = {
+            "Game": ref["Game"],
+            "Query": ref["Query"],
+            "history": result.get("input", {}).get("history", ref["Conversation_history"]),
+            "candidate": result["text"],
+            "evidence": chunks,
+        }
+    else:
+        facts = reference_facts(row, pages)
+    content.append({"type": "text", "text": json.dumps(facts, ensure_ascii=False)})
+    return [{"role": "system", "content": prompt}, {"role": "user", "content": content}]
+
+
+def reference_facts(row, pages):
+    ref = row["ref"]
     facts = {
         key: ref[key]
         for key in (
@@ -96,8 +129,7 @@ def messages(row, pages):
         for group in [row["expected"], *row.get("alternatives", [])]
         for item in group
     ]
-    content.append({"type": "text", "text": json.dumps(facts, ensure_ascii=False)})
-    return [{"role": "system", "content": PROMPT}, {"role": "user", "content": content}]
+    return facts
 
 
 def save(path, record):
@@ -114,18 +146,35 @@ def update_cost(record):
         record[field] = None if None in costs else round(sum(costs), 9)
 
 
-async def evaluate(client, data, rows, pages, output, concurrency=1):
+def judge_inputs(rows, pages, prompt):
+    # The balanced variant routes by the action actually taken, never by the grade.
+    return {
+        r["id"]: messages(
+            r,
+            pages,
+            prompt
+            if prompt != "balanced"
+            else (V2 if r["result"]["action"] == "clarify" else PROMPT),
+        )
+        for r in rows
+    }
+
+
+async def evaluate(client, data, rows, pages, output, concurrency=1, *, prompt=PROMPT):
+    metric = "groundedness" if prompt == GROUND else "M01"
     model = client.settings.chat_model
-    inputs = {r["id"]: messages(r, pages) for r in rows}
+    inputs = judge_inputs(rows, pages, prompt)
     metadata = {
         "run": data["run"],
         "rubric_sha256": data.get("rubric_sha256"),
         "model": model,
         "temperature": 0,
-        "prompt": PROMPT,
+        "prompt": prompt,
         "ids": list(inputs),
         "inputs_sha256": hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest(),
     }
+    if prompt == "balanced":
+        metadata["prompts"] = {"answer": PROMPT, "clarify": V2}
     record = {"metadata": metadata, "grades": {}, "calls": [], "errors": {}}
     if output.exists():
         record = json.loads(output.read_text())
@@ -141,8 +190,9 @@ async def evaluate(client, data, rows, pages, output, concurrency=1):
         before = len(calls)
         try:
             response = await client.chat(payload, [])
-            verdict = Verdict.model_validate_json(response.get("content") or "")
-            record["grades"][key] = {"M01": verdict.score, "comment": verdict.reason}
+            schema = EvidenceVerdict if prompt == GROUND else Verdict
+            verdict = schema.model_validate_json(response.get("content") or "")
+            record["grades"][key] = {metric: verdict.score, "comment": verdict.reason}
             record["errors"].pop(key, None)
             print(key, verdict.score, verdict.reason, flush=True)
         except (ValidationError, ProviderError, TypeError) as exc:
@@ -220,6 +270,9 @@ async def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--ids", nargs="+")
     group.add_argument("--split", choices=PARTS)
+    parser.add_argument(
+        "--mode", choices=("v1", "v2", "balanced", "groundedness"), default="balanced"
+    )
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--concurrency", type=int, choices=range(1, 4), default=1)
     parser.add_argument("--execute", action="store_true", help="Разрешить платные запросы к OpenAI")
@@ -230,29 +283,45 @@ async def main():
     args = parser.parse_args()
     data = report_data(args.run, current_rubric=args.current_rubric)
     ids = PARTS[args.split] if args.split else args.ids
-    rows = select(data, ids)
+    prompt = {"v1": PROMPT, "v2": V2, "balanced": "balanced", "groundedness": GROUND}[args.mode]
+    if prompt == GROUND:
+        rows = [
+            r
+            for r in data["rows"]
+            if r["result"]["action"] == "answer" and (ids is None or r["id"] in ids)
+        ]
+    else:
+        rows = select(data, ids)
     scope = rows if ids is not None else data["rows"]
     label = args.split or ("subset" if args.ids else "all")
     prefix = args.run.stem + ("-current" if data["rubric_sha256"] != data["dataset_sha256"] else "")
+    if args.mode != "v1":
+        label = args.mode + "-" + label
     output = args.run.with_name(args.output or f"{prefix}-judge-{label}.json")
     if output.suffix != ".json" or output.resolve() == args.run.resolve():
         parser.error("Нужен отдельный JSON")
-    pages = reference_pages()
-    print("Для судьи M01:", len(rows), "из", len(scope), "·", args.model)
+    pages = {} if prompt == GROUND else reference_pages()
+    print(args.mode, len(rows), "из", len(scope), "·", args.model)
     if not args.execute or not rows:
-        for row in rows:
-            messages(row, pages)
-        print_metrics(summarize(scope, {}))
+        judge_inputs(rows, pages, prompt)
+        if prompt != GROUND:
+            print_metrics(summarize(scope, {}))
         print("Без обращения к API")
         return
     client = ModelClient(
         Settings.load().model_copy(update={"chat_model": args.model, "reasoning_effort": "none"})
     )
     try:
-        record = await evaluate(client, data, rows, pages, output, concurrency=args.concurrency)
-        record["metrics"] = summarize(scope, record["grades"])
+        record = await evaluate(
+            client, data, rows, pages, output, concurrency=args.concurrency, prompt=prompt
+        )
+        if prompt == GROUND:
+            correct = sum(g["groundedness"] for g in record["grades"].values())
+            print("Подтверждено", correct, "из", len(record["grades"]), "оценено для", len(rows))
+        else:
+            record["metrics"] = summarize(scope, record["grades"])
+            print_metrics(record["metrics"])
         save(output, record)
-        print_metrics(record["metrics"])
         print(output)
         print(
             "Оценка стоимости судьи, $",

@@ -231,7 +231,9 @@ class Agent:
         except ProviderError as error:
             reply = Reply(
                 "error",
-                "Не удалось получить ответ от сервиса. Попробуйте позже.",
+                "Слишком много данных для одного ответа. Сократите вопрос или пришлите один фрагмент фото."
+                if str(error) == "context_limit"
+                else "Не удалось получить ответ от сервиса. Попробуйте позже.",
                 reason=str(error),
             )
         reply.trace = trace

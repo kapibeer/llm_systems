@@ -214,7 +214,7 @@ def test_log_expiry_and_dashboard(tmp_path):
     )
     assert counts["health_pct"] == 66.67
     assert counts["rub_total"] is None
-    assert counts["error_pct"] == 50 and counts["ttft_e2e_p95_ms"] == 30000
+    assert counts["error_pct"] == 50 and counts["e2e_p95_ms"] == 30000
 
 
 def test_control_is_a_fixed_slice_of_the_original_set(tmp_path):

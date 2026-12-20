@@ -93,6 +93,7 @@ def request(channel, **attrs):
                 record["elapsed_ms"] = round(
                     (perf_counter() - start) * 1000 + record.get("queued_ms", 0), 3
                 )
+                record["fallbacks"] = sum(s.get("fallback") == "bm25" for s in record["spans"])
                 if record.get("action") == "error":
                     root.set_status(StatusCode.ERROR)
                 for key in (
@@ -108,6 +109,11 @@ def request(channel, **attrs):
                     "edition",
                     "tools",
                     "tool_errors",
+                    "api_calls",
+                    "api_errors",
+                    "embedding_calls",
+                    "embedding_errors",
+                    "fallbacks",
                     "history_count",
                     "history_after",
                     "evicted",
@@ -173,6 +179,16 @@ def public_steps(trace):
     return [{k: v for k, v in e.items() if k in PUBLIC_STEP_FIELDS} for e in trace]
 
 
+def api_fields(calls):
+    embeddings = [c for c in calls if c["kind"] == "embeddings"]
+    return {
+        "api_calls": len(calls),
+        "api_errors": sum(c["status"] != "ok" for c in calls),
+        "embedding_calls": len(embeddings),
+        "embedding_errors": sum(c["status"] != "ok" for c in embeddings),
+    }
+
+
 def result_fields(reply, calls):
     tools = [item for item in reply.trace if item["type"] == "tool"]
     models = [item for item in reply.trace if item["type"] == "model"]
@@ -182,6 +198,7 @@ def result_fields(reply, calls):
         return round(sum(numbers), 9) if None not in numbers else None
 
     return {
+        **api_fields([vars(c) for c in calls]),
         "action": reply.action,
         "reason": reply.reason,
         "steps": len(models),

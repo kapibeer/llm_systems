@@ -1,6 +1,7 @@
 """Дашборд из локальных трейсов и журналов Telegram. Не вызывает модели."""
 
 import argparse
+import hashlib
 import json
 import math
 import time
@@ -12,6 +13,7 @@ from statistics import mean
 from evaluation.judge import summarize
 from evaluation.report import report_data
 from infrastructure.config.settings import LOCAL
+from infrastructure.telemetry import api_fields
 
 
 def quantile(values, q):
@@ -65,8 +67,8 @@ def stats(records, *, now=None):
         ),
         "timeouts": sum(r.get("reason") == "timeout" for r in rows),
         "actions": dict(actions),
-        "ttft_e2e_p50_ms": quantile(times, 0.5),
-        "ttft_e2e_p95_ms": quantile(times, 0.95),
+        "e2e_p50_ms": quantile(times, 0.5),
+        "e2e_p95_ms": quantile(times, 0.95),
         "refuse_pct": percent(actions["refuse"], len(rows)),
         "clarify_pct": percent(actions["clarify"], len(rows)),
         "error_pct": percent(actions["error"], len(rows)),
@@ -86,6 +88,19 @@ def stats(records, *, now=None):
         "evictions": sum(r.get("evicted", 0) for r in rows),
         "health_pct": percent(sum(checks.values()), num_checks),
     }
+    for key in (
+        "tool_errors",
+        "api_calls",
+        "api_errors",
+        "embedding_calls",
+        "embedding_errors",
+        "fallbacks",
+    ):
+        result[key] = sum(r.get(key, 0) for r in rows)
+    for name in ("api", "embedding"):
+        result[name + "_errors_pct"] = percent(result[name + "_errors"], result[name + "_calls"])
+    result["fallback_requests"] = sum(bool(r.get("fallbacks")) for r in rows)
+    result["fallback_pct"] = percent(result["fallback_requests"], len(rows))
     for key in ["like", "solved"]:
         votes = [v for (_, k), v in feedback.items() if k == key]
         result[key + "_pct"] = percent(sum(votes), len(votes))
@@ -111,6 +126,8 @@ def events(path):
         record = r.get("telemetry", {}).copy()
         tools = [ev for ev in r["trace"] if ev["type"] == "tool"]
         record.update(
+            **api_fields(r.get("api", [])),
+            fallbacks=sum(s.get("fallback") == "bm25" for s in record.get("spans", [])),
             channel="eval",
             case_id=row["id"],
             action=r["action"],
@@ -128,10 +145,31 @@ def events(path):
     return rows
 
 
+def attempt_paths(path):
+    history = json.loads(path.read_text())["metadata"].get("attempt_history")
+    if not history:
+        return [path]
+    paths = []
+    for source in history["sources"]:
+        original = (path.parent / source["file"]).resolve()
+        if not original.is_relative_to(path.parent.resolve()) or original in paths:
+            raise ValueError("Недопустимый путь к исходному прогону")
+        if hashlib.sha256(original.read_bytes()).hexdigest() != source["sha256"]:
+            raise ValueError("Изменился исходный прогон")
+        paths.append(original)
+    if not paths:
+        raise ValueError("Нет исходных попыток")
+    return paths
+
+
 def summary(path):
     result = stats(events(path), now=datetime.now(UTC) if path.is_dir() else None)
     if path.is_file():
         data = report_data(path)
+        paths = attempt_paths(path)
+        if paths != [path]:
+            result["all_attempts"] = stats([e for p in paths for e in events(p)])
+            result["all_attempts"]["system"] = data["system"]
         result["planned"] = data["total"]
         result["system"] = data["system"]
         result["automatic"] = {
@@ -148,13 +186,16 @@ def display(name, row):
 
     print(f"\n{name}  ·  запросов {row['n']}  ·  {row.get('system', 'Telegram')}")
     for title, keys in [
-        ("TTFT = e2e, мс · P50 / P95", ["ttft_e2e_p50_ms", "ttft_e2e_p95_ms"]),
+        ("E2E, мс · P50 / P95", ["e2e_p50_ms", "e2e_p95_ms"]),
         ("Текст, мс · P50 / P95", ["text_p50_ms", "text_p95_ms"]),
         ("Фото, мс · P50 / P95", ["photo_p50_ms", "photo_p95_ms"]),
         ("₽ · на вопрос / всего", ["rub_per_request", "rub_total"]),
         ("OpenAI, $ · на вопрос / всего (оценка)", ["usd_per_request", "usd_total"]),
         ("Шаги модели · среднее / P95 / макс.", ["steps_mean", "steps_p95", "steps_max"]),
         ("Отказ / уточнение / эскалация, %", ["refuse_pct", "clarify_pct", "escalation_pct"]),
+        ("Ошибки API / вызовы", ["api_errors", "api_calls"]),
+        ("Ошибки эмбеддингов / вызовы", ["embedding_errors", "embedding_calls"]),
+        ("Переходы на BM25 / доля запросов, %", ["fallbacks", "fallback_pct"]),
         ("Ошибки запросов / инструментов, %", ["error_pct", "tool_errors_pct"]),
         ("Валидный формат, % / тайм-ауты, шт.", ["valid_format_pct", "timeouts"]),
         (
@@ -168,6 +209,9 @@ def display(name, row):
         print("  Прогон неполный, запланировано", row["planned"])
     if "automatic" in row:
         print("  " + "   ".join(f"{key} {v} %" for key, v in row["automatic"].items()))
+
+    if "all_attempts" in row:
+        display("Все попытки, включая повторы", row["all_attempts"])
 
 
 def main():
@@ -185,11 +229,8 @@ def main():
             print("\033[2J\033[H", end="")
         for path in paths:
             if args.trace:
-                for record in events(path):
-                    if args.trace in (record.get("trace_id"), record.get("case_id")):
-                        if path.is_file():
-                            record = json.loads(path.read_text())["results"][record["case_id"]]
-                        print(json.dumps(record, ensure_ascii=False, indent=2))
+                for source in attempt_paths(path) if path.is_file() else [path]:
+                    show_trace(source, args.trace)
                 continue
             row = summary(path)
             if args.json:
@@ -199,6 +240,14 @@ def main():
         if not args.watch:
             break
         time.sleep(5)
+
+
+def show_trace(path, key):
+    for record in events(path):
+        if key in (record.get("trace_id"), record.get("case_id")):
+            if path.is_file():
+                record = json.loads(path.read_text())["results"][record["case_id"]]
+            print(json.dumps(record, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

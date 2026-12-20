@@ -185,7 +185,7 @@ def report_data(path: Path, *, current_rubric=False):
         "input_policy": meta.get("input_policy", "legacy-edition"),
         "dataset_sha256": meta["dataset_sha256"],
         "rubric_sha256": rubric_sha,
-        "system": meta.get("method", meta.get("model")),
+        "system": meta.get("system") or meta.get("method", meta.get("model")),
         "rows": rows,
         "total": len(meta["ids"]),
         "p50": times[math.ceil(0.50 * len(times)) - 1],
@@ -225,6 +225,28 @@ def write_report(data: dict, output: Path):
 
 def _read_review(data: dict, path: Path):
     report = json.loads(path.read_text())
+    if report.get("version") == 1 and "runs" in report and "holdout" in report:
+        # A local review export may contain both systems and the separate draft.
+        # Bind votes by the file digest. Never use draft approvals as grades.
+        if (
+            data["system"] not in ("agent", "rag")
+            or data["rubric_sha256"] != data["dataset_sha256"]
+        ):
+            raise ValueError("Неподходящий прогон или разметка")
+        pos = ("agent", "rag").index(data["system"])
+        if not isinstance(report["runs"], list) or len(report["runs"]) != 2:
+            raise ValueError("Не указаны оба прогона")
+        votes = report[data["system"]]
+        report = {
+            "run": report["runs"][pos],
+            "review": {"key": "agent-human-v1"},
+            "grades": {},
+            "annotations": {
+                key: {"score": entry["vote"], "comment": entry.get("comment", "")}
+                for key, entry in votes.items()
+                if entry.get("vote") is not None
+            },
+        }
     if report.get("run", report.get("metadata", {}).get("run")) != data["run"]:
         raise ValueError("Оценки относятся к другому прогону")
     rubric = report.get("rubric_sha256", report.get("metadata", {}).get("rubric_sha256"))

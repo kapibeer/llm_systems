@@ -48,7 +48,7 @@ async def run_cases(
     start = perf_counter()
     now = datetime.now(UTC)
     directory.mkdir(exist_ok=True, parents=True)
-    label = "agent" if app else "baseline"
+    label = getattr(system, "label", "agent") if app else "baseline"
     prefix = label if split == "visible" else f"{label}-{split}"
     file = directory / f"{prefix}-{now:%Y%m%dT%H%M%S%fZ}.json"
     metadata = {
@@ -89,8 +89,8 @@ async def run_cases(
                 "max_output_tokens": 900 if effort == "none" else 2400,
                 "reference_limit": system.reference_limit,
                 "seed": None,
-                "max_steps": MAX_STEPS,
-                "max_rule_queries": MAX_RULE_QUERIES,
+                "max_steps": 1 if label == "rag" else MAX_STEPS,
+                "max_rule_queries": 1 if label == "rag" else MAX_RULE_QUERIES,
                 "request_timeout_s": REQUEST_TIMEOUT,
                 "prompt": system.prompt,
                 "agent_version": system.version,
@@ -98,7 +98,7 @@ async def run_cases(
                 "catalog_only": system.catalog_only,
                 "show_editions": system.show_editions,
                 "vector_timeout_s": VECTOR_TIMEOUT,
-                "tools": TOOL_SCHEMAS,
+                "tools": [] if label == "rag" else TOOL_SCHEMAS,
             }
         )
     else:

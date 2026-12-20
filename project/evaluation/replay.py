@@ -16,6 +16,7 @@ from infrastructure.config.settings import DATA
 from infrastructure.telemetry import digest
 from usecases.agent import Agent
 from usecases.baseline import Baseline
+from usecases.rag import HybridRag
 from usecases.search import SearchUseCase
 
 
@@ -81,6 +82,10 @@ class RecordedAgent(Agent):
         return self.model.events[0].get("final", False) if self.model.events else False
 
 
+class RecordedRag(RecordedAgent, HybridRag):
+    pass
+
+
 async def replay(path: Path, ids=None):
     raw = json.loads(path.read_text())
     meta = raw["metadata"]
@@ -121,7 +126,8 @@ async def replay(path: Path, ids=None):
                         raise ValueError(f"Изменилась выдача BM25 для {key}")
             else:
                 db = app.games[family_for(question.scope.edition)] if question.scope else None
-                agent = RecordedAgent(tape, db, db.documents if db else {})
+                implementation = RecordedRag if meta.get("system") == "rag" else RecordedAgent
+                agent = implementation(tape, db, db.documents if db else {})
                 agent.prompt = meta.get("prompt", agent.prompt)
                 agent.version = meta["agent_version"]
                 agent.group_rules = meta.get("group_rules", False)

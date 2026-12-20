@@ -16,6 +16,7 @@ from infrastructure.config.settings import DATA, ROOT
 from infrastructure.rag.ocr import OCR
 from infrastructure.telemetry import configure_export
 from usecases.baseline import Baseline
+from usecases.rag import HybridRag
 
 
 def parse_args():
@@ -29,7 +30,7 @@ def parse_args():
     replay.add_argument("file", type=Path)
     replay.add_argument("--ids", nargs="+")
     traces = commands.add_parser("traces", help="Прогон выбранных вопросов")
-    traces.add_argument("--system", choices=("agent", "baseline"), default="agent")
+    traces.add_argument("--system", choices=("agent", "baseline", "rag"), default="agent")
     report = commands.add_parser("report", help="Проверить прогон по JSON без API")
     report.add_argument("file", type=Path)
     report.add_argument("--ratings", type=Path, help="JSON с оценками для пересчёта метрик")
@@ -45,9 +46,11 @@ def parse_args():
     )
     selection.add_argument(
         "--control",
-        "--holdout",
         action="store_true",
         help="Контрольные 20 из 100 открытых вопросов",
+    )
+    selection.add_argument(
+        "--holdout", action="store_true", help="Отдельный утверждённый eval_holdout.csv"
     )
     selection.add_argument("--ids", nargs="+")
     selection.add_argument("--all", action="store_true", help="Все открытые вопросы")
@@ -70,10 +73,12 @@ def parse_args():
     args = parser.parse_args()
     if (
         args.command == "traces"
-        and args.system == "agent"
-        and not (args.ids or args.all or args.canary or args.control)
+        and args.system != "baseline"
+        and not (args.ids or args.all or args.canary or args.control or args.holdout)
     ):
-        traces.error("Выберите вопросы для агента через --ids, --canary, --control или --all")
+        traces.error(
+            "Выберите вопросы для агента через --ids, --canary, --control, --holdout или --all"
+        )
     return args
 
 
@@ -109,7 +114,7 @@ async def main():
         print_metrics(summarize(data["rows"], merge_grades(data, path, args.judge)))
         return
     if args.command == "traces":
-        split = "control" if args.control else "visible"
+        split = "holdout" if args.holdout else "control" if args.control else "visible"
         ids = CANARY if args.canary else args.ids
         load = load_baseline if args.system == "baseline" else load_agent
         cases = load(ids, split=split)
@@ -144,6 +149,10 @@ async def main():
         if online:
             agent = app.agent()
         if args.command == "traces":
+            if args.system == "rag":
+                if any(not db.vectors or not db.symbol_vectors for db in app.games.values()):
+                    raise ValueError("Для гибридного RAG нужны оба индекса всех игр")
+                agent = HybridRag(app.client, games=app.games)
             configure_export()
             for _ in range(args.repeat):
                 path = await run_cases(agent, app, cases, split=split, concurrency=args.concurrency)

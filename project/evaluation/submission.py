@@ -7,11 +7,12 @@ import io
 import json
 
 from evaluation.calibrate import agent_agreement
-from evaluation.dashboard import quantile
+from evaluation.dashboard import attempt_paths, quantile
 from evaluation.dataset import CANARY, CONTROL, visible_rows
 from evaluation.judge import PROMPT, messages, print_metrics, reference_pages, select, summarize
 from evaluation.report import author_scores, author_totals, read_grades, report_data
 from infrastructure.config.settings import DATA, ROOT
+from usecases.rag import RAG_PROMPT
 
 RUNS = ROOT / "evaluation/runs/kt4"
 
@@ -24,7 +25,13 @@ def check_files(meta):
             raise ValueError("Недопустимый путь к файлу базы")
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Файл изменился после прогона {path.name}")
-    if "prompt" in meta and (ROOT / "usecases/agent_prompt.txt").read_text() != meta["prompt"]:
+
+    expected = (
+        RAG_PROMPT
+        if meta.get("system") == "rag"
+        else (ROOT / "usecases/agent_prompt.txt").read_text()
+    )
+    if "prompt" in meta and expected != meta["prompt"]:
         raise ValueError("Промпт агента изменился после прогона")
 
 
@@ -50,14 +57,8 @@ def checked_run(path, ids, reference=None):
     history = run["metadata"].get("attempt_history")
     if history:
         latest = {}
-        for source in history["sources"]:
-            original = (path.parent / source["file"]).resolve()
-            if not original.is_relative_to(path.parent):
-                raise ValueError("Недопустимый путь к исходному прогону")
-            raw = original.read_bytes()
-            if hashlib.sha256(raw).hexdigest() != source["sha256"]:
-                raise ValueError(f"Нарушена целостность исходного прогона {source['file']}")
-            latest.update(json.loads(raw)["results"])
+        for original in attempt_paths(path):
+            latest.update(json.loads(original.read_text())["results"])
         if latest != run["results"]:
             raise ValueError(f"Результат не совпадает с последними попытками в {path}")
     return data

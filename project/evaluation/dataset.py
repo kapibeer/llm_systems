@@ -7,9 +7,10 @@ from domain.catalog import GAME_IDS, game_scope
 from domain.entities.dialog import Question
 from infrastructure.config.settings import ROOT
 from infrastructure.pages import prepare_photo
-from usecases.conversation import MAX_MESSAGES, MAX_TOKENS, Message, Session
+from usecases.conversation import MAX_HISTORY_BYTES, MAX_MESSAGES, Message, Session
 
 DATASET = ROOT.parent / "eval_dataset.csv"
+HOLDOUT = ROOT.parent / "eval_holdout.csv"
 INPUT_POLICY = "telegram-game-v1"
 
 
@@ -63,6 +64,10 @@ CANARY = (
 def dataset_path(split):
     if split in ("visible", "control"):
         return DATASET
+    if split == "holdout":
+        if not HOLDOUT.is_file():
+            raise ValueError("Новая выборка ещё не утверждена. Черновик в HOLDOUT.md")
+        return HOLDOUT
     raise ValueError("Неизвестная выборка")
 
 
@@ -71,6 +76,17 @@ def rows_for(split="visible", ids=None):
         if ids is not None and not set(ids) <= set(CONTROL):
             raise ValueError("Вопрос вне контрольной выборки")
         ids = CONTROL if ids is None else ids
+    if split == "holdout":
+        rows = visible_rows(dataset_path(split), split=split)
+        if set(rows) != {f"H{i:02}" for i in range(1, 21)}:
+            raise ValueError("Ожидаются 20 отдельных вопросов H01–H20")
+        previous = visible_rows()
+        old = {(r["Game"], r["Conversation_history"], r["Query"]) for r in previous.values()}
+        if any((r["Game"], r["Conversation_history"], r["Query"]) in old for r in rows.values()):
+            raise ValueError("В новой выборке есть вопрос из открытого набора")
+        if ids is not None and (len(ids) != len(set(ids)) or not set(ids) <= rows.keys()):
+            raise ValueError("Неверные ID независимой выборки")
+        return rows if ids is None else {i: rows[i] for i in ids}
     return visible_rows(dataset_path(split), ids=ids)
 
 
@@ -92,12 +108,12 @@ def allowed_actions(row):
     return actions
 
 
-def visible_rows(dataset: Path = DATASET, ids=None) -> dict:
+def visible_rows(dataset: Path = DATASET, ids=None, *, split="visible") -> dict:
     rows = {}
     with dataset.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
             key = row["Id"]
-            if row["Split"] != "visible" or (ids is not None and key not in ids):
+            if row["Split"] != split or (ids is not None and key not in ids):
                 continue
             if (
                 not key
@@ -156,7 +172,7 @@ def question(row):
         if role == "Пользователь":
             session.question(message, None, None)
         session.messages.append(Message(role=role, text=message, turn=str(i // 2)))
-    while len(session.messages) > MAX_MESSAGES or session.budget > MAX_TOKENS:
+    while len(session.messages) > MAX_MESSAGES or session.budget > MAX_HISTORY_BYTES:
         del session.messages[:2]
     return session.question(text, current, previous)
 
