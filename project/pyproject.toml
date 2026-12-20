@@ -3,16 +3,27 @@ name = "board-game-assistant"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "aiogram>=3.20,<4",
+    "boto3>=1.35,<2",
     "httpx==0.28.1",
+    "opentelemetry-exporter-otlp-proto-http>=1.30,<2",
+    "opentelemetry-sdk>=1.30,<2",
+    "pillow>=11,<14",
     "pydantic==2.14.4",
+    "pypdfium2>=4.30,<6",
     "python-dotenv==1.2.4",
     "qdrant-client==1.20.1",
     "rank-bm25==0.2.2",
+    "redis>=5,<8",
     "snowballstemmer==3.0.1",
 ]
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "ruff==0.17.7"]
+dev = [
+    "fakeredis>=2.30,<3",
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

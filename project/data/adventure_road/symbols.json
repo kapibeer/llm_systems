@@ -1406,5 +1406,16 @@
     "status": "pending",
     "notes": "",
     "image_source_id": "adventure_road.11.01"
+  },
+  {
+    "id": "adventure_road:card:злоупотребление_магией",
+    "kind": "card",
+    "name": "Злоупотребление магией",
+    "appearance": "Тёмная карта с числом 1 в ромбе и полумесяцем внизу.",
+    "meaning": "Карта антигероя. Меняет результат испытания другого героя с помощью руны Тьмы.",
+    "source_ids": [
+      "adventure_road.14.03",
+      "adventure_road.14.07"
+    ]
   }
 ]

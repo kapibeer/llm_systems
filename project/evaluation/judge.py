@@ -6,19 +6,19 @@ import base64
 import hashlib
 import json
 from collections import defaultdict
+from contextlib import nullcontext
 from dataclasses import asdict
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from domain.entities.errors import ProviderError
-from evaluation.dataset import photo_path
+from evaluation.dataset import allowed_actions, photo_path
 from evaluation.report import report_data
-from evaluation.runner import total_cost
-from infrastructure.clients.polza import PolzaClient
+from infrastructure.clients.models import ModelClient
 from infrastructure.config.settings import DATA, Settings
 
-MODEL = "openai/gpt-5.4"
+MODEL = "gpt-5.4"
 PROMPT = Path(__file__).with_name("judge_prompt.txt").read_text()
 PARTS = json.loads(Path(__file__).with_name("calibration.json").read_text())
 
@@ -41,7 +41,7 @@ def select(data, ids=None):
 
 def reference_pages():
     pages = defaultdict(list)
-    for path in DATA.parent.glob("*/chunks.jsonl"):
+    for path in DATA.glob("*/chunks.jsonl"):
         for line in path.read_text().splitlines():
             chunk = json.loads(line)
             pages[chunk["document_id"], chunk["page"]].append((chunk["order"], chunk["text"]))
@@ -66,7 +66,6 @@ def messages(row, pages):
         key: ref[key]
         for key in (
             "Game",
-            "Edition",
             "Conversation_history",
             "Query",
             "Expected_action",
@@ -75,10 +74,27 @@ def messages(row, pages):
             "Clarification_criteria",
         )
     }
+    if row["result"].get("input"):
+        facts["Conversation_history"] = row["result"]["input"]["history"]
+    action = row["result"]["action"]
+    facts["Allowed_actions"] = allowed_actions(ref)
+    facts["candidate_action"] = action
+    if action == "answer":
+        facts.pop("Missing_information")
+        facts.pop("Clarification_criteria")
+        if ref.get("Answer_criteria"):
+            facts["Answer_criteria"] = ref["Answer_criteria"]
+        if ref["Expected_action"] == "clarify":
+            facts["Expected_response"] = ref["Answer_criteria"]
     facts["candidate"] = row["result"]["text"]
     facts["rules"] = [
-        {"document": item["title"], "text": pages[item["document_id"], item["page"]]}
-        for item in row["expected"]
+        {
+            "document": item["title"],
+            "page": item["page"],
+            "text": pages[item["document_id"], item["page"]],
+        }
+        for group in [row["expected"], *row.get("alternatives", [])]
+        for item in group
     ]
     content.append({"type": "text", "text": json.dumps(facts, ensure_ascii=False)})
     return [{"role": "system", "content": PROMPT}, {"role": "user", "content": content}]
@@ -93,15 +109,17 @@ def save(path, record):
 def update_cost(record):
     # A connection failure before sending the request has no token usage.
     calls = [c for c in record["calls"] if c["status"] not in ("ConnectError", "ConnectTimeout")]
-    costs = [c["cost_rub"] for c in calls]
-    record["cost_rub"] = None if None in costs else round(sum(costs), 9)
+    for field in ("cost_rub", "cost_usd"):
+        costs = [c.get(field) for c in calls]
+        record[field] = None if None in costs else round(sum(costs), 9)
 
 
-async def evaluate(client, data, rows, pages, output):
+async def evaluate(client, data, rows, pages, output, concurrency=1):
     model = client.settings.chat_model
     inputs = {r["id"]: messages(r, pages) for r in rows}
     metadata = {
         "run": data["run"],
+        "rubric_sha256": data.get("rubric_sha256"),
         "model": model,
         "temperature": 0,
         "prompt": PROMPT,
@@ -114,10 +132,13 @@ async def evaluate(client, data, rows, pages, output):
         if record["metadata"] != metadata:
             raise ValueError("Изменились данные или модель. Задайте другое имя через --output")
         record.pop("metrics", None)  # При возобновлении итог пересчитаем после новых оценок.
-    for key, payload in inputs.items():
-        if key in record["grades"]:
-            continue
-        before = len(client.calls)
+    if not 1 <= concurrency <= 3:
+        raise ValueError("Одновременно можно оценивать от 1 до 3 вопросов")
+    limit = asyncio.Semaphore(concurrency)
+    stop = asyncio.Event()
+
+    async def grade(key, payload, calls):
+        before = len(calls)
         try:
             response = await client.chat(payload, [])
             verdict = Verdict.model_validate_json(response.get("content") or "")
@@ -128,11 +149,20 @@ async def evaluate(client, data, rows, pages, output):
             code = str(exc) if isinstance(exc, ProviderError) else "invalid_verdict"
             record["errors"][key] = code
             print(key, code, flush=True)
-            break
+            stop.set()
         finally:
-            record["calls"].extend({"id": key, **asdict(c)} for c in client.calls[before:])
+            record["calls"].extend({"id": key, **asdict(c)} for c in calls[before:])
             update_cost(record)
             save(output, record)
+
+    async def check(key, payload):
+        async with limit:
+            if stop.is_set() or key in record["grades"]:
+                return
+            with client.request_calls() if concurrency > 1 else nullcontext(client.calls) as calls:
+                await grade(key, payload, calls)
+
+    await asyncio.gather(*(check(key, payload) for key, payload in inputs.items()))
     return record
 
 
@@ -174,7 +204,7 @@ def summarize(rows, grades):
 
 def print_metrics(metrics):
     for key, stats in metrics.items():
-        label = "M01 (уточнения)" if key == "clarification" else key
+        label = "M01 (вопросы с недостающими данными)" if key == "clarification" else key
         if stats["pending"]:
             value = f"нет оценки для {stats['pending']} из {stats['total']}"
         elif not stats["total"]:
@@ -191,15 +221,20 @@ async def main():
     group.add_argument("--ids", nargs="+")
     group.add_argument("--split", choices=PARTS)
     parser.add_argument("--model", default=MODEL)
-    parser.add_argument("--execute", action="store_true", help="Разрешить платные запросы к Polza")
+    parser.add_argument("--concurrency", type=int, choices=range(1, 4), default=1)
+    parser.add_argument("--execute", action="store_true", help="Разрешить платные запросы к OpenAI")
     parser.add_argument("--output", help="Имя JSON рядом с прогоном")
+    parser.add_argument(
+        "--current-rubric", action="store_true", help="Оценить старые ответы по текущей разметке"
+    )
     args = parser.parse_args()
-    data = report_data(args.run)
+    data = report_data(args.run, current_rubric=args.current_rubric)
     ids = PARTS[args.split] if args.split else args.ids
     rows = select(data, ids)
     scope = rows if ids is not None else data["rows"]
     label = args.split or ("subset" if args.ids else "all")
-    output = args.run.with_name(args.output or f"{args.run.stem}-judge-{label}.json")
+    prefix = args.run.stem + ("-current" if data["rubric_sha256"] != data["dataset_sha256"] else "")
+    output = args.run.with_name(args.output or f"{prefix}-judge-{label}.json")
     if output.suffix != ".json" or output.resolve() == args.run.resolve():
         parser.error("Нужен отдельный JSON")
     pages = reference_pages()
@@ -210,14 +245,19 @@ async def main():
         print_metrics(summarize(scope, {}))
         print("Без обращения к API")
         return
-    client = PolzaClient(Settings.load().model_copy(update={"chat_model": args.model}))
+    client = ModelClient(
+        Settings.load().model_copy(update={"chat_model": args.model, "reasoning_effort": "none"})
+    )
     try:
-        record = await evaluate(client, data, rows, pages, output)
+        record = await evaluate(client, data, rows, pages, output, concurrency=args.concurrency)
         record["metrics"] = summarize(scope, record["grades"])
         save(output, record)
         print_metrics(record["metrics"])
         print(output)
-        print("Стоимость новых вызовов, ₽", total_cost(client.calls))
+        print(
+            "Оценка стоимости судьи, $",
+            record["cost_usd"] if record["cost_usd"] is not None else "нет данных",
+        )
         if record["errors"]:
             raise SystemExit(1)
     finally:
