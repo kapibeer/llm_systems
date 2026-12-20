@@ -1,0 +1,32 @@
+[
+  {
+    "id": "inis",
+    "title": "Иниш",
+    "file": "games_rules/inis/inis_rules.pdf",
+    "sha256": "f281b96e02f2a5afe869dd7b7bb07004b3c8762539ac94381ea60361626879c5",
+    "pages": 12,
+    "excluded_pages": [
+      1,
+      12
+    ]
+  },
+  {
+    "id": "inis_nemed",
+    "title": "Иниш. Немед",
+    "file": "games_rules/inis/inis_nemed_rules_ru.pdf",
+    "sha256": "08a58a6da1731cb00b370d49f04849c444fb3d4f31dcf1dd7a0360db15b12cf2",
+    "pages": 6,
+    "excluded_pages": [
+      1,
+      6
+    ]
+  },
+  {
+    "id": "inis_seasons",
+    "title": "Иниш. Сезоны",
+    "file": "games_rules/inis/inis_seasons_rules.pdf",
+    "sha256": "60d87571343f33cb81a4a9809f32a6e5bce49cedcd5cef67bf826b01dc8f6ca5",
+    "pages": 4,
+    "excluded_pages": []
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "imperium",
+    "title": "Империя · основная игра",
+    "file": "games_rules/dune empire/dune_imperium_rules.pdf",
+    "sha256": "d8defbbb44835e4b7511f2fe1b707337ae6e7db7126546c31ae057aa6dc90a0e",
+    "pages": 16,
+    "excluded_pages": [
+      1,
+      15
+    ]
+  },
+  {
+    "id": "uprising",
+    "title": "Восстание · основная игра",
+    "file": "games_rules/dune empire/dune_imperium_uprising_rules.pdf",
+    "sha256": "458f143d58eb82b3f1cee73f8f0b38897d17333839916094a3702b8551bdc9ce",
+    "pages": 20,
+    "excluded_pages": [
+      1,
+      19
+    ]
+  },
+  {
+    "id": "imperium_reference",
+    "title": "Империя · ячейки поля",
+    "file": "games_rules/dune empire/dune_imperium_reference.pdf",
+    "sha256": "c1896b16dbe079216ddfd40237270ab8f4f437249c7cbb9b7d695b6d4277b11f",
+    "pages": 2,
+    "excluded_pages": []
+  },
+  {
+    "id": "uprising_reference",
+    "title": "Восстание · ячейки поля",
+    "file": "games_rules/dune empire/dune_imperium_uprising_reference.pdf",
+    "sha256": "da000dec56c4f66a7be58a5d7fb223cfc0c7ab5e92fa8ce640c2c2781690b851",
+    "pages": 2,
+    "excluded_pages": []
+  },
+  {
+    "id": "imperium_solo",
+    "title": "Империя · 1–2 игрока",
+    "file": "games_rules/dune empire/dune_imperium_solo_and_duel_rules.pdf",
+    "sha256": "3ea9787b4d1041111b1c782118e060aa79ba84e89b986e01a5902f2caf8db3dc",
+    "pages": 2,
+    "excluded_pages": []
+  },
+  {
+    "id": "uprising_solo",
+    "title": "Восстание · 1–2 игрока",
+    "file": "games_rules/dune empire/dune_imperium_uprising_1_2_players_rules.pdf",
+    "sha256": "603bcf7ee649e6962f2e7210ee25aa72ab5f8ae7fcab73bba2dd0611d3dd9c2e",
+    "pages": 4,
+    "excluded_pages": []
+  },
+  {
+    "id": "uprising_six",
+    "title": "Восстание · 6 игроков",
+    "file": "games_rules/dune empire/dune_imperium_uprising_6_players_rules.pdf",
+    "sha256": "6a869ba32413bad0d05588f312616e5765cc0bffdc38fd80425db5ac859a74c2",
+    "pages": 8,
+    "excluded_pages": []
+  },
+  {
+    "id": "rise_of_ix",
+    "title": "Расцвет иксианцев",
+    "file": "games_rules/dune empire/dune_imperium_rise_of_ix_rules.pdf",
+    "sha256": "04d7f973f76d7a284c7f4192d00a010a63c78b54b2d4ac65dd07f28c4fa17979",
+    "pages": 13,
+    "excluded_pages": [
+      1,
+      11,
+      13
+    ]
+  },
+  {
+    "id": "immortality",
+    "title": "Бессмертие",
+    "file": "games_rules/dune empire/dune_imperium_immortality_rules.pdf",
+    "sha256": "c545d3f8dec1b9b3812a5c1054deafc4364cbe12512e09c9cbf77c5e59e8f275",
+    "pages": 16,
+    "excluded_pages": [
+      1,
+      15
+    ]
+  },
+  {
+    "id": "bloodlines",
+    "title": "Кровные узы",
+    "file": "games_rules/dune empire/dune_imperium_bloodlines_rules.pdf",
+    "sha256": "73aa2f17e71439a4c0a129ef79c026fe8d7cf8c33113e70c61b58959951bf271",
+    "pages": 12,
+    "excluded_pages": [
+      1,
+      11
+    ]
+  },
+  {
+    "id": "faq",
+    "title": "ЧАВО и исправления от 13.01.2025",
+    "file": "games_rules/dune empire/dune_imperium_faq_1301.pdf",
+    "sha256": "7ae79e6e6f5f944e5f55c312c2be34aee32404b1cdafeba0fba8a1e79d361ca4",
+    "pages": 5,
+    "excluded_pages": []
+  }
+]

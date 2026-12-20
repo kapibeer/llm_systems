@@ -1,0 +1,11 @@
+14.12.2026 · КТ3 · локально без API, ответы модели заданы в тестах
+
+uv run pytest -v --tb=short tests/test_agent.py -k 'second_tool_depends_on_first or retry_once or budget_ends_loop or new_edition_overrides_history or reject_unseen_citation_and_repair'
+
+tests/test_agent.py::test_second_tool_depends_on_first PASSED            [ 16%]
+tests/test_agent.py::test_retry_once[True] PASSED                        [ 33%]
+tests/test_agent.py::test_retry_once[False] PASSED                       [ 50%]
+tests/test_agent.py::test_budget_ends_loop PASSED                        [ 66%]
+tests/test_agent.py::test_new_edition_overrides_history PASSED           [ 83%]
+tests/test_agent.py::test_reject_unseen_citation_and_repair PASSED       [100%]
+======================= 6 passed, 7 deselected in 0.21s ========================
