@@ -6,6 +6,7 @@ from time import perf_counter
 
 import httpx
 
+from domain.entities.dialog import CatalogExamples
 from domain.entities.errors import ProviderError
 from infrastructure.clients.context import check_context
 from infrastructure.config.settings import LEGACY_EMBEDDING, OPENAI_EMBEDDINGS, Settings
@@ -305,5 +306,7 @@ def _response_input(messages, outputs):
                     else {"type": "input_image", "image_url": p["image_url"]["url"]}
                     for p in content
                 ]
+                if isinstance(msg["content"], CatalogExamples):
+                    content = CatalogExamples(content)
             items.append({"role": role, "content": content})
     return items

@@ -63,6 +63,18 @@ def test_unknown_edition_allows_a_supported_definition(db):
     assert result.citations[0]["page"] == 6
 
 
+@pytest.mark.parametrize("source", ["photo", "context_photo", None])
+def test_shared_photo_guidance_only_with_images(db, source):
+    def inspect(messages):
+        expected = Agent.prompt + ("\n" + Agent.photo_guidance if source else "")
+        assert messages[0] == {"role": "system", "content": expected}
+        return {"content": '{"action":"clarify","text":"Что именно?"}'}
+
+    data = {source: b"\xff\xd8\xff"} if source else {}
+    question = Question("Что здесь?", UPRISING, **data)
+    assert ask(db, Script(inspect), question).action == "clarify"
+
+
 @pytest.mark.parametrize("action", ["clarify", "refuse"])
 def test_photo_allows_immediate_decision(db, action):
     question = Question("Что здесь?", UPRISING, photo=b"\xff\xd8\xff")
@@ -343,8 +355,8 @@ def test_reference_photos_are_scoped_deduplicated_and_limited(db):
         refs = messages[5]["content"][1:]
         keys = [p["text"] for p in refs[::2]]
         candidates = [s["id"] for m in messages[3:5] for s in json.loads(m["content"])["symbols"]]
-        assert keys == list(dict.fromkeys(candidates))[:5]
-        assert len(set(keys)) == 5
+        assert keys == list(dict.fromkeys(candidates))[:3]
+        assert len(set(keys)) == 3
         assert [p["image_url"]["url"] for p in refs[1::2]] == [db.symbol_images[k] for k in keys]
         return answer("uprising.20.18")
 
@@ -680,3 +692,106 @@ def test_single_retry_cannot_leak_invalid_photo_output(db):
     reply = ask(db, Script(response, response), q)
     assert reply.reason == "invalid_format" and "https" not in reply.text
     assert [event["phase"] for event in reply.trace] == ["agent", "agent"]
+
+
+def test_compact_search_preserves_explicit_reads_and_citations(db):
+    seen = []
+
+    def reread(messages):
+        payloads = [json.loads(m["content"]) for m in messages if m["role"] == "tool"]
+        first, second = payloads
+
+        def rules(payload):
+            return [r for d in payload["documents"] for s in d["sections"] for r in s["rules"]]
+
+        assert all("text" in r for r in rules(first))
+        repeated = next(r for r in rules(second) if r.get("already_shown"))
+        assert repeated["citation_id"] in {r["citation_id"] for r in rules(first)}
+        seen.append(repeated["citation_id"])
+        return tool("read_rules", ids=seen)
+
+    def finish(messages):
+        payload = json.loads(messages[-1]["content"])
+        assert payload["documents"][0]["sections"][0]["rules"][0]["text"]
+        return answer(*seen)
+
+    async def scenario():
+        agent = Agent(
+            Script(
+                tool("search_rules", query="Агент"),
+                tool("search_rules", query="Агент."),
+                reread,
+                finish,
+            ),
+            db,
+            db.documents,
+        )
+        agent.compact_search = True
+        reply = await agent.ask(Question("Вопрос", UPRISING))
+        assert reply.action == "answer" and reply.citations[0]["citation_ids"] == seen
+
+    asyncio.run(scenario())
+
+
+def test_gap_description_only_in_local_eval(db):
+    from infrastructure.telemetry import public_steps, request, result_fields
+
+    response = {
+        "content": json.dumps(
+            {
+                "action": "refuse",
+                "reason": "no_evidence",
+                "gap": "condition_missing",
+                "missing_evidence": "Проверка приватности " + "x" * 250,
+            }
+        )
+    }
+    for channel in ("telegram", "eval"):
+        script = Script(tool("search_rules", query="Стоимость ячеек"), response)
+        with request(channel) as record:
+            reply = ask(db, script)
+            record.update(result_fields(reply, []))
+        assert script.count == 2 and reply.reason == "no_evidence"
+        assert record["rules_seen"] == len(set(reply.trace[1]["rule_ids"])) > 0
+        assert record["search_status"] == "hits"
+        assert record["gap"] == "condition_missing"
+        assert "условие" in record["refusal_explanation"]
+        root = next(s for s in record["spans"] if s["name"] == "question")
+        assert root["gap"] == record["gap"] and root["rules_seen"] == record["rules_seen"]
+        assert "Проверка приватности" not in str([reply.text, record, public_steps(reply.trace)])
+        if channel == "eval":
+            assert len(reply.trace[-1]["missing_evidence"]) == 160
+        else:
+            assert "Проверка приватности" not in str(reply.trace)
+
+
+def test_refusal_trace_distinguishes_empty_from_skipped_and_ignores_invalid_gap(db):
+    from infrastructure.telemetry import result_fields
+
+    response = {
+        "content": json.dumps(
+            {
+                "action": "refuse",
+                "reason": "no_evidence",
+                "gap": "непроверенный текст",
+                "missing_evidence": {},
+            }
+        )
+    }
+    reply = ask(db, Script(tool("search_rules", query="xxxyyy"), response))
+    fields = result_fields(reply, [])
+    assert fields["gap"] == "unspecified" and fields["search_status"] == "empty"
+    assert fields["rules_seen"] == 0 and "непроверенный" not in str([reply, fields])
+    reply = ask(db, Script({"content": '{"action":"refuse","reason":"strategy"}'}))
+    fields = result_fields(reply, [])
+    assert "gap" not in fields and fields["search_status"] == "not_run"
+    assert "выбору хода" in fields["refusal_explanation"]
+
+
+def test_private_gap_not_accepted_in_answer_or_clarification(db):
+    for action in ("answer", "clarify"):
+        message = {
+            "content": json.dumps({"action": action, "text": "Вопрос", "gap": "rule_missing"})
+        }
+        reply = ask(db, Script(message, message))
+        assert reply.reason == "invalid_format"

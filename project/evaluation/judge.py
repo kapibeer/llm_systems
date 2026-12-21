@@ -120,14 +120,19 @@ def reference_facts(row, pages):
         if ref["Expected_action"] == "clarify":
             facts["Expected_response"] = ref["Answer_criteria"]
     facts["candidate"] = row["result"]["text"]
+    # Одна и та же страница может входить в несколько полных наборов M02.
+    unique_pages = {
+        (item["document_id"], item["page"]): item
+        for group in [row["expected"], *row.get("alternatives", [])]
+        for item in group
+    }
     facts["rules"] = [
         {
             "document": item["title"],
             "page": item["page"],
             "text": pages[item["document_id"], item["page"]],
         }
-        for group in [row["expected"], *row.get("alternatives", [])]
-        for item in group
+        for item in unique_pages.values()
     ]
     return facts
 
@@ -244,7 +249,8 @@ def summarize(rows, grades):
         }
 
     metrics = {
-        key: aggregate(key, rows) for key in ("M01", "M02", "M03", "M04", "M05", "M06", "M07")
+        key: aggregate(key, rows)
+        for key in ("M01", "M02", "M02_answered", "M03", "M04", "M05", "M06", "M07")
     }
     metrics["clarification"] = aggregate(
         "M01", (r for r in rows if r["ref"]["Expected_action"] == "clarify")

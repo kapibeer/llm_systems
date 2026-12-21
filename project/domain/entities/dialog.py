@@ -6,6 +6,10 @@ from pydantic import BaseModel, ConfigDict, Field
 from domain.entities.search import Scope
 
 
+class CatalogExamples(list):
+    """Optional model content: one heading followed by pairs of ID and image."""
+
+
 @dataclass(frozen=True)
 class Question:
     text: str
@@ -48,6 +52,14 @@ class PhotoReading(BaseModel):
     object: str = Field(default="", max_length=250)
     text: str = Field(min_length=1, max_length=2000)
     symbols: list[str] = Field(default_factory=list, max_length=20)
+
+
+EVIDENCE_GAPS = {
+    "rule_missing": "Модель не нашла подходящего правила.",
+    "condition_missing": "По оценке модели, найденное правило не описывает нужное условие.",
+    "edition_missing": "Модель не нашла правил нужной версии или дополнения.",
+    "conflict": "Модель обнаружила расхождение в правилах одной версии.",
+}
 
 
 class Decision(BaseModel):

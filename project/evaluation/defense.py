@@ -9,8 +9,9 @@ from evaluation.calibrate import agreement
 from evaluation.dashboard import attempt_paths, summary
 from evaluation.dataset import CONTROL, visible_rows
 from evaluation.judge import GROUND, PROMPT, V2, judge_inputs, reference_pages, select
-from evaluation.report import read_grades
+from evaluation.report import read_grades, report_data, source_score
 from evaluation.submission import RUNS, checked_judge, checked_run, line
+from infrastructure.telemetry import refusal_fields
 
 NEW = RUNS.parent / "improvement"
 
@@ -152,8 +153,57 @@ def compare():
     calibration(agent, pages)
 
 
-def demo(key):
-    for path in [RUNS / "baseline.json", NEW / "rag.json", *attempt_paths(RUNS / "agent.json")]:
+def explain_refusal(result):
+    trace = result["trace"]
+    reason = result.get("reason")
+    fields = refusal_fields(reason, trace)
+    print(reason or "—", "·", fields["refusal_explanation"])
+    status = {
+        "hits": "есть результаты",
+        "empty": "пустая выдача",
+        "not_run": "не вызывался",
+        "failed": "ошибка",
+    }
+    print(
+        "Поиск —", status[fields["search_status"]], "· уникальных фрагментов", fields["rules_seen"]
+    )
+    if trace and trace[-1].get("missing_evidence"):
+        print("Пояснение модели —", trace[-1]["missing_evidence"])
+
+
+def refusals(path):
+    rows = report_data(path)["rows"]
+    refused = missed = extra = 0
+    for row in rows:
+        result = row["result"]
+        expected = row["ref"]["Expected_action"]
+        if result["action"] != "refuse":
+            if expected == "refuse" and not row["metrics"]["M04"]:
+                missed += 1
+                print(row["id"], "ожидался отказ, получено", result["action"])
+            continue
+        refused += 1
+        extra += 1 - row["metrics"]["M04"]
+        print(row["id"], "· ожидается", expected, "·", result["input"]["text"])
+        explain_refusal(result)
+        if result.get("reason") == "no_evidence" and row["expected"]:
+            hits = [
+                rule
+                for event in result["trace"]
+                for rule in event.get("output", {}).get("rules", [])
+            ]
+            found = any(source_score(g, hits) for g in [row["expected"], *row["alternatives"]])
+            print("Полный набор страниц в выдаче", "есть" if found else "не найден")
+    print("Вопросов", len(rows), "· отказов", refused, "· лишних", extra, "· пропущено", missed)
+
+
+def demo(key, run=None):
+    paths = (
+        [run]
+        if run
+        else [RUNS / "baseline.json", NEW / "rag.json", *attempt_paths(RUNS / "agent.json")]
+    )
+    for path in paths:
         raw = json.loads(path.read_text())
         r = raw["results"].get(key)
         if not r:
@@ -176,14 +226,23 @@ def demo(key):
             if span.get("fallback"):
                 print(span["name"], "→", span["fallback"])
         print(r["action"], r["text"])
+        if r["action"] == "refuse":
+            explain_refusal(r)
         print(", ".join(f"{c['document']} · {c['page']}" for c in r["citations"]))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--trace", choices=visible_rows())
+    view = parser.add_mutually_exclusive_group()
+    view.add_argument("--trace", choices=visible_rows())
+    view.add_argument("--refusals", action="store_true", help="Разобрать отказы по трейсам")
+    parser.add_argument("--run", type=Path, help="Файл прогона для разбора")
     args = parser.parse_args()
     if args.trace:
-        demo(args.trace)
+        demo(args.trace, args.run)
+    elif args.refusals:
+        refusals(args.run or RUNS / "agent.json")
+    elif args.run:
+        parser.error("--run требует --trace или --refusals")
     else:
         compare()

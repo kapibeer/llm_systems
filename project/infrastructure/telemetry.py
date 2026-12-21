@@ -15,6 +15,7 @@ from opentelemetry.sdk.trace import SpanProcessor, TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.trace import StatusCode
 
+from domain.entities.dialog import EVIDENCE_GAPS
 from infrastructure.config.settings import LOCAL
 
 _current = ContextVar("request", default=None)
@@ -99,6 +100,10 @@ def request(channel, **attrs):
                 for key in (
                     "action",
                     "reason",
+                    "gap",
+                    "refusal_explanation",
+                    "rules_seen",
+                    "search_status",
                     "elapsed_ms",
                     "cost_rub",
                     "cost_usd",
@@ -171,6 +176,7 @@ PUBLIC_STEP_FIELDS = {
     "rule_ids",
     "symbol_ids",
     "prompt",
+    "gap",
 }
 
 
@@ -189,6 +195,31 @@ def api_fields(calls):
     }
 
 
+def refusal_fields(reason, trace):
+    """Only fixed labels and observed retrieval facts go to Telegram logs and OTLP."""
+    rules = {key for step in trace for key in step.get("rule_ids", ())}
+    tools = [step for step in trace if step["type"] == "tool"]
+    status = "hits" if rules else "not_run"
+    if tools and not rules:
+        status = "empty" if any(t["status"] == "ok" for t in tools) else "failed"
+    result = {"rules_seen": len(rules), "search_status": status}
+    if reason == "no_evidence":
+        last = trace[-1] if trace else {}
+        gap = last.get("gap")
+        result["gap"] = gap if gap in EVIDENCE_GAPS else "unspecified"
+        explanation = EVIDENCE_GAPS.get(gap, "Модель не указала, чего не хватило.")
+    else:
+        explanation = {
+            "strategy": "Запрос совета по выбору хода.",
+            "out_of_scope": "Запрос выходит за рамки официальных правил.",
+            "unrelated_image": "Модель сочла фото посторонним.",
+            "unsupported": "Игра или редакция отсутствует в базе.",
+            "no_match": "Поиск не нашёл подходящего фрагмента.",
+            "budget": "Исчерпан лимит шагов или вызовов инструментов.",
+        }.get(reason, "Причина отказа не указана.")
+    return {**result, "refusal_explanation": explanation}
+
+
 def result_fields(reply, calls):
     tools = [item for item in reply.trace if item["type"] == "tool"]
     models = [item for item in reply.trace if item["type"] == "model"]
@@ -199,6 +230,7 @@ def result_fields(reply, calls):
 
     return {
         **api_fields([vars(c) for c in calls]),
+        **(refusal_fields(reply.reason, reply.trace) if reply.action == "refuse" else {}),
         "action": reply.action,
         "reason": reply.reason,
         "steps": len(models),

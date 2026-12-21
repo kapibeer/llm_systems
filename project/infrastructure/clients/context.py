@@ -2,6 +2,7 @@
 
 import json
 
+from domain.entities.dialog import CatalogExamples
 from domain.entities.errors import ProviderError
 from infrastructure.telemetry import span
 
@@ -40,7 +41,28 @@ def estimate(body):
 
 
 def check_context(body):
+    """Fit the outgoing request without mutating the agent's message history."""
     usage = estimate(body)
-    with span("context.check", **usage, limit=CONTEXT_LIMIT):
+    initial = usage["budget_used"]
+    omitted = []
+    if initial > CONTEXT_LIMIT:
+        key = "messages" if "messages" in body else "input"
+        items = body[key] = list(body.get(key, []))
+        for i in reversed(range(len(items))):
+            parts = items[i].get("content")
+            if not isinstance(parts, CatalogExamples):
+                continue
+            while usage["budget_used"] > CONTEXT_LIMIT and len(parts) >= 3:
+                omitted.append(parts[-2]["text"])
+                parts = CatalogExamples(parts[:-2])
+                if len(parts) == 1:
+                    items.pop(i)
+                else:
+                    items[i] = {**items[i], "content": parts}
+                usage = estimate(body)
+    with span("context.check", **usage, limit=CONTEXT_LIMIT) as check:
+        if omitted:
+            check.set_attribute("budget_before", initial)
+            check.set_attribute("omitted_reference_ids", omitted)
         if usage["budget_used"] > CONTEXT_LIMIT:
             raise ProviderError("context_limit")

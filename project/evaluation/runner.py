@@ -76,6 +76,8 @@ async def run_cases(
         },
     }
     if app:
+        if label == "text-rag":
+            metadata["ocr"] = getattr(system.ocr, "name", None)
         effort = app.client.settings.reasoning_effort
         metadata.update(
             {
@@ -89,16 +91,18 @@ async def run_cases(
                 "max_output_tokens": 900 if effort == "none" else 2400,
                 "reference_limit": system.reference_limit,
                 "seed": None,
-                "max_steps": 1 if label == "rag" else MAX_STEPS,
-                "max_rule_queries": 1 if label == "rag" else MAX_RULE_QUERIES,
+                "max_steps": 1 if label in ("rag", "text-rag") else MAX_STEPS,
+                "max_rule_queries": 1 if label in ("rag", "text-rag") else MAX_RULE_QUERIES,
                 "request_timeout_s": REQUEST_TIMEOUT,
                 "prompt": system.prompt,
+                "photo_guidance": system.photo_guidance,
                 "agent_version": system.version,
                 "group_rules": system.group_rules,
+                "compact_search": getattr(system, "compact_search", False),
                 "catalog_only": system.catalog_only,
                 "show_editions": system.show_editions,
                 "vector_timeout_s": VECTOR_TIMEOUT,
-                "tools": [] if label == "rag" else TOOL_SCHEMAS,
+                "tools": [] if label in ("rag", "text-rag") else TOOL_SCHEMAS,
             }
         )
     else:

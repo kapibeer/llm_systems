@@ -16,7 +16,7 @@ from infrastructure.config.settings import DATA
 from infrastructure.telemetry import digest
 from usecases.agent import Agent
 from usecases.baseline import Baseline
-from usecases.rag import HybridRag
+from usecases.rag import HybridRag, TextRag
 from usecases.search import SearchUseCase
 
 
@@ -86,6 +86,10 @@ class RecordedRag(RecordedAgent, HybridRag):
     pass
 
 
+class RecordedTextRag(RecordedAgent, TextRag):
+    pass
+
+
 async def replay(path: Path, ids=None):
     raw = json.loads(path.read_text())
     meta = raw["metadata"]
@@ -106,7 +110,7 @@ async def replay(path: Path, ids=None):
             question = eval_question(refs[key])
             saved = raw["results"][key]
             tape = Tape(saved["trace"])
-            if baseline:
+            if baseline or meta.get("system") == "text-rag":
 
                 def ocr(_, tape=tape):
                     item = tape.pop("tool")
@@ -116,6 +120,7 @@ async def replay(path: Path, ids=None):
                         raise OSError
                     return item["text"]
 
+            if baseline:
                 bm25.ocr = ocr
                 reply = await bm25.ask(question)
                 for event in reply.trace:
@@ -126,11 +131,17 @@ async def replay(path: Path, ids=None):
                         raise ValueError(f"Изменилась выдача BM25 для {key}")
             else:
                 db = app.games[family_for(question.scope.edition)] if question.scope else None
-                implementation = RecordedRag if meta.get("system") == "rag" else RecordedAgent
+                implementation = {"rag": RecordedRag, "text-rag": RecordedTextRag}.get(
+                    meta.get("system"), RecordedAgent
+                )
                 agent = implementation(tape, db, db.documents if db else {})
+                if meta.get("system") == "text-rag":
+                    agent.ocr = ocr
                 agent.prompt = meta.get("prompt", agent.prompt)
+                agent.photo_guidance = meta.get("photo_guidance", "")
                 agent.version = meta["agent_version"]
                 agent.group_rules = meta.get("group_rules", False)
+                agent.compact_search = meta.get("compact_search", False)
                 agent.catalog_only = meta.get("catalog_only", False)
                 agent.show_editions = meta.get("show_editions", False)
                 agent.reference_limit = meta.get("reference_limit", 0)

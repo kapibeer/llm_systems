@@ -65,7 +65,11 @@ def stats(records, *, now=None):
         "valid_format_pct": percent(
             sum(actions[k] for k in ("refuse", "clarify", "answer")), attempts
         ),
-        "timeouts": sum(r.get("reason") == "timeout" for r in rows),
+        "timeouts": sum(
+            r.get("reason")
+            in {"timeout", "ConnectTimeout", "ReadTimeout", "WriteTimeout", "PoolTimeout"}
+            for r in rows
+        ),
         "actions": dict(actions),
         "e2e_p50_ms": quantile(times, 0.5),
         "e2e_p95_ms": quantile(times, 0.95),

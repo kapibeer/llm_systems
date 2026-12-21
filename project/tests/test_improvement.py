@@ -4,16 +4,16 @@ import json
 import httpx
 import pytest
 
-from domain.entities.dialog import Question
+from domain.entities.dialog import CatalogExamples, Question
 from domain.entities.errors import ProviderError
 from evaluation import dataset
 from evaluation.dashboard import events, summary
 from evaluation.judge import GROUND, PROMPT, V2, judge_inputs, messages
 from evaluation.replay import replay
 from evaluation.report import report_data
-from evaluation.submission import RUNS
+from evaluation.submission import RUNS, check_files
 from infrastructure.clients.context import CONTEXT_LIMIT, IMAGE_RESERVE, check_context, estimate
-from infrastructure.clients.models import ModelClient
+from infrastructure.clients.models import ModelClient, _response_input
 from infrastructure.config.settings import Settings
 from infrastructure.telemetry import request
 from usecases.agent import Agent
@@ -47,6 +47,43 @@ def test_context_counts_photos_tools_output_and_history(kind):
     body["tools"][0]["description"] = "x" * CONTEXT_LIMIT
     with pytest.raises(ProviderError):
         check_context(body)
+
+
+@pytest.mark.parametrize("kind", ["messages", "input"])
+@pytest.mark.parametrize("keep", [0, 1, 2])
+def test_only_catalog_examples_can_be_removed(kind, keep):
+    def image(name):
+        return {"type": "image_url", "image_url": {"url": name}}
+
+    def text(name):
+        return {"type": "text", "text": name}
+
+    history = [
+        {"role": "user", "content": [text("a"), image("first"), text("b"), image("second")]},
+        {"role": "tool", "content": "rule", "tool_call_id": "read"},
+        {
+            "role": "user",
+            "content": CatalogExamples(
+                [text("refs"), text("A"), image("a"), text("B"), image("b")]
+            ),
+        },
+    ]
+    body = {kind: history if kind == "messages" else _response_input(history, {})}
+    original = json.dumps(history)
+    body["padding"] = "x" * (CONTEXT_LIMIT - (keep + 2) * IMAGE_RESERVE - 6000)
+    with request("eval") as record:
+        check_context(body)
+    assert json.dumps(history) == original
+    assert estimate(body)["images"] == keep + 2
+    assert "first" in json.dumps(body) and "second" in json.dumps(body)
+    assert "rule" in json.dumps(body)
+    assert len(body[kind]) == (3 if keep else 2)
+    check = next(s for s in record["spans"] if s["name"] == "context.check")
+    assert list(check.get("omitted_reference_ids", ())) == ["B", "A"][: 2 - keep]
+    body["padding"] = "x" * CONTEXT_LIMIT
+    with pytest.raises(ProviderError, match="context_limit"):
+        check_context(body)
+    assert estimate(body)["images"] == 2
 
 
 def test_overflow_local_and_remote_no_retry():
@@ -142,3 +179,86 @@ def test_html_export_import(tmp_path):
     assert read_grades(data, path)["003"]["M01"] == 1
     with pytest.raises(ValueError, match="другому прогону"):
         read_grades(report_data(RUNS.parent / "improvement" / "rag.json"), path)
+
+
+def test_refusal_report_separates_retrieval_and_decision(capsys):
+    from evaluation.defense import explain_refusal, refusals
+
+    refusals(RUNS / "agent.json")
+    report = capsys.readouterr().out
+    assert "Вопросов 100 · отказов 20 · лишних 3 · пропущено 3" in report
+    assert report.count("Полный набор страниц в выдаче есть") == 2
+    assert "Пояснение модели" not in report
+    explain_refusal(
+        {
+            "reason": "no_evidence",
+            "trace": [
+                {"type": "tool", "status": "ok", "rule_ids": ["one", "one"]},
+                {
+                    "type": "model",
+                    "gap": "edition_missing",
+                    "missing_evidence": "Нет нужного модуля.",
+                },
+            ],
+        }
+    )
+    detail = capsys.readouterr().out
+    assert "уникальных фрагментов 1" in detail
+    assert "Пояснение модели — Нет нужного модуля." in detail
+
+
+def test_text_rag_ocr_only():
+    from usecases.rag import TextRag
+
+    class Backend:
+        async def rules(self, query, scope):
+            queries.append(query)
+            return []
+
+    class Model:
+        async def chat(self, messages, tools):
+            assert not tools
+            content = json.dumps(messages, ensure_ascii=False)
+            assert "image_url" not in content and "data:image" not in content
+            assert "Оранжевый" in content and "Москва" in content
+            return {"content": '{"action":"clarify","text":"Какой перегон?"}'}
+
+    queries = []
+    question = dataset.load_agent(["014"])["014"]
+    assert question.context_photo and question.photo
+    texts = {question.context_photo: "Оранжевый", question.photo: "Москва"}
+    model = TextRag(Model(), Backend(), ocr=texts.__getitem__)
+    reply = asyncio.run(model.ask(question))
+    assert reply.action == "clarify" and reply.component_ids == []
+    assert len(queries) == 1 and all(t in queries[0] for t in texts.values())
+    assert [t.get("tool") for t in reply.trace] == ["ocr", "ocr", "search_rules", None]
+
+
+def test_text_rag_ocr_failure():
+    from usecases.rag import TextRag
+
+    def unavailable(data):
+        raise OSError
+
+    question = dataset.load_agent(["003"])["003"]
+    reply = asyncio.run(TextRag(None, ocr=unavailable).ask(question))
+    assert reply.action == "error" and reply.reason == "ocr"
+    assert reply.trace[0]["status"] == "error"
+
+
+def test_archived_experiment_prompts_and_retries():
+    runs = RUNS.parent
+    for name in (
+        "final/text-rag-visible.json",
+        "final/text-rag-holdout.json",
+        "improvement/photos/guidance/agent.json",
+    ):
+        meta = json.loads((runs / name).read_text())["metadata"]
+        check_files(meta)
+        with pytest.raises(ValueError, match="Промпт"):
+            check_files({**meta, "prompt": meta["prompt"] + "!"})
+
+    report = summary(runs / "final/v16-visible.json")
+    assert report["n"] == 100 and report["timeouts"] == 0
+    assert report["all_attempts"]["n"] == 103
+    assert report["all_attempts"]["timeouts"] == 3

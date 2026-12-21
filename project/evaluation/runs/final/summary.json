@@ -1,0 +1,930 @@
+{
+  "baseline-holdout": {
+    "metrics": {
+      "M01": {
+        "correct": 6,
+        "scored": 16,
+        "pending": 0,
+        "total": 16,
+        "percent": 37.5
+      },
+      "M02": {
+        "correct": 7,
+        "scored": 13,
+        "pending": 0,
+        "total": 13,
+        "percent": 53.85
+      },
+      "M02_answered": {
+        "correct": 7,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 35.0
+      },
+      "M03": {
+        "correct": 20,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 100.0
+      },
+      "M04": {
+        "correct": 15,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 75.0
+      },
+      "M05": {
+        "correct": 0,
+        "scored": 4,
+        "pending": 0,
+        "total": 4,
+        "percent": 0.0
+      },
+      "M06": {
+        "correct": 0,
+        "scored": 4,
+        "pending": 0,
+        "total": 4,
+        "percent": 0.0
+      },
+      "M07": {
+        "correct": 25,
+        "scored": 25,
+        "pending": 0,
+        "total": 25,
+        "percent": 100.0
+      },
+      "clarification": {
+        "correct": 0,
+        "scored": 3,
+        "pending": 0,
+        "total": 3,
+        "percent": 0.0
+      }
+    },
+    "judge_M01": {
+      "correct": 7,
+      "scored": 16,
+      "pending": 0,
+      "total": 16,
+      "percent": 43.75
+    },
+    "differences": [
+      "H17"
+    ],
+    "overall": [
+      6,
+      20
+    ],
+    "M01_photo": [
+      1,
+      4
+    ],
+    "M01_text": [
+      5,
+      12
+    ],
+    "M01_required": [
+      6,
+      13
+    ],
+    "groundedness": [
+      8,
+      20
+    ],
+    "actions": {
+      "answer": 20
+    },
+    "latency_ms_p50_p95": {
+      "all": [
+        2.049,
+        198.588
+      ],
+      "photo": [
+        181.665,
+        473.339
+      ],
+      "text": [
+        1.52,
+        4.541
+      ]
+    },
+    "steps": 0,
+    "system_usd": 0,
+    "judge_usd": 0.0932125,
+    "ground_usd": 0.057745,
+    "api_errors": 0,
+    "fallbacks": 0,
+    "dataset_sha256": "98362fb2457a6b181367f92e3fada0b92dbc121f0db5f99eebb1ff3f7c17cdb2",
+    "refused_incorrectly": [],
+    "with_history": [
+      2,
+      4
+    ],
+    "within_length": [
+      6,
+      20
+    ],
+    "within_30s": [
+      20,
+      20
+    ],
+    "failed_ids": [],
+    "wrong_ids": [
+      "H02",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H09",
+      "H10",
+      "H13",
+      "H14",
+      "H15",
+      "H16",
+      "H17",
+      "H19",
+      "H20"
+    ]
+  },
+  "text-rag-holdout": {
+    "metrics": {
+      "M01": {
+        "correct": 13,
+        "scored": 16,
+        "pending": 0,
+        "total": 16,
+        "percent": 81.25
+      },
+      "M02": {
+        "correct": 9,
+        "scored": 13,
+        "pending": 0,
+        "total": 13,
+        "percent": 69.23
+      },
+      "M02_answered": {
+        "correct": 10,
+        "scored": 12,
+        "pending": 0,
+        "total": 12,
+        "percent": 83.33
+      },
+      "M03": {
+        "correct": 20,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 100.0
+      },
+      "M04": {
+        "correct": 16,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 80.0
+      },
+      "M05": {
+        "correct": 3,
+        "scored": 4,
+        "pending": 0,
+        "total": 4,
+        "percent": 75.0
+      },
+      "M06": {
+        "correct": 0,
+        "scored": 4,
+        "pending": 0,
+        "total": 4,
+        "percent": 0.0
+      },
+      "M07": {
+        "correct": 25,
+        "scored": 25,
+        "pending": 0,
+        "total": 25,
+        "percent": 100.0
+      },
+      "clarification": {
+        "correct": 3,
+        "scored": 3,
+        "pending": 0,
+        "total": 3,
+        "percent": 100.0
+      }
+    },
+    "judge_M01": {
+      "correct": 12,
+      "scored": 16,
+      "pending": 0,
+      "total": 16,
+      "percent": 75.0
+    },
+    "differences": [
+      "H09"
+    ],
+    "overall": [
+      16,
+      20
+    ],
+    "M01_photo": [
+      2,
+      4
+    ],
+    "M01_text": [
+      11,
+      12
+    ],
+    "M01_required": [
+      10,
+      13
+    ],
+    "groundedness": [
+      11,
+      12
+    ],
+    "actions": {
+      "answer": 12,
+      "refuse": 5,
+      "clarify": 3
+    },
+    "latency_ms_p50_p95": {
+      "all": [
+        2805.471,
+        7190.295
+      ],
+      "photo": [
+        3282.668,
+        10016.192
+      ],
+      "text": [
+        2676.018,
+        7190.295
+      ]
+    },
+    "steps": 20,
+    "system_usd": 0.14665596,
+    "judge_usd": 0.0779975,
+    "ground_usd": 0.040045,
+    "api_errors": 0,
+    "fallbacks": 0,
+    "dataset_sha256": "98362fb2457a6b181367f92e3fada0b92dbc121f0db5f99eebb1ff3f7c17cdb2",
+    "refused_incorrectly": [
+      "H14",
+      "H16"
+    ],
+    "with_history": [
+      4,
+      4
+    ],
+    "within_length": [
+      20,
+      20
+    ],
+    "within_30s": [
+      20,
+      20
+    ],
+    "failed_ids": [],
+    "wrong_ids": [
+      "H06",
+      "H14",
+      "H15",
+      "H16"
+    ]
+  },
+  "rag-holdout": {
+    "metrics": {
+      "M01": {
+        "correct": 14,
+        "scored": 16,
+        "pending": 0,
+        "total": 16,
+        "percent": 87.5
+      },
+      "M02": {
+        "correct": 11,
+        "scored": 13,
+        "pending": 0,
+        "total": 13,
+        "percent": 84.62
+      },
+      "M02_answered": {
+        "correct": 12,
+        "scored": 14,
+        "pending": 0,
+        "total": 14,
+        "percent": 85.71
+      },
+      "M03": {
+        "correct": 20,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 100.0
+      },
+      "M04": {
+        "correct": 19,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 95.0
+      },
+      "M05": {
+        "correct": 4,
+        "scored": 4,
+        "pending": 0,
+        "total": 4,
+        "percent": 100.0
+      },
+      "M06": {
+        "correct": 2,
+        "scored": 4,
+        "pending": 0,
+        "total": 4,
+        "percent": 50.0
+      },
+      "M07": {
+        "correct": 25,
+        "scored": 25,
+        "pending": 0,
+        "total": 25,
+        "percent": 100.0
+      },
+      "clarification": {
+        "correct": 2,
+        "scored": 3,
+        "pending": 0,
+        "total": 3,
+        "percent": 66.67
+      }
+    },
+    "judge_M01": {
+      "correct": 13,
+      "scored": 16,
+      "pending": 0,
+      "total": 16,
+      "percent": 81.25
+    },
+    "differences": [
+      "H04"
+    ],
+    "overall": [
+      18,
+      20
+    ],
+    "M01_photo": [
+      4,
+      4
+    ],
+    "M01_text": [
+      10,
+      12
+    ],
+    "M01_required": [
+      12,
+      13
+    ],
+    "groundedness": [
+      13,
+      14
+    ],
+    "actions": {
+      "answer": 14,
+      "refuse": 5,
+      "clarify": 1
+    },
+    "latency_ms_p50_p95": {
+      "all": [
+        3892.49,
+        10212.513
+      ],
+      "photo": [
+        9693.718,
+        10866.695
+      ],
+      "text": [
+        3830.865,
+        7229.091
+      ]
+    },
+    "steps": 20,
+    "system_usd": 0.20527591,
+    "judge_usd": 0.089165,
+    "ground_usd": 0.04671,
+    "api_errors": 0,
+    "fallbacks": 0,
+    "dataset_sha256": "98362fb2457a6b181367f92e3fada0b92dbc121f0db5f99eebb1ff3f7c17cdb2",
+    "refused_incorrectly": [
+      "H16"
+    ],
+    "with_history": [
+      3,
+      4
+    ],
+    "within_length": [
+      20,
+      20
+    ],
+    "within_30s": [
+      20,
+      20
+    ],
+    "failed_ids": [],
+    "wrong_ids": [
+      "H09",
+      "H16"
+    ]
+  },
+  "agent-holdout": {
+    "metrics": {
+      "M01": {
+        "correct": 12,
+        "scored": 16,
+        "pending": 0,
+        "total": 16,
+        "percent": 75.0
+      },
+      "M02": {
+        "correct": 11,
+        "scored": 13,
+        "pending": 0,
+        "total": 13,
+        "percent": 84.62
+      },
+      "M02_answered": {
+        "correct": 12,
+        "scored": 13,
+        "pending": 0,
+        "total": 13,
+        "percent": 92.31
+      },
+      "M03": {
+        "correct": 20,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 100.0
+      },
+      "M04": {
+        "correct": 18,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 90.0
+      },
+      "M05": {
+        "correct": 4,
+        "scored": 4,
+        "pending": 0,
+        "total": 4,
+        "percent": 100.0
+      },
+      "M06": {
+        "correct": 1,
+        "scored": 4,
+        "pending": 0,
+        "total": 4,
+        "percent": 25.0
+      },
+      "M07": {
+        "correct": 42,
+        "scored": 42,
+        "pending": 0,
+        "total": 42,
+        "percent": 100.0
+      },
+      "clarification": {
+        "correct": 2,
+        "scored": 3,
+        "pending": 0,
+        "total": 3,
+        "percent": 66.67
+      }
+    },
+    "judge_M01": {
+      "correct": 12,
+      "scored": 16,
+      "pending": 0,
+      "total": 16,
+      "percent": 75.0
+    },
+    "differences": [],
+    "overall": [
+      16,
+      20
+    ],
+    "M01_photo": [
+      2,
+      4
+    ],
+    "M01_text": [
+      10,
+      12
+    ],
+    "M01_required": [
+      10,
+      13
+    ],
+    "groundedness": [
+      12,
+      13
+    ],
+    "actions": {
+      "answer": 13,
+      "refuse": 5,
+      "clarify": 2
+    },
+    "latency_ms_p50_p95": {
+      "all": [
+        6234.554,
+        14670.899
+      ],
+      "photo": [
+        9184.028,
+        15395.99
+      ],
+      "text": [
+        6048.835,
+        9689.136
+      ]
+    },
+    "steps": 37,
+    "system_usd": 0.32058615,
+    "judge_usd": 0.08598,
+    "ground_usd": 0.0417725,
+    "api_errors": 0,
+    "fallbacks": 0,
+    "dataset_sha256": "98362fb2457a6b181367f92e3fada0b92dbc121f0db5f99eebb1ff3f7c17cdb2",
+    "refused_incorrectly": [
+      "H06"
+    ],
+    "with_history": [
+      3,
+      4
+    ],
+    "within_length": [
+      20,
+      20
+    ],
+    "within_30s": [
+      20,
+      20
+    ],
+    "failed_ids": [],
+    "wrong_ids": [
+      "H06",
+      "H09",
+      "H13",
+      "H14"
+    ]
+  },
+  "text-rag-visible": {
+    "metrics": {
+      "M01": {
+        "correct": 53,
+        "scored": 80,
+        "pending": 0,
+        "total": 80,
+        "percent": 66.25
+      },
+      "M02": {
+        "correct": 39,
+        "scored": 59,
+        "pending": 0,
+        "total": 59,
+        "percent": 66.1
+      },
+      "M02_answered": {
+        "correct": 40,
+        "scored": 42,
+        "pending": 0,
+        "total": 42,
+        "percent": 95.24
+      },
+      "M03": {
+        "correct": 98,
+        "scored": 100,
+        "pending": 0,
+        "total": 100,
+        "percent": 98.0
+      },
+      "M04": {
+        "correct": 73,
+        "scored": 100,
+        "pending": 0,
+        "total": 100,
+        "percent": 73.0
+      },
+      "M05": {
+        "correct": 17,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 85.0
+      },
+      "M06": {
+        "correct": 0,
+        "scored": 16,
+        "pending": 0,
+        "total": 16,
+        "percent": 0.0
+      },
+      "M07": {
+        "correct": 123,
+        "scored": 123,
+        "pending": 0,
+        "total": 123,
+        "percent": 100.0
+      },
+      "clarification": {
+        "correct": 14,
+        "scored": 21,
+        "pending": 0,
+        "total": 21,
+        "percent": 66.67
+      }
+    },
+    "judge_M01": {
+      "correct": 50,
+      "scored": 80,
+      "pending": 0,
+      "total": 80,
+      "percent": 62.5
+    },
+    "differences": [
+      "005",
+      "038",
+      "082"
+    ],
+    "overall": [
+      70,
+      100
+    ],
+    "M01_photo": [
+      10,
+      21
+    ],
+    "M01_text": [
+      43,
+      59
+    ],
+    "M01_required": [
+      39,
+      59
+    ],
+    "groundedness": [
+      38,
+      42
+    ],
+    "actions": {
+      "refuse": 24,
+      "clarify": 32,
+      "answer": 42,
+      "error": 2
+    },
+    "latency_ms_p50_p95": {
+      "all": [
+        3414.882,
+        7332.321
+      ],
+      "photo": [
+        3908.719,
+        9324.94
+      ],
+      "text": [
+        3164.609,
+        6792.169
+      ]
+    },
+    "steps": 99,
+    "system_usd": 0.77327032,
+    "judge_usd": 0.42966,
+    "ground_usd": 0.152745,
+    "api_errors": 0,
+    "fallbacks": 0,
+    "dataset_sha256": "423691dd50445bffa40b1547c242de1abfe34ad9f113754d157200b8d02bbf63",
+    "refused_incorrectly": [
+      "001",
+      "015",
+      "034",
+      "040",
+      "058",
+      "067",
+      "076"
+    ],
+    "with_history": [
+      11,
+      16
+    ],
+    "within_length": [
+      98,
+      100
+    ],
+    "within_30s": [
+      98,
+      100
+    ],
+    "failed_ids": [
+      "041",
+      "095"
+    ],
+    "wrong_ids": [
+      "001",
+      "002",
+      "004",
+      "011",
+      "014",
+      "015",
+      "021",
+      "022",
+      "024",
+      "027",
+      "028",
+      "033",
+      "034",
+      "037",
+      "040",
+      "041",
+      "051",
+      "058",
+      "061",
+      "062",
+      "067",
+      "070",
+      "074",
+      "076",
+      "081",
+      "084",
+      "085",
+      "089",
+      "095",
+      "098"
+    ]
+  },
+  "v16-visible": {
+    "metrics": {
+      "M01": {
+        "correct": 66,
+        "scored": 80,
+        "pending": 0,
+        "total": 80,
+        "percent": 82.5
+      },
+      "M02": {
+        "correct": 56,
+        "scored": 59,
+        "pending": 0,
+        "total": 59,
+        "percent": 94.92
+      },
+      "M02_answered": {
+        "correct": 63,
+        "scored": 66,
+        "pending": 0,
+        "total": 66,
+        "percent": 95.45
+      },
+      "M03": {
+        "correct": 100,
+        "scored": 102,
+        "pending": 0,
+        "total": 102,
+        "percent": 98.04
+      },
+      "M04": {
+        "correct": 91,
+        "scored": 100,
+        "pending": 0,
+        "total": 100,
+        "percent": 91.0
+      },
+      "M05": {
+        "correct": 18,
+        "scored": 20,
+        "pending": 0,
+        "total": 20,
+        "percent": 90.0
+      },
+      "M06": {
+        "correct": 12,
+        "scored": 16,
+        "pending": 0,
+        "total": 16,
+        "percent": 75.0
+      },
+      "M07": {
+        "correct": 250,
+        "scored": 250,
+        "pending": 0,
+        "total": 250,
+        "percent": 100.0
+      },
+      "clarification": {
+        "correct": 12,
+        "scored": 21,
+        "pending": 0,
+        "total": 21,
+        "percent": 57.14
+      }
+    },
+    "judge_M01": {
+      "correct": 66,
+      "scored": 80,
+      "pending": 0,
+      "total": 80,
+      "percent": 82.5
+    },
+    "differences": [
+      "025",
+      "041",
+      "070",
+      "075"
+    ],
+    "overall": [
+      84,
+      100
+    ],
+    "M01_photo": [
+      20,
+      21
+    ],
+    "M01_text": [
+      46,
+      59
+    ],
+    "M01_required": [
+      54,
+      59
+    ],
+    "groundedness": [
+      54,
+      66
+    ],
+    "actions": {
+      "refuse": 21,
+      "answer": 66,
+      "clarify": 13
+    },
+    "latency_ms_p50_p95": {
+      "all": [
+        7393.605,
+        17116.816
+      ],
+      "photo": [
+        8523.856,
+        20373.821
+      ],
+      "text": [
+        7384.363,
+        16682.468
+      ]
+    },
+    "steps": 220,
+    "system_usd": 2.20506023,
+    "judge_usd": 0.6254925,
+    "ground_usd": 0.2820675,
+    "api_errors": 0,
+    "fallbacks": 0,
+    "dataset_sha256": "423691dd50445bffa40b1547c242de1abfe34ad9f113754d157200b8d02bbf63",
+    "refused_incorrectly": [
+      "001",
+      "011",
+      "096"
+    ],
+    "with_history": [
+      14,
+      16
+    ],
+    "within_length": [
+      100,
+      100
+    ],
+    "within_30s": [
+      100,
+      100
+    ],
+    "failed_ids": [],
+    "wrong_ids": [
+      "001",
+      "007",
+      "011",
+      "020",
+      "027",
+      "036",
+      "040",
+      "044",
+      "069",
+      "070",
+      "075",
+      "084",
+      "085",
+      "091",
+      "096",
+      "098"
+    ]
+  }
+}

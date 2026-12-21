@@ -1,0 +1,2119 @@
+{
+  "baseline": {
+    "file": "baseline-holdout-20261221T150152121465Z.json",
+    "sha256": "d36e9862e1b00c4a83abf71732574554e7fd69de1214b3fcc0e514a87b7897b8",
+    "attempts": 20,
+    "errors": {
+      "H01": {
+        "input": {
+          "text": "Соперник забрал эту фишку. Могу отобрать её «Своевременным наймом»?",
+          "history": "",
+          "game": "Дюна: Империя",
+          "edition": "",
+          "scope": {
+            "edition": "dune",
+            "expansions": null,
+            "players": null,
+            "only_addon": null
+          }
+        },
+        "action": "error",
+        "text": "Не удалось запустить распознавание текста.",
+        "citations": [],
+        "component_ids": [],
+        "reason": "ocr",
+        "trace": [
+          {
+            "type": "tool",
+            "tool": "ocr",
+            "input": "query",
+            "status": "error",
+            "elapsed_ms": 442.32
+          }
+        ],
+        "elapsed_ms": 442.595,
+        "telemetry": {
+          "channel": "eval",
+          "spans": [
+            {
+              "id": "bc33243b9a537f6d",
+              "parent": "fb83481e97f7f4aa",
+              "name": "state.read",
+              "ms": 0.009,
+              "history_chars": 0,
+              "photo": false
+            },
+            {
+              "id": "63ef2463c242e60e",
+              "parent": "fb83481e97f7f4aa",
+              "name": "tool.ocr",
+              "ms": 442.188,
+              "field": "query",
+              "size": 9249,
+              "error_type": "CalledProcessError"
+            },
+            {
+              "id": "8136bbf93e39ad00",
+              "parent": "fb83481e97f7f4aa",
+              "name": "state.release",
+              "ms": 0.013,
+              "persisted": false
+            },
+            {
+              "id": "fb83481e97f7f4aa",
+              "parent": null,
+              "name": "question",
+              "ms": 442.858,
+              "channel": "eval",
+              "case_id": "H01",
+              "photo": true,
+              "action": "error",
+              "reason": "ocr",
+              "elapsed_ms": 442.942,
+              "cost_rub": 0,
+              "cost_usd": 0,
+              "steps": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "edition": "",
+              "tools": 1,
+              "tool_errors": 1,
+              "api_calls": 0,
+              "api_errors": 0,
+              "embedding_calls": 0,
+              "embedding_errors": 0,
+              "fallbacks": 0,
+              "history_after": 0
+            }
+          ],
+          "started_utc": "2026-12-21T15:01:52.124073+00:00",
+          "case_id": "H01",
+          "photo": true,
+          "trace_id": "0abdfd60fb70c85db440287d4676e9f6",
+          "edition": "",
+          "history_hit": false,
+          "history_size": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "embedding_calls": 0,
+          "embedding_errors": 0,
+          "action": "error",
+          "reason": "ocr",
+          "steps": 0,
+          "tools": 1,
+          "tool_errors": 1,
+          "cost_rub": 0,
+          "cost_usd": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "pages": 0,
+          "invalid_format": 0,
+          "history_after": 0,
+          "elapsed_ms": 442.942,
+          "fallbacks": 0
+        },
+        "api": [],
+        "cost_rub": 0,
+        "cost_usd": 0
+      },
+      "H06": {
+        "input": {
+          "text": "Я напала на территорию с таким жетоном. Когда снимаю клан, до укрытия или после?",
+          "history": "",
+          "game": "Иниш",
+          "edition": "Иниш",
+          "scope": {
+            "edition": "inis",
+            "expansions": null,
+            "players": null,
+            "only_addon": null
+          }
+        },
+        "action": "error",
+        "text": "Не удалось запустить распознавание текста.",
+        "citations": [],
+        "component_ids": [],
+        "reason": "ocr",
+        "trace": [
+          {
+            "type": "tool",
+            "tool": "ocr",
+            "input": "query",
+            "status": "error",
+            "elapsed_ms": 58.12
+          }
+        ],
+        "elapsed_ms": 58.178,
+        "telemetry": {
+          "channel": "eval",
+          "spans": [
+            {
+              "id": "5a20d57dfb78102f",
+              "parent": "e1ebacd1f87f49c0",
+              "name": "state.read",
+              "ms": 0.004,
+              "history_chars": 0,
+              "photo": false
+            },
+            {
+              "id": "feadd241018bc5c3",
+              "parent": "e1ebacd1f87f49c0",
+              "name": "tool.ocr",
+              "ms": 57.994,
+              "field": "query",
+              "size": 24214,
+              "error_type": "CalledProcessError"
+            },
+            {
+              "id": "4737da942db41cf8",
+              "parent": "e1ebacd1f87f49c0",
+              "name": "state.release",
+              "ms": 0.009,
+              "persisted": false
+            },
+            {
+              "id": "e1ebacd1f87f49c0",
+              "parent": null,
+              "name": "question",
+              "ms": 58.356,
+              "channel": "eval",
+              "case_id": "H06",
+              "photo": true,
+              "action": "error",
+              "reason": "ocr",
+              "elapsed_ms": 58.35,
+              "cost_rub": 0,
+              "cost_usd": 0,
+              "steps": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "edition": "Иниш",
+              "tools": 1,
+              "tool_errors": 1,
+              "api_calls": 0,
+              "api_errors": 0,
+              "embedding_calls": 0,
+              "embedding_errors": 0,
+              "fallbacks": 0,
+              "history_after": 0
+            }
+          ],
+          "started_utc": "2026-12-21T15:01:52.579887+00:00",
+          "case_id": "H06",
+          "photo": true,
+          "trace_id": "908500d858c5329aa711ee050b70d96a",
+          "edition": "Иниш",
+          "history_hit": false,
+          "history_size": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "embedding_calls": 0,
+          "embedding_errors": 0,
+          "action": "error",
+          "reason": "ocr",
+          "steps": 0,
+          "tools": 1,
+          "tool_errors": 1,
+          "cost_rub": 0,
+          "cost_usd": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "pages": 0,
+          "invalid_format": 0,
+          "history_after": 0,
+          "elapsed_ms": 58.35,
+          "fallbacks": 0
+        },
+        "api": [],
+        "cost_rub": 0,
+        "cost_usd": 0
+      },
+      "H14": {
+        "input": {
+          "text": "В «Европе» я заняла только три перегона из Берлина — синий до Эссена, зелёный до Вены и жёлтый до Варшавы. Сколько вагончиков засчитают для «Европейского экспресса»?",
+          "history": "",
+          "game": "Ticket to Ride",
+          "edition": "Ticket to Ride: Европа",
+          "scope": {
+            "edition": "ttr_europe",
+            "expansions": null,
+            "players": null,
+            "only_addon": null
+          }
+        },
+        "action": "error",
+        "text": "Не удалось запустить распознавание текста.",
+        "citations": [],
+        "component_ids": [],
+        "reason": "ocr",
+        "trace": [
+          {
+            "type": "tool",
+            "tool": "ocr",
+            "input": "query",
+            "status": "error",
+            "elapsed_ms": 58.37
+          }
+        ],
+        "elapsed_ms": 58.415,
+        "telemetry": {
+          "channel": "eval",
+          "spans": [
+            {
+              "id": "1c23732564a17cb7",
+              "parent": "646f0a2b1cc6d26d",
+              "name": "state.read",
+              "ms": 0.004,
+              "history_chars": 0,
+              "photo": false
+            },
+            {
+              "id": "022c1bdba958bf60",
+              "parent": "646f0a2b1cc6d26d",
+              "name": "tool.ocr",
+              "ms": 58.241,
+              "field": "query",
+              "size": 82315,
+              "error_type": "CalledProcessError"
+            },
+            {
+              "id": "653268e196079e10",
+              "parent": "646f0a2b1cc6d26d",
+              "name": "state.release",
+              "ms": 0.009,
+              "persisted": false
+            },
+            {
+              "id": "646f0a2b1cc6d26d",
+              "parent": null,
+              "name": "question",
+              "ms": 58.597,
+              "channel": "eval",
+              "case_id": "H14",
+              "photo": true,
+              "action": "error",
+              "reason": "ocr",
+              "elapsed_ms": 58.592,
+              "cost_rub": 0,
+              "cost_usd": 0,
+              "steps": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "edition": "Ticket to Ride: Европа",
+              "tools": 1,
+              "tool_errors": 1,
+              "api_calls": 0,
+              "api_errors": 0,
+              "embedding_calls": 0,
+              "embedding_errors": 0,
+              "fallbacks": 0,
+              "history_after": 0
+            }
+          ],
+          "started_utc": "2026-12-21T15:01:52.661821+00:00",
+          "case_id": "H14",
+          "photo": true,
+          "trace_id": "a61868bc24ab0c2de491269b74846efc",
+          "edition": "Ticket to Ride: Европа",
+          "history_hit": false,
+          "history_size": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "embedding_calls": 0,
+          "embedding_errors": 0,
+          "action": "error",
+          "reason": "ocr",
+          "steps": 0,
+          "tools": 1,
+          "tool_errors": 1,
+          "cost_rub": 0,
+          "cost_usd": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "pages": 0,
+          "invalid_format": 0,
+          "history_after": 0,
+          "elapsed_ms": 58.592,
+          "fallbacks": 0
+        },
+        "api": [],
+        "cost_rub": 0,
+        "cost_usd": 0
+      },
+      "H15": {
+        "input": {
+          "text": "Сколько очков я получу за этот перегон?",
+          "history": "",
+          "game": "Ticket to Ride",
+          "edition": "",
+          "scope": {
+            "edition": "ticket_to_ride",
+            "expansions": null,
+            "players": null,
+            "only_addon": null
+          }
+        },
+        "action": "error",
+        "text": "Не удалось запустить распознавание текста.",
+        "citations": [],
+        "component_ids": [],
+        "reason": "ocr",
+        "trace": [
+          {
+            "type": "tool",
+            "tool": "ocr",
+            "input": "query",
+            "status": "error",
+            "elapsed_ms": 58.08
+          }
+        ],
+        "elapsed_ms": 58.194,
+        "telemetry": {
+          "channel": "eval",
+          "spans": [
+            {
+              "id": "d2c1d6b16c6879f1",
+              "parent": "21919abc87292ce0",
+              "name": "state.read",
+              "ms": 0.006,
+              "history_chars": 0,
+              "photo": false
+            },
+            {
+              "id": "01744f5e0947a83d",
+              "parent": "21919abc87292ce0",
+              "name": "tool.ocr",
+              "ms": 57.95,
+              "field": "query",
+              "size": 137944,
+              "error_type": "CalledProcessError"
+            },
+            {
+              "id": "410e6d6753a472c5",
+              "parent": "21919abc87292ce0",
+              "name": "state.release",
+              "ms": 0.009,
+              "persisted": false
+            },
+            {
+              "id": "21919abc87292ce0",
+              "parent": null,
+              "name": "question",
+              "ms": 58.394,
+              "channel": "eval",
+              "case_id": "H15",
+              "photo": true,
+              "action": "error",
+              "reason": "ocr",
+              "elapsed_ms": 58.41,
+              "cost_rub": 0,
+              "cost_usd": 0,
+              "steps": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "edition": "",
+              "tools": 1,
+              "tool_errors": 1,
+              "api_calls": 0,
+              "api_errors": 0,
+              "embedding_calls": 0,
+              "embedding_errors": 0,
+              "fallbacks": 0,
+              "history_after": 0
+            }
+          ],
+          "started_utc": "2026-12-21T15:01:52.722597+00:00",
+          "case_id": "H15",
+          "photo": true,
+          "trace_id": "8bafda41b19c7d79316ae15678201af9",
+          "edition": "",
+          "history_hit": false,
+          "history_size": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "embedding_calls": 0,
+          "embedding_errors": 0,
+          "action": "error",
+          "reason": "ocr",
+          "steps": 0,
+          "tools": 1,
+          "tool_errors": 1,
+          "cost_rub": 0,
+          "cost_usd": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "pages": 0,
+          "invalid_format": 0,
+          "history_after": 0,
+          "elapsed_ms": 58.41,
+          "fallbacks": 0
+        },
+        "api": [],
+        "cost_rub": 0,
+        "cost_usd": 0
+      },
+      "H17": {
+        "input": {
+          "text": "В базовой игре могу потратить её на странствие и убрать испытание с союзником? Что станет с союзником?",
+          "history": "",
+          "game": "Дорога приключений",
+          "edition": "",
+          "scope": {
+            "edition": "game:adventure_road",
+            "expansions": null,
+            "players": null,
+            "only_addon": null
+          }
+        },
+        "action": "error",
+        "text": "Не удалось запустить распознавание текста.",
+        "citations": [],
+        "component_ids": [],
+        "reason": "ocr",
+        "trace": [
+          {
+            "type": "tool",
+            "tool": "ocr",
+            "input": "query",
+            "status": "error",
+            "elapsed_ms": 57.75
+          }
+        ],
+        "elapsed_ms": 57.879,
+        "telemetry": {
+          "channel": "eval",
+          "spans": [
+            {
+              "id": "c88b82bfdc395382",
+              "parent": "11c07a51c2b42797",
+              "name": "state.read",
+              "ms": 0.005,
+              "history_chars": 0,
+              "photo": false
+            },
+            {
+              "id": "1b7ff0b7869a6916",
+              "parent": "11c07a51c2b42797",
+              "name": "tool.ocr",
+              "ms": 57.615,
+              "field": "query",
+              "size": 6124,
+              "error_type": "CalledProcessError"
+            },
+            {
+              "id": "709bf2961b36ffa6",
+              "parent": "11c07a51c2b42797",
+              "name": "state.release",
+              "ms": 0.009,
+              "persisted": false
+            },
+            {
+              "id": "11c07a51c2b42797",
+              "parent": null,
+              "name": "question",
+              "ms": 58.089,
+              "channel": "eval",
+              "case_id": "H17",
+              "photo": true,
+              "action": "error",
+              "reason": "ocr",
+              "elapsed_ms": 58.087,
+              "cost_rub": 0,
+              "cost_usd": 0,
+              "steps": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "edition": "",
+              "tools": 1,
+              "tool_errors": 1,
+              "api_calls": 0,
+              "api_errors": 0,
+              "embedding_calls": 0,
+              "embedding_errors": 0,
+              "fallbacks": 0,
+              "history_after": 0
+            }
+          ],
+          "started_utc": "2026-12-21T15:01:52.787126+00:00",
+          "case_id": "H17",
+          "photo": true,
+          "trace_id": "da92f64c32070d3de73a9afdb673fb25",
+          "edition": "",
+          "history_hit": false,
+          "history_size": 0,
+          "api_calls": 0,
+          "api_errors": 0,
+          "embedding_calls": 0,
+          "embedding_errors": 0,
+          "action": "error",
+          "reason": "ocr",
+          "steps": 0,
+          "tools": 1,
+          "tool_errors": 1,
+          "cost_rub": 0,
+          "cost_usd": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "pages": 0,
+          "invalid_format": 0,
+          "history_after": 0,
+          "elapsed_ms": 58.087,
+          "fallbacks": 0
+        },
+        "api": [],
+        "cost_rub": 0,
+        "cost_usd": 0
+      }
+    }
+  },
+  "dev": {
+    "file": "agent-20261220T230832478107Z.json",
+    "sha256": "7a3d98b99cc95ce6b38cfb520edf8a930b175ce9d1b45f3f6feda0156817b18f",
+    "attempts": 52,
+    "errors": {
+      "052": {
+        "input": {
+          "text": "У меня четыре воды. Могу по эффекту агента этой карты заплатить все четыре и взять четыре карты?",
+          "history": "",
+          "game": "Дюна: Империя",
+          "edition": "",
+          "scope": {
+            "edition": "dune",
+            "expansions": null,
+            "players": null,
+            "only_addon": null
+          }
+        },
+        "action": "error",
+        "text": "Не удалось получить ответ от сервиса. Попробуйте позже.",
+        "citations": [],
+        "component_ids": [],
+        "reason": "ConnectTimeout",
+        "trace": [
+          {
+            "step": 1,
+            "type": "model",
+            "phase": "agent",
+            "status": "ReadTimeout",
+            "final": false,
+            "prompt": "2be65367807d7bed",
+            "input_hash": "2267e9bcf91692ec",
+            "retryable": true,
+            "ms": 25016
+          },
+          {
+            "step": 2,
+            "type": "model",
+            "phase": "agent",
+            "status": "ConnectTimeout",
+            "final": false,
+            "prompt": "2be65367807d7bed",
+            "input_hash": "2267e9bcf91692ec",
+            "retryable": true,
+            "ms": 25021
+          }
+        ],
+        "elapsed_ms": 50038.039,
+        "telemetry": {
+          "channel": "eval",
+          "spans": [
+            {
+              "id": "735c591ea6a628f2",
+              "parent": "99b87905732b331d",
+              "name": "state.read",
+              "ms": 0.005,
+              "history_chars": 0,
+              "photo": false
+            },
+            {
+              "id": "ef0d09236e4ceddf",
+              "parent": "debf23ebede88973",
+              "name": "context.check",
+              "ms": 0.004,
+              "text_bytes": 10089,
+              "images": 1,
+              "output_reserve": 2400,
+              "budget_used": 40785,
+              "limit": 240000
+            },
+            {
+              "id": "5f277f9b27cb3077",
+              "parent": "debf23ebede88973",
+              "name": "openai.responses",
+              "ms": 25011,
+              "kind": "responses",
+              "status": "ReadTimeout",
+              "cost_rub": 0.0,
+              "model": "gpt-5.4",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "debf23ebede88973",
+              "parent": "99b87905732b331d",
+              "name": "model.agent",
+              "ms": 25014.558,
+              "step": 1,
+              "prompt": "2be65367807d7bed",
+              "final": false,
+              "messages": 2,
+              "input_hash": "2267e9bcf91692ec",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "f0860ca41c659276",
+              "parent": "39af1dd34ecab188",
+              "name": "context.check",
+              "ms": 0.011,
+              "text_bytes": 10089,
+              "images": 1,
+              "output_reserve": 2400,
+              "budget_used": 40785,
+              "limit": 240000
+            },
+            {
+              "id": "0b83e0593670d46a",
+              "parent": "39af1dd34ecab188",
+              "name": "openai.responses",
+              "ms": 25014,
+              "kind": "responses",
+              "status": "ConnectTimeout",
+              "cost_rub": 0.0,
+              "model": "gpt-5.4",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "39af1dd34ecab188",
+              "parent": "99b87905732b331d",
+              "name": "model.agent",
+              "ms": 25016.71,
+              "step": 2,
+              "prompt": "2be65367807d7bed",
+              "final": false,
+              "messages": 2,
+              "input_hash": "2267e9bcf91692ec",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "8c776da961f32a8e",
+              "parent": "99b87905732b331d",
+              "name": "state.release",
+              "ms": 0.015,
+              "persisted": false
+            },
+            {
+              "id": "99b87905732b331d",
+              "parent": null,
+              "name": "question",
+              "ms": 50038.315,
+              "channel": "eval",
+              "case_id": "052",
+              "photo": true,
+              "action": "error",
+              "reason": "ConnectTimeout",
+              "elapsed_ms": 50038.303,
+              "cost_rub": 0.0,
+              "steps": 2,
+              "edition": "",
+              "tools": 0,
+              "tool_errors": 0,
+              "api_calls": 2,
+              "api_errors": 2,
+              "embedding_calls": 0,
+              "embedding_errors": 0,
+              "fallbacks": 0,
+              "history_after": 0
+            }
+          ],
+          "started_utc": "2026-12-20T23:10:57.604064+00:00",
+          "case_id": "052",
+          "photo": true,
+          "trace_id": "1054c94b83452bd486c3965851ed6c58",
+          "edition": "",
+          "history_hit": false,
+          "history_size": 0,
+          "api_calls": 2,
+          "api_errors": 2,
+          "embedding_calls": 0,
+          "embedding_errors": 0,
+          "action": "error",
+          "reason": "ConnectTimeout",
+          "steps": 2,
+          "tools": 0,
+          "tool_errors": 0,
+          "cost_rub": 0.0,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "pages": 0,
+          "invalid_format": 0,
+          "history_after": 0,
+          "elapsed_ms": 50038.303,
+          "fallbacks": 0
+        },
+        "api": [
+          {
+            "kind": "responses",
+            "ms": 25011,
+            "status": "ReadTimeout",
+            "input_tokens": null,
+            "output_tokens": null,
+            "cost_rub": 0.0,
+            "model": "gpt-5.4",
+            "cost_usd": null,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          },
+          {
+            "kind": "responses",
+            "ms": 25014,
+            "status": "ConnectTimeout",
+            "input_tokens": null,
+            "output_tokens": null,
+            "cost_rub": 0.0,
+            "model": "gpt-5.4",
+            "cost_usd": null,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          }
+        ],
+        "cost_rub": 0.0,
+        "cost_usd": null
+      },
+      "051": {
+        "input": {
+          "text": "Что означает этот глаз среди значков агента на карте?",
+          "history": "",
+          "game": "Дюна: Империя",
+          "edition": "",
+          "scope": {
+            "edition": "dune",
+            "expansions": null,
+            "players": null,
+            "only_addon": null
+          }
+        },
+        "action": "error",
+        "text": "Не удалось получить ответ от сервиса. Попробуйте позже.",
+        "citations": [],
+        "component_ids": [],
+        "reason": "ConnectTimeout",
+        "trace": [
+          {
+            "step": 1,
+            "type": "model",
+            "phase": "agent",
+            "status": "tools",
+            "final": false,
+            "prompt": "2be65367807d7bed",
+            "input_hash": "542fc91905d92ebe",
+            "response": {
+              "content": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "id": "call_d144a0cc26274595b718b2f81db8e07c",
+                  "function": {
+                    "name": "search_symbols",
+                    "arguments": "{\"query\":\"глаз значок агента карта глаз | значок глаза на ячейке агента\"}"
+                  }
+                }
+              ]
+            },
+            "ms": 2201,
+            "reference_ids": [
+              "dune:icon:взять_интригу",
+              "dune:icon:внедрение",
+              "dune:icon:шпион"
+            ]
+          },
+          {
+            "type": "tool",
+            "step": 1,
+            "tool": "search_symbols",
+            "attempt": 1,
+            "status": "ok",
+            "arguments": "{\"query\":\"глаз значок агента карта глаз | значок глаза на ячейке агента\"}",
+            "output": {
+              "rules": [
+                {
+                  "citation_id": "uprising.09.04",
+                  "document_id": "uprising",
+                  "document": "Восстание · основная игра",
+                  "page": 9,
+                  "title": "Символы агентов",
+                  "text": "На картах встречаются следующие символы агентов:\nИмператор, Гильдия Космогации, Бене Гессерит, Фримены, Ландсраад, Город, Торговля Пряностью, Шпион.\nУ карты «Имперский куратор» 2 символа агентов. Символ «Император» позволяет отправить агента в любую из 2 ячеек Императора. Символ «шпион» позволяет отправить агента в любую ячейку рядом с наблюдательным пунктом, в котором у вас есть шпион.\nНа поле стало больше ячеек, требующих 2 влияния в той или иной фракции, а также появился новый символ агента — шпион.",
+                  "editions": [
+                    "uprising"
+                  ]
+                },
+                {
+                  "citation_id": "uprising.11.03",
+                  "document_id": "uprising",
+                  "document": "Восстание · основная игра",
+                  "page": 11,
+                  "title": "Два шпиона и символ агента",
+                  "text": "Если у вас есть сразу 2 шпиона в разных наблюдательных пунктах рядом с одной и той же ячейкой, вы можете вернуть обоих шпионов, отправив агента в эту ячейку. При этом вы обязаны применить разные эффекты. Например, отправив агента в ячейку «Научная станция», рядом с которой есть 2 ваших шпиона, вы можете вернуть одного шпиона для разведки, а другого для внедрения; применить дважды разведку нельзя.\nСимвол агента «шпион» позволяет отправить агента в любую ячейку рядом с наблюдательным пунктом, в котором есть ваш шпион (при этом, если ячейка не занята, шпиона возвращать не нужно).",
+                  "editions": [
+                    "uprising"
+                  ]
+                },
+                {
+                  "citation_id": "uprising.20.09",
+                  "document_id": "uprising",
+                  "document": "Восстание · основная игра",
+                  "page": 20,
+                  "title": "Взять карту интриги",
+                  "text": "Возьмите карту из колоды интриг. Держите её втайне от других игроков и отдельно от своих основных карт. У вас может быть сколько угодно карт интриг, и вы можете смотреть их в любое время.",
+                  "editions": [
+                    "uprising"
+                  ]
+                },
+                {
+                  "citation_id": "imperium.16.06",
+                  "document_id": "imperium",
+                  "document": "Империя · основная игра",
+                  "page": 16,
+                  "title": "Взять карту интриги",
+                  "text": "Возьмите карту из колоды интриг. Держите её втайне от других игроков и отдельно от своих основных карт. У вас может быть сколько угодно карт интриг, и вы можете смотреть их в любое время.",
+                  "editions": [
+                    "imperium"
+                  ]
+                },
+                {
+                  "citation_id": "rise_of_ix.12.03",
+                  "document_id": "rise_of_ix",
+                  "document": "Расцвет иксианцев",
+                  "page": 12,
+                  "title": "Внедрение",
+                  "text": "Внедрение Это особый символ агента с частью его силуэта, который позволяет вам отправить своего агента в ячейку, занятую вражеским агентом (данный символ означает внедрение во фракцию Фрименов; остальные символы выглядят аналогично).",
+                  "editions": [
+                    "imperium",
+                    "uprising"
+                  ]
+                },
+                {
+                  "citation_id": "rise_of_ix.07.04",
+                  "document_id": "rise_of_ix",
+                  "document": "Расцвет иксианцев",
+                  "page": 7,
+                  "title": "Внедрение",
+                  "text": "Внедрение\nЭтот символ выглядит как обычный символ агента, но с частью силуэта фишки агента. Он означает, что вы можете внедрить своего агента, то есть отправить его в ячейку с указанным символом, даже если она занята одним или несколькими вражескими агентами.\nАгент Риты занял ячейку «Контрабанда» на поле. Роман разыгрывает карту «Делегат КООАМ», которая позволяет внедрить агента в занятую ячейку с символом «Торговля Пряностью». Пользуясь этим, Роман отправляет своего агента в ячейку «Контрабанда».\nВы не можете внедрить агента в ячейку, занятую вашим агентом: этот эффект действует только по отношению к вражеским агентам.\nВы не можете внедрить агента в ячейку, отмеченную с помощью карты «Голос».\nЕсли вы разыгрываете карту заговора «Посол доброй воли», чтобы добавить символы фракций к карте с символом внедрения, эффект внедрения не распространяется на добавленные символы.",
+                  "editions": [
+                    "imperium",
+                    "uprising"
+                  ]
+                },
+                {
+                  "citation_id": "faq.01.07",
+                  "document_id": "faq",
+                  "document": "ЧАВО и исправления от 13.01.2025",
+                  "page": 1,
+                  "title": "Внедрение",
+                  "text": "Внедрение. Разыгрывая карту с символом внедрения для отправки агента, вы можете отправить агента в ячейку, уже занятую агентом соперника. Но вы можете и отправить агента в пустую ячейку с соответствующим символом.",
+                  "editions": [
+                    "imperium",
+                    "uprising"
+                  ]
+                }
+              ],
+              "symbols": [
+                {
+                  "id": "dune:icon:шпион",
+                  "name": "Шпион",
+                  "kind": "icon",
+                  "appearance": "Белый глаз на серой плашке, значок агента",
+                  "meaning": "Можно отправить агента в ячейку рядом со своим шпионом. Если ячейка свободна, шпиона можно оставить на месте.",
+                  "source_ids": [
+                    "uprising.09.04",
+                    "uprising.11.03"
+                  ]
+                },
+                {
+                  "id": "dune:icon:взять_интригу",
+                  "name": "Взять интригу",
+                  "kind": "icon",
+                  "appearance": "Тёмная карта с золотым глазом",
+                  "meaning": "Взять карту из колоды интриг.",
+                  "source_ids": [
+                    "uprising.20.09",
+                    "imperium.16.06"
+                  ]
+                },
+                {
+                  "id": "dune:icon:внедрение",
+                  "name": "Внедрение",
+                  "kind": "icon",
+                  "appearance": "Символ агента с частью силуэта сбоку",
+                  "meaning": "Позволяет отправить агента в занятую соперником ячейку.",
+                  "source_ids": [
+                    "rise_of_ix.12.03",
+                    "rise_of_ix.07.04",
+                    "faq.01.07"
+                  ]
+                }
+              ]
+            },
+            "rule_ids": [
+              "uprising.09.04",
+              "uprising.11.03",
+              "uprising.20.09",
+              "imperium.16.06",
+              "rise_of_ix.12.03",
+              "rise_of_ix.07.04",
+              "faq.01.07"
+            ],
+            "symbol_ids": [
+              "dune:icon:шпион",
+              "dune:icon:взять_интригу",
+              "dune:icon:внедрение"
+            ],
+            "ms": 533
+          },
+          {
+            "step": 2,
+            "type": "model",
+            "phase": "agent",
+            "status": "ReadTimeout",
+            "final": false,
+            "prompt": "2be65367807d7bed",
+            "input_hash": "522b9b8ac3bf8e36",
+            "retryable": true,
+            "ms": 25075
+          },
+          {
+            "step": 3,
+            "type": "model",
+            "phase": "agent",
+            "status": "ConnectTimeout",
+            "final": false,
+            "prompt": "2be65367807d7bed",
+            "input_hash": "522b9b8ac3bf8e36",
+            "retryable": true,
+            "ms": 25042
+          }
+        ],
+        "elapsed_ms": 52851.918,
+        "telemetry": {
+          "channel": "eval",
+          "spans": [
+            {
+              "id": "e9a0008c23a06c50",
+              "parent": "2167844060201cb2",
+              "name": "state.read",
+              "ms": 0.004,
+              "history_chars": 0,
+              "photo": false
+            },
+            {
+              "id": "9ac38020ca40153e",
+              "parent": "6ca0bd1ae8458f68",
+              "name": "context.check",
+              "ms": 0.003,
+              "text_bytes": 10012,
+              "images": 1,
+              "output_reserve": 2400,
+              "budget_used": 40708,
+              "limit": 240000
+            },
+            {
+              "id": "a143c6822df2a6fb",
+              "parent": "6ca0bd1ae8458f68",
+              "name": "openai.responses",
+              "ms": 2197,
+              "kind": "responses",
+              "status": "ok",
+              "input_tokens": 3291,
+              "output_tokens": 62,
+              "cost_rub": 0.0,
+              "model": "gpt-5.4",
+              "cost_usd": 0.0068535,
+              "cached_tokens": 1024,
+              "reasoning_tokens": 24
+            },
+            {
+              "id": "6ca0bd1ae8458f68",
+              "parent": "2167844060201cb2",
+              "name": "model.agent",
+              "ms": 2200.028,
+              "step": 1,
+              "prompt": "2be65367807d7bed",
+              "final": false,
+              "messages": 2,
+              "input_hash": "542fc91905d92ebe",
+              "tool_calls": 1
+            },
+            {
+              "id": "7f127838e4582d99",
+              "parent": "6b7f786f6da22cd4",
+              "name": "openai.embeddings",
+              "ms": 513,
+              "kind": "embeddings",
+              "status": "ok",
+              "input_tokens": 29,
+              "output_tokens": 0,
+              "cost_rub": 0.0,
+              "model": "text-embedding-3-large",
+              "cost_usd": 3.77e-06
+            },
+            {
+              "id": "6b7f786f6da22cd4",
+              "parent": "90b25f17f13c9c08",
+              "name": "retrieval.symbols.vector",
+              "ms": 527.848
+            },
+            {
+              "id": "90b25f17f13c9c08",
+              "parent": "2167844060201cb2",
+              "name": "tool.search_symbols",
+              "ms": 533.292,
+              "step": 1,
+              "attempt": 1,
+              "rules": [
+                "uprising.09.04",
+                "uprising.11.03",
+                "uprising.20.09",
+                "imperium.16.06",
+                "rise_of_ix.12.03",
+                "rise_of_ix.07.04",
+                "faq.01.07"
+              ],
+              "symbols": [
+                "dune:icon:шпион",
+                "dune:icon:взять_интригу",
+                "dune:icon:внедрение"
+              ]
+            },
+            {
+              "id": "0804f1b21a008cc6",
+              "parent": "016e580b40ce1643",
+              "name": "context.check",
+              "ms": 0.005,
+              "text_bytes": 21885,
+              "images": 4,
+              "output_reserve": 2400,
+              "budget_used": 124981,
+              "limit": 240000
+            },
+            {
+              "id": "6a389b9d2ace0b71",
+              "parent": "016e580b40ce1643",
+              "name": "openai.responses",
+              "ms": 25072,
+              "kind": "responses",
+              "status": "ReadTimeout",
+              "cost_rub": 0.0,
+              "model": "gpt-5.4",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "016e580b40ce1643",
+              "parent": "2167844060201cb2",
+              "name": "model.agent",
+              "ms": 25073.774,
+              "step": 2,
+              "prompt": "2be65367807d7bed",
+              "final": false,
+              "messages": 5,
+              "input_hash": "522b9b8ac3bf8e36",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "980858597fdb0277",
+              "parent": "80c127aeb672a31f",
+              "name": "context.check",
+              "ms": 0.007,
+              "text_bytes": 21885,
+              "images": 4,
+              "output_reserve": 2400,
+              "budget_used": 124981,
+              "limit": 240000
+            },
+            {
+              "id": "953a73b0f40e8706",
+              "parent": "80c127aeb672a31f",
+              "name": "openai.responses",
+              "ms": 25039,
+              "kind": "responses",
+              "status": "ConnectTimeout",
+              "cost_rub": 0.0,
+              "model": "gpt-5.4",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "80c127aeb672a31f",
+              "parent": "2167844060201cb2",
+              "name": "model.agent",
+              "ms": 25039.37,
+              "step": 3,
+              "prompt": "2be65367807d7bed",
+              "final": false,
+              "messages": 5,
+              "input_hash": "522b9b8ac3bf8e36",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "f6155d0e81c2c05d",
+              "parent": "2167844060201cb2",
+              "name": "state.release",
+              "ms": 0.006,
+              "persisted": false
+            },
+            {
+              "id": "2167844060201cb2",
+              "parent": null,
+              "name": "question",
+              "ms": 52852.046,
+              "channel": "eval",
+              "case_id": "051",
+              "photo": true,
+              "action": "error",
+              "reason": "ConnectTimeout",
+              "elapsed_ms": 52852.034,
+              "cost_rub": 0.0,
+              "steps": 3,
+              "edition": "",
+              "tools": 1,
+              "tool_errors": 0,
+              "api_calls": 4,
+              "api_errors": 2,
+              "embedding_calls": 1,
+              "embedding_errors": 0,
+              "fallbacks": 0,
+              "history_after": 0
+            }
+          ],
+          "started_utc": "2026-12-20T23:10:54.829348+00:00",
+          "case_id": "051",
+          "photo": true,
+          "trace_id": "81a058dc6a52ef51351b68599f335bc6",
+          "edition": "",
+          "history_hit": false,
+          "history_size": 0,
+          "api_calls": 4,
+          "api_errors": 2,
+          "embedding_calls": 1,
+          "embedding_errors": 0,
+          "action": "error",
+          "reason": "ConnectTimeout",
+          "steps": 3,
+          "tools": 1,
+          "tool_errors": 0,
+          "cost_rub": 0.0,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "pages": 0,
+          "invalid_format": 0,
+          "history_after": 0,
+          "elapsed_ms": 52852.034,
+          "fallbacks": 0
+        },
+        "api": [
+          {
+            "kind": "responses",
+            "ms": 2197,
+            "status": "ok",
+            "input_tokens": 3291,
+            "output_tokens": 62,
+            "cost_rub": 0.0,
+            "model": "gpt-5.4",
+            "cost_usd": 0.0068535,
+            "cached_tokens": 1024,
+            "reasoning_tokens": 24
+          },
+          {
+            "kind": "embeddings",
+            "ms": 513,
+            "status": "ok",
+            "input_tokens": 29,
+            "output_tokens": 0,
+            "cost_rub": 0.0,
+            "model": "text-embedding-3-large",
+            "cost_usd": 3.77e-06,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          },
+          {
+            "kind": "responses",
+            "ms": 25072,
+            "status": "ReadTimeout",
+            "input_tokens": null,
+            "output_tokens": null,
+            "cost_rub": 0.0,
+            "model": "gpt-5.4",
+            "cost_usd": null,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          },
+          {
+            "kind": "responses",
+            "ms": 25039,
+            "status": "ConnectTimeout",
+            "input_tokens": null,
+            "output_tokens": null,
+            "cost_rub": 0.0,
+            "model": "gpt-5.4",
+            "cost_usd": null,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          }
+        ],
+        "cost_rub": 0.0,
+        "cost_usd": null
+      },
+      "050": {
+        "input": {
+          "text": "Если другой игрок открыл III акт, а я ещё не собрала три карты истории для II акта, могу ли я брать карты из III акта?",
+          "history": "",
+          "game": "Дорога приключений",
+          "edition": "",
+          "scope": {
+            "edition": "game:adventure_road",
+            "expansions": null,
+            "players": null,
+            "only_addon": null
+          }
+        },
+        "action": "error",
+        "text": "Не удалось получить ответ от сервиса. Попробуйте позже.",
+        "citations": [],
+        "component_ids": [],
+        "reason": "ConnectTimeout",
+        "trace": [
+          {
+            "step": 1,
+            "type": "model",
+            "phase": "agent",
+            "status": "tools",
+            "final": false,
+            "prompt": "bef6022ce29188f4",
+            "input_hash": "129adb9d2dfa8295",
+            "response": {
+              "content": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "id": "call_f703dc1a2a89494aadc155cd03061c70",
+                  "function": {
+                    "name": "search_rules",
+                    "arguments": "{\"query\": \"Дорога приключений III акт открыт другой игрок а я не собрал три карты истории II акта могу ли брать карты III акта акт карты истории\"}"
+                  }
+                },
+                {
+                  "type": "function",
+                  "id": "call_e02c035dffe443d09c8bd50101a64b64",
+                  "function": {
+                    "name": "search_rules",
+                    "arguments": "{\"query\": \"Дорога приключений карты истории акт II акт III брать карты следующего акта если не завершил предыдущий\"}"
+                  }
+                },
+                {
+                  "type": "function",
+                  "id": "call_96b6ab837cac4cb1ba77f97eb8ff6046",
+                  "function": {
+                    "name": "search_symbols",
+                    "arguments": "{\"query\": \"карта истории|акт II|акт III\"}"
+                  }
+                }
+              ]
+            },
+            "ms": 2555
+          },
+          {
+            "type": "tool",
+            "step": 1,
+            "tool": "search_rules",
+            "attempt": 1,
+            "status": "ok",
+            "arguments": "{\"query\": \"Дорога приключений III акт открыт другой игрок а я не собрал три карты истории II акта могу ли брать карты III акта акт карты истории\"}",
+            "output": {
+              "rules": [
+                {
+                  "citation_id": "adventure_road_origins.21.05",
+                  "document_id": "adventure_road_origins",
+                  "document": "Дорога приключений. Истоки",
+                  "page": 21,
+                  "title": "Вопросы по картам",
+                  "text": "Если другой игрок открыл II акт, но я ещё не успел собрать три карты истории под своей картой происхождения, могу ли я брать черты и сталкиваться с испытаниями из II акта? Да! Всем игрокам доступны открытые карты из любого акта, который для них ещё не завершён. Но при этом вы обязаны заполнять вашу историю по порядку. Например, если под вашей картой происхождения всего 2 карты истории, а вы прошли испытание из II акта, вы обязаны положить полученную карту под свою карту происхождения.",
+                  "editions": [
+                    "adventure_road_origins"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_stormlight_archive.16.03",
+                  "document_id": "adventure_road_stormlight_archive",
+                  "document": "Дорога приключений. Архив Буресвета",
+                  "page": 16,
+                  "title": "Вопросы по картам",
+                  "text": "Если другой игрок открыл II акт, но я ещё не успел собрать три карты истории под своей картой происхождения, могу ли я брать черты и сталкиваться с испытаниями из II акта? Да! Всем игрокам доступны открытые карты из любого акта, который для них ещё не завершён. Но при этом вы обязаны заполнять вашу историю по порядку. Например, если под вашей картой происхождения всего 2 карты истории, а вы прошли испытание из II акта, вы обязаны положить полученную карту под карту происхождения. Риск — благородное дело: так вы сможете сократить отставание по очкам, но не забывайте, что каждый новый акт сложнее предыдущего, а брать черты и сталкиваться с испытаниями из предыдущих актов нельзя.",
+                  "editions": [
+                    "adventure_road_stormlight_archive"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road.15.03",
+                  "document_id": "adventure_road",
+                  "document": "Дорога приключений",
+                  "page": 15,
+                  "title": "Вопросы по картам",
+                  "text": "Если другой игрок открыл II-й акт, но я еще не успел собрать три карты истории под своей картой происхождения, могу ли я брать черты и сталкиваться с испытаниями из II-го акта? Да! Все игроки могут выбрать открытые карты из любого акта, который для них еще не завершен. При этом вы обязаны заполнять вашу историю по порядку: если вы прошли испытание из II-го акта, когда под вашей картой происхождения есть всего две карты, вы обязаны положить ее под карту происхождения, чтобы «заполнить» ее первой! Риск — благородное дело: так вы сможете сократить отставание по очкам, но не забывайте, что каждый новый акт сложнее предыдущего.",
+                  "editions": [
+                    "adventure_road"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_origins.09.01",
+                  "document_id": "adventure_road_origins",
+                  "document": "Дорога приключений. Истоки",
+                  "page": 9,
+                  "title": "История персонажа",
+                  "text": "Добавьте карту в свою историю В свой ход вы можете взять себе черту характера либо попытаться пройти испытание. Вы можете выбрать карту истории только из доступного для вас акта. Взяв карту истории, поместите её на свой планшет игрока: • Карты I акта — под карту происхождения. • Карты II акта — под карту класса. • Карты III акта — под карту судьбы. • Под карту наследия карты помещать нельзя. Если под вашей картой происхождения, класса или судьбы есть 3 карты, для вас этот акт заканчивается: вы больше не можете брать себе черты или сталкиваться с испытаниями из этого акта. Игроки могут брать карты истории из любого открытого акта, который для них не закончился, но обязаны подкладывать их под карты персонажа по порядку (подробнее об этом — на стр. 13).",
+                  "editions": [
+                    "adventure_road_origins"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_origins.14.02",
+                  "document_id": "adventure_road_origins",
+                  "document": "Дорога приключений. Истоки",
+                  "page": 14,
+                  "title": "Конец акта",
+                  "text": "Если под вашей картой происхождения, стремления или судьбы есть 3 карты истории, для вас этот акт заканчивается: вы больше не можете брать себе черты или сталкиваться с испытаниями из этого акта. Игроки могут брать карты истории из любого открытого акта, который для них не закончился, но обязаны подкладывать их под карты персонажа по порядку (т. е. взяв черту из II акта, вы обязаны положить её под карту происхождения, если под ней меньше трёх карт). Если в начале вашего хода у вас уже есть 3 карты из одного акта, откройте карты следующего, перевернув их лицом вверх, если это ещё не было сделано. Если под вашей картой класса есть 3 карты истории, в свой следующий ход вы обязаны столкнуться с начальным злодеем прежде, чем начать III акт (подробнее — на стр. 14). Во время последнего хода каждый игрок обязан столкнуться с финальным злодеем (подробнее — на стр. 14) — даже если вы не успели собрать 9 карт истории.",
+                  "editions": [
+                    "adventure_road_origins"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_origins.21.04",
+                  "document_id": "adventure_road_origins",
+                  "document": "Дорога приключений. Истоки",
+                  "page": 21,
+                  "title": "Что произойдёт, если я опущусь в самый низ шкалы Тьмы?",
+                  "text": "Что произойдёт, если я опущусь в самый низ шкалы Тьмы? Самое низкое положение на шкале — 4 очка Тьмы. Достигнув этого уровня, вы не можете опуститься ниже и пользоваться рунами Тьмы (кроме тех случаев, когда эффект карты антигероя даёт вам такую возможность). Если вы теряете 1 очко Тьмы (получив солнце), вы возвращаетесь на уровень трёх лун.",
+                  "editions": [
+                    "adventure_road_origins"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_origins.21.06",
+                  "document_id": "adventure_road_origins",
+                  "document": "Дорога приключений. Истоки",
+                  "page": 21,
+                  "title": "Что значит «по пути» способности или значка истории?",
+                  "text": "Что значит «по пути» способности или значка истории? Учитываются символы, которые выбранный путь добавляет в историю. Например, первый эффект Варвара за 2 фишки опыта даёт +1 на пути Телосложения. В «Таинственной пещере» это «Выжить в одиночку», а не «Спасти товарищей». У злодеев тоже есть путь. Бонус действует против Тёмного Владыки, но не против Невесты Тёмного Владыки.",
+                  "editions": [
+                    "adventure_road_origins"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_stormlight_archive.16.02",
+                  "document_id": "adventure_road_stormlight_archive",
+                  "document": "Дорога приключений. Архив Буресвета",
+                  "page": 16,
+                  "title": "Что произойдёт, если я опущусь в самый низ шкалы Тьмы?",
+                  "text": "Что произойдёт, если я опущусь в самый низ шкалы Тьмы? Самое низкое положение на шкале — 4 очка Тьмы (четыре луны). Достигнув этого уровня, вы не можете опуститься ниже и пользоваться рунами Тьмы (кроме тех случаев, когда эффект карты антигероя даёт вам такую возможность). Если вы теряете 1 очко Тьмы (получив солнце), вы возвращаетесь на уровень трёх лун.",
+                  "editions": [
+                    "adventure_road_stormlight_archive"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_stormlight_archive.16.04",
+                  "document_id": "adventure_road_stormlight_archive",
+                  "document": "Дорога приключений. Архив Буресвета",
+                  "page": 16,
+                  "title": "Если я получаю плюс к результату броска по определённому пути испытания, распространяется ли этот плюс на всё испытание?",
+                  "text": "Если я получаю плюс к результату броска по определённому пути испытания, распространяется ли этот плюс на всё испытание? Нет. Некоторые карты («Лекарь», «Паршенди», «Крестьянин» и другие) увеличивают или уменьшают результат броска в зависимости от наград за выбранный путь. Эффект этих карт действует только в том случае, если вы решаете пройти испытание по такому пути (например, по пути, дающему знак, с картой происхождения «Крестьянин»).",
+                  "editions": [
+                    "adventure_road_stormlight_archive"
+                  ]
+                }
+              ],
+              "symbols": []
+            },
+            "rule_ids": [
+              "adventure_road_origins.21.05",
+              "adventure_road_stormlight_archive.16.03",
+              "adventure_road.15.03",
+              "adventure_road_origins.09.01",
+              "adventure_road_origins.14.02",
+              "adventure_road_origins.21.04",
+              "adventure_road_origins.21.06",
+              "adventure_road_stormlight_archive.16.02",
+              "adventure_road_stormlight_archive.16.04"
+            ],
+            "symbol_ids": [],
+            "ms": 913
+          },
+          {
+            "type": "tool",
+            "step": 1,
+            "tool": "search_rules",
+            "attempt": 1,
+            "status": "ok",
+            "arguments": "{\"query\": \"Дорога приключений карты истории акт II акт III брать карты следующего акта если не завершил предыдущий\"}",
+            "output": {
+              "rules": [
+                {
+                  "citation_id": "adventure_road_origins.09.01",
+                  "document_id": "adventure_road_origins",
+                  "document": "Дорога приключений. Истоки",
+                  "page": 9,
+                  "title": "История персонажа",
+                  "text": "Добавьте карту в свою историю В свой ход вы можете взять себе черту характера либо попытаться пройти испытание. Вы можете выбрать карту истории только из доступного для вас акта. Взяв карту истории, поместите её на свой планшет игрока: • Карты I акта — под карту происхождения. • Карты II акта — под карту класса. • Карты III акта — под карту судьбы. • Под карту наследия карты помещать нельзя. Если под вашей картой происхождения, класса или судьбы есть 3 карты, для вас этот акт заканчивается: вы больше не можете брать себе черты или сталкиваться с испытаниями из этого акта. Игроки могут брать карты истории из любого открытого акта, который для них не закончился, но обязаны подкладывать их под карты персонажа по порядку (подробнее об этом — на стр. 13).",
+                  "editions": [
+                    "adventure_road_origins"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_stormlight_archive.16.03",
+                  "document_id": "adventure_road_stormlight_archive",
+                  "document": "Дорога приключений. Архив Буресвета",
+                  "page": 16,
+                  "title": "Вопросы по картам",
+                  "text": "Если другой игрок открыл II акт, но я ещё не успел собрать три карты истории под своей картой происхождения, могу ли я брать черты и сталкиваться с испытаниями из II акта? Да! Всем игрокам доступны открытые карты из любого акта, который для них ещё не завершён. Но при этом вы обязаны заполнять вашу историю по порядку. Например, если под вашей картой происхождения всего 2 карты истории, а вы прошли испытание из II акта, вы обязаны положить полученную карту под карту происхождения. Риск — благородное дело: так вы сможете сократить отставание по очкам, но не забывайте, что каждый новый акт сложнее предыдущего, а брать черты и сталкиваться с испытаниями из предыдущих актов нельзя.",
+                  "editions": [
+                    "adventure_road_stormlight_archive"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road.09.04",
+                  "document_id": "adventure_road",
+                  "document": "Дорога приключений",
+                  "page": 9,
+                  "title": "Пример перехода к следующему акту",
+                  "text": "Пример: Конец I-го акта В ходе I-го акта Ксюша взяла себе одну черту и преодолела два испытания: время идти дальше! Во время прохождения II-го акта она будет размещать все новые карты под карту стремления «Связанный честью». Если на следующем ходу Ксюши II-й акт еще не открыт, она сможет открыть его, перевернув все карты в соответствующем ряду лицом вверх — и карты из этого ряда станут доступны всем игрокам.",
+                  "editions": [
+                    "adventure_road"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_origins.14.02",
+                  "document_id": "adventure_road_origins",
+                  "document": "Дорога приключений. Истоки",
+                  "page": 14,
+                  "title": "Конец акта",
+                  "text": "Если под вашей картой происхождения, стремления или судьбы есть 3 карты истории, для вас этот акт заканчивается: вы больше не можете брать себе черты или сталкиваться с испытаниями из этого акта. Игроки могут брать карты истории из любого открытого акта, который для них не закончился, но обязаны подкладывать их под карты персонажа по порядку (т. е. взяв черту из II акта, вы обязаны положить её под карту происхождения, если под ней меньше трёх карт). Если в начале вашего хода у вас уже есть 3 карты из одного акта, откройте карты следующего, перевернув их лицом вверх, если это ещё не было сделано. Если под вашей картой класса есть 3 карты истории, в свой следующий ход вы обязаны столкнуться с начальным злодеем прежде, чем начать III акт (подробнее — на стр. 14). Во время последнего хода каждый игрок обязан столкнуться с финальным злодеем (подробнее — на стр. 14) — даже если вы не успели собрать 9 карт истории.",
+                  "editions": [
+                    "adventure_road_origins"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road.15.03",
+                  "document_id": "adventure_road",
+                  "document": "Дорога приключений",
+                  "page": 15,
+                  "title": "Вопросы по картам",
+                  "text": "Если другой игрок открыл II-й акт, но я еще не успел собрать три карты истории под своей картой происхождения, могу ли я брать черты и сталкиваться с испытаниями из II-го акта? Да! Все игроки могут выбрать открытые карты из любого акта, который для них еще не завершен. При этом вы обязаны заполнять вашу историю по порядку: если вы прошли испытание из II-го акта, когда под вашей картой происхождения есть всего две карты, вы обязаны положить ее под карту происхождения, чтобы «заполнить» ее первой! Риск — благородное дело: так вы сможете сократить отставание по очкам, но не забывайте, что каждый новый акт сложнее предыдущего.",
+                  "editions": [
+                    "adventure_road"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_origins.09.02",
+                  "document_id": "adventure_road_origins",
+                  "document": "Дорога приключений. Истоки",
+                  "page": 9,
+                  "title": "Получение черты",
+                  "text": "Приобрести черту Характер вашего персонажа, его профессия, события из его жизни — вот примеры отличительных черт. У каждой карты черты есть только один возможный «путь». Если вы решаете приобрести черту из вашего текущего акта, возьмите её карту и выполните указанный на ней эффект. Затем поместите карту черты на свой планшет игрока под соответствующую карту персонажа так, чтобы верхняя полоса на карте была видна. Указанные на верхней полосе руны способностей, знаки судьбы и другие награды становятся частью вашей истории. Если в вашем текущем акте есть карта черты, вы всегда можете взять её и добавить в свою историю. Испытания делают вашего персонажа намного сильнее, но они не даются просто так — чтобы заслужить награду, вам предстоит столкнуться с испытанием и пройти его (подробнее об испытаниях — на стр. 9).",
+                  "editions": [
+                    "adventure_road_origins"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_stormlight_archive.16.02",
+                  "document_id": "adventure_road_stormlight_archive",
+                  "document": "Дорога приключений. Архив Буресвета",
+                  "page": 16,
+                  "title": "Что произойдёт, если я опущусь в самый низ шкалы Тьмы?",
+                  "text": "Что произойдёт, если я опущусь в самый низ шкалы Тьмы? Самое низкое положение на шкале — 4 очка Тьмы (четыре луны). Достигнув этого уровня, вы не можете опуститься ниже и пользоваться рунами Тьмы (кроме тех случаев, когда эффект карты антигероя даёт вам такую возможность). Если вы теряете 1 очко Тьмы (получив солнце), вы возвращаетесь на уровень трёх лун.",
+                  "editions": [
+                    "adventure_road_stormlight_archive"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_stormlight_archive.16.04",
+                  "document_id": "adventure_road_stormlight_archive",
+                  "document": "Дорога приключений. Архив Буресвета",
+                  "page": 16,
+                  "title": "Если я получаю плюс к результату броска по определённому пути испытания, распространяется ли этот плюс на всё испытание?",
+                  "text": "Если я получаю плюс к результату броска по определённому пути испытания, распространяется ли этот плюс на всё испытание? Нет. Некоторые карты («Лекарь», «Паршенди», «Крестьянин» и другие) увеличивают или уменьшают результат броска в зависимости от наград за выбранный путь. Эффект этих карт действует только в том случае, если вы решаете пройти испытание по такому пути (например, по пути, дающему знак, с картой происхождения «Крестьянин»).",
+                  "editions": [
+                    "adventure_road_stormlight_archive"
+                  ]
+                }
+              ],
+              "symbols": []
+            },
+            "rule_ids": [
+              "adventure_road_origins.09.01",
+              "adventure_road_stormlight_archive.16.03",
+              "adventure_road.09.04",
+              "adventure_road_origins.14.02",
+              "adventure_road.15.03",
+              "adventure_road_origins.09.02",
+              "adventure_road_stormlight_archive.16.02",
+              "adventure_road_stormlight_archive.16.04"
+            ],
+            "symbol_ids": [],
+            "ms": 892
+          },
+          {
+            "type": "tool",
+            "step": 1,
+            "tool": "search_symbols",
+            "attempt": 1,
+            "status": "ok",
+            "arguments": "{\"query\": \"карта истории|акт II|акт III\"}",
+            "output": {
+              "rules": [
+                {
+                  "citation_id": "adventure_road.06.03",
+                  "document_id": "adventure_road",
+                  "document": "Дорога приключений",
+                  "page": 6,
+                  "title": "Пример черты",
+                  "text": "Пример: новая черта персонажа В свой первый ход Ксюша решает взять себе черту «Искатель приключений». Для этого она тратит 1 фишку опыта. Ксюша помещает карту этой черты под свою карту истории. Теперь у ее персонажа есть значок истории и значок (телосложения).",
+                  "editions": [
+                    "adventure_road"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road.06.02",
+                  "document_id": "adventure_road",
+                  "document": "Дорога приключений",
+                  "page": 6,
+                  "title": "Получение черты",
+                  "text": "Приобрести черту Характер вашего персонажа, его профессия, события из его жизни — вот примеры отличительных черт. У каждой карты черты есть только один возможный «путь». Вы можете приобрести черту, если выполните все условия, указанные на карте. Когда вы берете карту черты, поместите ее под соответствующую карту истории (за исключением случаев, описанных в разделе «Конец акта» на стр. 7). • Карты I-го акта — под карту происхождения. • Карты II-го акта — под карту стремления. • Карты III-го акта — под карту судьбы. Поместите новую черту под карту истории так, чтобы ее верхняя часть была видна. Указанные на верхней полосе руны способностей, знаки судьбы и другие награды становятся частью вашей истории.",
+                  "editions": [
+                    "adventure_road"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road.05.01",
+                  "document_id": "adventure_road",
+                  "document": "Дорога приключений",
+                  "page": 5,
+                  "title": "Подготовка колод",
+                  "text": "3. Подготовьте колоды истории Разместите в центре стола три колоды истории, колоду героя и колоду антигероя. Если вы играете в первый раз, советуем перед началом игры убрать из колод историй все карты союзников и карты злодеев (а также связанные с ними карты «Дворянин», «Выживший», «Клятва мщения», «Наследник престола», «Мастер над шпионами» и «Вероломное предательство») и добавить их в игру в последующих партиях. Рядом с каждой колодой истории выложите в ряд лицом вниз карты. Они образуют три игровых акта. • При игре от 1 до 3 игроков выложите по 4 карты каждого акта (как на иллюстрации ниже). • При игре на 4 игроков — по 5 карт каждого акта. После этого переверните все карты I-го акта лицом вверх. Поставьте рядом органайзер с основными рунами, рунами способностей и рунами Тьмы так, чтобы все могли дотянуться до них. Руны являются общими для всех игроков. (Подробнее о рунах можно прочесть на стр. 5.)",
+                  "editions": [
+                    "adventure_road"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road.04.02",
+                  "document_id": "adventure_road",
+                  "document": "Дорога приключений",
+                  "page": 4,
+                  "title": "Создание персонажа",
+                  "text": "Три карты персонажа, выбранные вами, образуют его историю. Поместите их на планшет персонажа: карту происхождения — в левый столбец (лицом вверх), стремления — в средний (лицом вверх), а судьбы — в правый (лицом вниз, но вы можете посмотреть ее в любое время). В ходе игры история вашего персонажа станет богаче и обзаведется множеством деталей. Вот некоторые из них: • Руны способностей, которыми вы сможете воспользоваться. • Триумфы и трагедии, которые принесут вам очки в конце игры. • Особые силы, указанные на картах персонажа, и знаки судьбы. В левой части планшета персонажа находится шкала тьмы — она показывает, насколько ваш персонаж погряз во зле. В начале игры все персонажи находятся на грани между добром и злом: поместите ваш маркер героя на третье деление сверху. Когда вы совершаете (значок злого деяния), опустите маркер на одно деление вниз, а когда совершаете (значок доброго деяния), поднимите на одно деление вверх. Шкала тьмы определяет, можете ли вы разыгрывать из руки карты героя или антигероя и бросать руны Тьмы, а также влияет на ваш результат в конце игры.",
+                  "editions": [
+                    "adventure_road"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_stormlight_archive.10.02",
+                  "document_id": "adventure_road_stormlight_archive",
+                  "document": "Дорога приключений. Архив Буресвета",
+                  "page": 10,
+                  "title": "Знак Сияющих",
+                  "text": "Знак Сияющих Знак Сияющих — особый значок истории. В конце игры за них как обычно подсчитываются очки (см. выше). Кроме того, эти значки позволят вашему персонажу использовать особые способности на картах. Например, десять карт судьбы, связанных с орденами Сияющих, имеют эффект, который работает, только если у вас есть достаточно значков Сияющих (например, «Если у вас есть четыре знака Сияющих»). Некоторые карты позволят вам временно получить дополнительные значки сияющих («до конца хода»), чтобы использовать эти способности раньше обычного. Значки Сияющих, полученные таким образом, не учитываются при подсчёте очков в конце игры.",
+                  "editions": [
+                    "adventure_road_stormlight_archive"
+                  ]
+                },
+                {
+                  "citation_id": "adventure_road_stormlight_archive.10.03",
+                  "document_id": "adventure_road_stormlight_archive",
+                  "document": "Дорога приключений. Архив Буресвета",
+                  "page": 10,
+                  "title": "Ограничение рун Тьмы",
+                  "text": "Дополнительные правила Вы не можете добавлять к броску руны Тьмы, если выбранный вами путь испытания даёт знак Сияющих. В этом случае также игнорируйте эффекты карт, которые добавляют руны Тьмы в ваш бросок (например, «Поддаться Азарту»). Если на карте судьбы вашего персонажа есть значок Сияющих, откройте её, начиная с III акта.",
+                  "editions": [
+                    "adventure_road_stormlight_archive"
+                  ]
+                }
+              ],
+              "symbols": [
+                {
+                  "id": "adventure_road:card:черта",
+                  "name": "Черта",
+                  "kind": "card",
+                  "appearance": "Карта истории с одним открытым краем",
+                  "meaning": "После выполнения условия получения добавьте черту в историю персонажа.",
+                  "source_ids": [
+                    "adventure_road.06.03",
+                    "adventure_road.06.02"
+                  ]
+                },
+                {
+                  "id": "adventure_road:board:планшет_персонажа",
+                  "name": "Планшет персонажа",
+                  "kind": "board",
+                  "appearance": "Прямоугольный планшет с тремя столбцами",
+                  "meaning": "Места для карт персонажа и его истории. Слева находится шкала Тьмы.",
+                  "source_ids": [
+                    "adventure_road.04.02"
+                  ]
+                },
+                {
+                  "id": "adventure_road:card:второй_акт",
+                  "name": "Второй акт",
+                  "kind": "card",
+                  "appearance": "Синяя рубашка с римской II",
+                  "meaning": "Собранные карты II акта размещаются под стремлением.",
+                  "source_ids": [
+                    "adventure_road.05.01",
+                    "adventure_road.06.02"
+                  ]
+                },
+                {
+                  "id": "adventure_road:card:первый_акт",
+                  "name": "Первый акт",
+                  "kind": "card",
+                  "appearance": "Коричневая рубашка с римской I",
+                  "meaning": "Собранные карты I акта размещаются под происхождением.",
+                  "source_ids": [
+                    "adventure_road.05.01",
+                    "adventure_road.06.02"
+                  ]
+                },
+                {
+                  "id": "adventure_road:card:третий_акт",
+                  "name": "Третий акт",
+                  "kind": "card",
+                  "appearance": "Бордовая рубашка с римской III",
+                  "meaning": "Собранные карты III акта размещаются под судьбой.",
+                  "source_ids": [
+                    "adventure_road.05.01",
+                    "adventure_road.06.02"
+                  ]
+                },
+                {
+                  "id": "adventure_road_stormlight_archive:card:карта_судьбы_ордена",
+                  "name": "Карта судьбы ордена",
+                  "kind": "card",
+                  "appearance": "Карта с круглым знаком Сияющих",
+                  "meaning": "Эффект требует указанное число знаков Сияющих. Откройте такую карту с III акта.",
+                  "source_ids": [
+                    "adventure_road_stormlight_archive.10.02",
+                    "adventure_road_stormlight_archive.10.03"
+                  ]
+                }
+              ]
+            },
+            "rule_ids": [
+              "adventure_road.06.03",
+              "adventure_road.06.02",
+              "adventure_road.05.01",
+              "adventure_road.04.02",
+              "adventure_road_stormlight_archive.10.02",
+              "adventure_road_stormlight_archive.10.03"
+            ],
+            "symbol_ids": [
+              "adventure_road:card:черта",
+              "adventure_road:board:планшет_персонажа",
+              "adventure_road:card:второй_акт",
+              "adventure_road:card:первый_акт",
+              "adventure_road:card:третий_акт",
+              "adventure_road_stormlight_archive:card:карта_судьбы_ордена"
+            ],
+            "ms": 909
+          },
+          {
+            "step": 2,
+            "type": "model",
+            "phase": "agent",
+            "status": "ReadTimeout",
+            "final": false,
+            "prompt": "bef6022ce29188f4",
+            "input_hash": "ff92c13946b8001e",
+            "retryable": true,
+            "ms": 25011
+          },
+          {
+            "step": 3,
+            "type": "model",
+            "phase": "agent",
+            "status": "ConnectTimeout",
+            "final": false,
+            "prompt": "bef6022ce29188f4",
+            "input_hash": "ff92c13946b8001e",
+            "retryable": true,
+            "ms": 25013
+          }
+        ],
+        "elapsed_ms": 53500.078,
+        "telemetry": {
+          "channel": "eval",
+          "spans": [
+            {
+              "id": "c46f9d8e640791eb",
+              "parent": "e51a743a43aa6f32",
+              "name": "state.read",
+              "ms": 0.005,
+              "history_chars": 0,
+              "photo": false
+            },
+            {
+              "id": "8af1ebde6cd4681f",
+              "parent": "a41066bbbec713fa",
+              "name": "context.check",
+              "ms": 0.004,
+              "text_bytes": 8837,
+              "images": 0,
+              "output_reserve": 2400,
+              "budget_used": 15533,
+              "limit": 240000
+            },
+            {
+              "id": "f61cdcd9aeadbb89",
+              "parent": "a41066bbbec713fa",
+              "name": "openai.responses",
+              "ms": 2552,
+              "kind": "responses",
+              "status": "ok",
+              "input_tokens": 1261,
+              "output_tokens": 151,
+              "cost_rub": 0.0,
+              "model": "gpt-5.4",
+              "cost_usd": 0.0031135,
+              "cached_tokens": 1024,
+              "reasoning_tokens": 27
+            },
+            {
+              "id": "a41066bbbec713fa",
+              "parent": "e51a743a43aa6f32",
+              "name": "model.agent",
+              "ms": 2554.418,
+              "step": 1,
+              "prompt": "bef6022ce29188f4",
+              "final": false,
+              "messages": 2,
+              "input_hash": "129adb9d2dfa8295",
+              "tool_calls": 3
+            },
+            {
+              "id": "9a5fe9bbec0f1733",
+              "parent": "816b0f28d5bccda7",
+              "name": "openai.embeddings",
+              "ms": 869,
+              "kind": "embeddings",
+              "status": "ok",
+              "input_tokens": 40,
+              "output_tokens": 0,
+              "cost_rub": 0.0,
+              "model": "text-embedding-3-large",
+              "cost_usd": 5.2e-06
+            },
+            {
+              "id": "816b0f28d5bccda7",
+              "parent": "c3d7cc90e29894ff",
+              "name": "retrieval.vector",
+              "ms": 887.042
+            },
+            {
+              "id": "c3d7cc90e29894ff",
+              "parent": "e51a743a43aa6f32",
+              "name": "tool.search_rules",
+              "ms": 891.344,
+              "step": 1,
+              "attempt": 1,
+              "rules": [
+                "adventure_road_origins.09.01",
+                "adventure_road_stormlight_archive.16.03",
+                "adventure_road.09.04",
+                "adventure_road_origins.14.02",
+                "adventure_road.15.03",
+                "adventure_road_origins.09.02",
+                "adventure_road_stormlight_archive.16.02",
+                "adventure_road_stormlight_archive.16.04"
+              ],
+              "symbols": []
+            },
+            {
+              "id": "81d2085c9449a5eb",
+              "parent": "a13699306f3dcadf",
+              "name": "openai.embeddings",
+              "ms": 897,
+              "kind": "embeddings",
+              "status": "ok",
+              "input_tokens": 56,
+              "output_tokens": 0,
+              "cost_rub": 0.0,
+              "model": "text-embedding-3-large",
+              "cost_usd": 7.28e-06
+            },
+            {
+              "id": "a13699306f3dcadf",
+              "parent": "4882a06e78dd85c6",
+              "name": "retrieval.vector",
+              "ms": 907.713
+            },
+            {
+              "id": "4882a06e78dd85c6",
+              "parent": "e51a743a43aa6f32",
+              "name": "tool.search_rules",
+              "ms": 912.395,
+              "step": 1,
+              "attempt": 1,
+              "rules": [
+                "adventure_road_origins.21.05",
+                "adventure_road_stormlight_archive.16.03",
+                "adventure_road.15.03",
+                "adventure_road_origins.09.01",
+                "adventure_road_origins.14.02",
+                "adventure_road_origins.21.04",
+                "adventure_road_origins.21.06",
+                "adventure_road_stormlight_archive.16.02",
+                "adventure_road_stormlight_archive.16.04"
+              ],
+              "symbols": []
+            },
+            {
+              "id": "253d5f238e5af15d",
+              "parent": "a53a0028f71292b9",
+              "name": "openai.embeddings",
+              "ms": 901,
+              "kind": "embeddings",
+              "status": "ok",
+              "input_tokens": 13,
+              "output_tokens": 0,
+              "cost_rub": 0.0,
+              "model": "text-embedding-3-large",
+              "cost_usd": 1.69e-06
+            },
+            {
+              "id": "a53a0028f71292b9",
+              "parent": "d5fa023a2e39210e",
+              "name": "retrieval.symbols.vector",
+              "ms": 907.3
+            },
+            {
+              "id": "d5fa023a2e39210e",
+              "parent": "e51a743a43aa6f32",
+              "name": "tool.search_symbols",
+              "ms": 908.698,
+              "step": 1,
+              "attempt": 1,
+              "rules": [
+                "adventure_road.06.03",
+                "adventure_road.06.02",
+                "adventure_road.05.01",
+                "adventure_road.04.02",
+                "adventure_road_stormlight_archive.10.02",
+                "adventure_road_stormlight_archive.10.03"
+              ],
+              "symbols": [
+                "adventure_road:card:черта",
+                "adventure_road:board:планшет_персонажа",
+                "adventure_road:card:второй_акт",
+                "adventure_road:card:первый_акт",
+                "adventure_road:card:третий_акт",
+                "adventure_road_stormlight_archive:card:карта_судьбы_ордена"
+              ]
+            },
+            {
+              "id": "1aa3635e927a8b28",
+              "parent": "f646902f221da4a1",
+              "name": "context.check",
+              "ms": 0.005,
+              "text_bytes": 46409,
+              "images": 0,
+              "output_reserve": 2400,
+              "budget_used": 53805,
+              "limit": 240000
+            },
+            {
+              "id": "5bf1eb63250d5b20",
+              "parent": "f646902f221da4a1",
+              "name": "openai.responses",
+              "ms": 25007,
+              "kind": "responses",
+              "status": "ReadTimeout",
+              "cost_rub": 0.0,
+              "model": "gpt-5.4",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "f646902f221da4a1",
+              "parent": "e51a743a43aa6f32",
+              "name": "model.agent",
+              "ms": 25010.363,
+              "step": 2,
+              "prompt": "bef6022ce29188f4",
+              "final": false,
+              "messages": 6,
+              "input_hash": "ff92c13946b8001e",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "b23d28df7e4bb201",
+              "parent": "6125e68c1be6b834",
+              "name": "context.check",
+              "ms": 0.016,
+              "text_bytes": 46409,
+              "images": 0,
+              "output_reserve": 2400,
+              "budget_used": 53805,
+              "limit": 240000
+            },
+            {
+              "id": "9a167e5b82aca54c",
+              "parent": "6125e68c1be6b834",
+              "name": "openai.responses",
+              "ms": 25009,
+              "kind": "responses",
+              "status": "ConnectTimeout",
+              "cost_rub": 0.0,
+              "model": "gpt-5.4",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "6125e68c1be6b834",
+              "parent": "e51a743a43aa6f32",
+              "name": "model.agent",
+              "ms": 25012.331,
+              "step": 3,
+              "prompt": "bef6022ce29188f4",
+              "final": false,
+              "messages": 6,
+              "input_hash": "ff92c13946b8001e",
+              "error_type": "ProviderError"
+            },
+            {
+              "id": "b8cbdd8eb135e6ab",
+              "parent": "e51a743a43aa6f32",
+              "name": "state.release",
+              "ms": 0.018,
+              "persisted": false
+            },
+            {
+              "id": "e51a743a43aa6f32",
+              "parent": null,
+              "name": "question",
+              "ms": 53500.438,
+              "channel": "eval",
+              "case_id": "050",
+              "photo": false,
+              "action": "error",
+              "reason": "ConnectTimeout",
+              "elapsed_ms": 53500.419,
+              "cost_rub": 0.0,
+              "steps": 3,
+              "edition": "",
+              "tools": 3,
+              "tool_errors": 0,
+              "api_calls": 6,
+              "api_errors": 2,
+              "embedding_calls": 3,
+              "embedding_errors": 0,
+              "fallbacks": 0,
+              "history_after": 0
+            }
+          ],
+          "started_utc": "2026-12-20T23:10:54.826828+00:00",
+          "case_id": "050",
+          "photo": false,
+          "trace_id": "a648375ad72ba03462275c8dd8c78875",
+          "edition": "",
+          "history_hit": false,
+          "history_size": 0,
+          "api_calls": 6,
+          "api_errors": 2,
+          "embedding_calls": 3,
+          "embedding_errors": 0,
+          "action": "error",
+          "reason": "ConnectTimeout",
+          "steps": 3,
+          "tools": 3,
+          "tool_errors": 0,
+          "cost_rub": 0.0,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "pages": 0,
+          "invalid_format": 0,
+          "history_after": 0,
+          "elapsed_ms": 53500.419,
+          "fallbacks": 0
+        },
+        "api": [
+          {
+            "kind": "responses",
+            "ms": 2552,
+            "status": "ok",
+            "input_tokens": 1261,
+            "output_tokens": 151,
+            "cost_rub": 0.0,
+            "model": "gpt-5.4",
+            "cost_usd": 0.0031135,
+            "cached_tokens": 1024,
+            "reasoning_tokens": 27
+          },
+          {
+            "kind": "embeddings",
+            "ms": 897,
+            "status": "ok",
+            "input_tokens": 56,
+            "output_tokens": 0,
+            "cost_rub": 0.0,
+            "model": "text-embedding-3-large",
+            "cost_usd": 7.28e-06,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          },
+          {
+            "kind": "embeddings",
+            "ms": 869,
+            "status": "ok",
+            "input_tokens": 40,
+            "output_tokens": 0,
+            "cost_rub": 0.0,
+            "model": "text-embedding-3-large",
+            "cost_usd": 5.2e-06,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          },
+          {
+            "kind": "embeddings",
+            "ms": 901,
+            "status": "ok",
+            "input_tokens": 13,
+            "output_tokens": 0,
+            "cost_rub": 0.0,
+            "model": "text-embedding-3-large",
+            "cost_usd": 1.69e-06,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          },
+          {
+            "kind": "responses",
+            "ms": 25007,
+            "status": "ReadTimeout",
+            "input_tokens": null,
+            "output_tokens": null,
+            "cost_rub": 0.0,
+            "model": "gpt-5.4",
+            "cost_usd": null,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          },
+          {
+            "kind": "responses",
+            "ms": 25009,
+            "status": "ConnectTimeout",
+            "input_tokens": null,
+            "output_tokens": null,
+            "cost_rub": 0.0,
+            "model": "gpt-5.4",
+            "cost_usd": null,
+            "cached_tokens": null,
+            "reasoning_tokens": null
+          }
+        ],
+        "cost_rub": 0.0,
+        "cost_usd": null
+      }
+    }
+  }
+}

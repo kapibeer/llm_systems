@@ -39,6 +39,23 @@ def grouped_output(result: SearchResult) -> str:
     )
 
 
+def compact_output(payload: str, shown: set[str]) -> str:
+    """Replace repeated search hits by their IDs, retaining order and document scope."""
+    result = json.loads(payload)
+    changed = False
+    for doc in result.get("documents", []):
+        for section in doc["sections"]:
+            for index, rule in enumerate(section["rules"]):
+                key = rule["citation_id"]
+                if key in shown:
+                    section["rules"][index] = {"citation_id": key, "already_shown": True}
+                    changed = True
+                shown.add(key)
+    if not changed:
+        return payload
+    return json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+
+
 class SearchBackend(Protocol):
     documents: dict[str, Document]
     symbol_images: dict[str, str]
