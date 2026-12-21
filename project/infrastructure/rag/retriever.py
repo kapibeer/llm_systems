@@ -348,7 +348,9 @@ class Retriever:
                         raise
                     # Локальные совпадения уже отфильтрованы по редакции и дополнениям.
                     operation.set_attribute("fallback", "bm25")
-                    operation.set_attribute("reason", type(exc).__name__)
+                    operation.set_attribute(
+                        "reason", str(exc) if isinstance(exc, ProviderError) else "timeout"
+                    )
                 else:
                     keys = reciprocal_ranks(keys, semantic)
         hits = self.evidence(keys[:limit], allowed)
@@ -414,7 +416,9 @@ class Retriever:
                     ):
                         raise
                     operation.set_attribute("fallback", "bm25")
-                    operation.set_attribute("reason", type(exc).__name__)
+                    operation.set_attribute(
+                        "reason", str(exc) if isinstance(exc, ProviderError) else "timeout"
+                    )
                 else:
                     for i, semantic in zip(pending, hits, strict=True):
                         rankings[i] = reciprocal_ranks(rankings[i], semantic)

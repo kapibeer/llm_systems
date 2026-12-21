@@ -19,11 +19,13 @@ def form(data, run):
 
 def agent_agreement(data, human_path, judge_path, ids=None):
     """Только реальные пары M01. Автоматические нули не повышают согласие."""
-    human = json.loads(human_path.read_text())
-    if (human.get("review") or {}).get("key") != "agent-human-v1":
+    return agreement(data, human_path, read_grades(data, judge_path), ids)
+
+
+def agreement(data, human_path, judge_grades, ids=None):
+    if (json.loads(human_path.read_text()).get("review") or {}).get("key") != "agent-human-v1":
         raise ValueError("Нужны оценки человека из формы агента")
     human_grades = read_grades(data, human_path)
-    judge_grades = read_grades(data, judge_path)
     keys = sorted(judge_grades if ids is None else ids)
     pairs = {}
     for key in keys:
@@ -37,8 +39,16 @@ def agent_agreement(data, human_path, judge_path, ids=None):
     diff = [k for k, (a, b) in pairs.items() if a != b]
     errors = sum(a == 0 for a, b in pairs.values())
     caught = sum(a == b == 0 for a, b in pairs.values())
+    rejected = sum(b == 0 for a, b in pairs.values())
+    n = len(pairs)
+    expected = (errors * rejected + (n - errors) * (n - rejected)) / (n * n)
+    observed = (n - len(diff)) / n
     return {
         "n": len(pairs),
+        "false_rejections": rejected - caught,
+        "missed_errors": errors - caught,
+        "error_precision": caught / rejected if rejected else None,
+        "kappa": (observed - expected) / (1 - expected) if expected != 1 else None,
         "matches": len(pairs) - len(diff),
         "agreement": (len(pairs) - len(diff)) / len(pairs),
         "human_errors": errors,

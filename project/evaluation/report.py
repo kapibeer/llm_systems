@@ -8,6 +8,7 @@ from pathlib import Path
 
 from domain.catalog import CATALOG
 from evaluation.dataset import (
+    CONTROL,
     INPUT_POLICY,
     allowed_actions,
     dataset_path,
@@ -30,16 +31,20 @@ def automatic(row, result, expected=(), *, alternatives=()):
     action = result["action"]
     target = row["Expected_action"]
     answer = action == "answer"
-    matches = action in allowed_actions(row)
+    allowed = allowed_actions(row)
+    matches = action in allowed
     metrics = {"M04": int(matches)}
     if target == "refuse":
         metrics["M05"] = None if matches else 0
     else:
         metrics["M01"] = None if matches else 0
     if answer:
-        metrics["M02"] = max(
+        metrics["M02_answered"] = max(
             source_score(group, result.get("sources", [])) for group in (expected, *alternatives)
         )
+    # Знаменатель основной метрики задаёт разметка, независимо от действия системы.
+    if allowed == ["answer"]:
+        metrics["M02"] = metrics.get("M02_answered", 0)
     if row["M06_applicable"] == "true":
         expected = set(json.loads(row["Expected_component_ids"]))
         if not expected:
@@ -67,7 +72,7 @@ def report_data(path: Path, *, current_rubric=False):
     if meta["dataset_sha256"] != hashlib.sha256(dataset.read_bytes()).hexdigest():
         archived = ROOT / "evaluation" / "runs" / f"{meta['dataset_sha256']}.csv"
         if (
-            meta["split"] != "visible"
+            meta["split"] not in ("visible", "control")
             or not re.fullmatch("[0-9a-f]{64}", meta["dataset_sha256"])
             or not archived.is_file()
             or hashlib.sha256(archived.read_bytes()).hexdigest() != meta["dataset_sha256"]
@@ -77,10 +82,12 @@ def report_data(path: Path, *, current_rubric=False):
     results = run["results"]
     if not results or not results.keys() <= set(meta["ids"]):
         raise ValueError("Неверный список результатов")
+    if meta["split"] == "control" and not results.keys() <= set(CONTROL):
+        raise ValueError("Вопрос вне контрольной выборки")
     refs = (
-        visible_rows(dataset, ids=list(results))
-        if meta["split"] == "visible"
-        else rows_for(meta["split"], ids=list(results))
+        rows_for("holdout", ids=list(results))
+        if meta["split"] == "holdout"
+        else visible_rows(dataset, ids=list(results))
     )
     rubric_sha = meta["dataset_sha256"]
     if current_rubric and dataset != dataset_path(meta["split"]):
@@ -185,7 +192,7 @@ def report_data(path: Path, *, current_rubric=False):
         "input_policy": meta.get("input_policy", "legacy-edition"),
         "dataset_sha256": meta["dataset_sha256"],
         "rubric_sha256": rubric_sha,
-        "system": meta.get("method", meta.get("model")),
+        "system": meta.get("system") or meta.get("method", meta.get("model")),
         "rows": rows,
         "total": len(meta["ids"]),
         "p50": times[math.ceil(0.50 * len(times)) - 1],
@@ -225,6 +232,28 @@ def write_report(data: dict, output: Path):
 
 def _read_review(data: dict, path: Path):
     report = json.loads(path.read_text())
+    if report.get("version") == 1 and "runs" in report and "holdout" in report:
+        # A local review export may contain both systems and the separate draft.
+        # Bind votes by the file digest. Never use draft approvals as grades.
+        if (
+            data["system"] not in ("agent", "rag")
+            or data["rubric_sha256"] != data["dataset_sha256"]
+        ):
+            raise ValueError("Неподходящий прогон или разметка")
+        pos = ("agent", "rag").index(data["system"])
+        if not isinstance(report["runs"], list) or len(report["runs"]) != 2:
+            raise ValueError("Не указаны оба прогона")
+        votes = report[data["system"]]
+        report = {
+            "run": report["runs"][pos],
+            "review": {"key": "agent-human-v1"},
+            "grades": {},
+            "annotations": {
+                key: {"score": entry["vote"], "comment": entry.get("comment", "")}
+                for key, entry in votes.items()
+                if entry.get("vote") is not None
+            },
+        }
     if report.get("run", report.get("metadata", {}).get("run")) != data["run"]:
         raise ValueError("Оценки относятся к другому прогону")
     rubric = report.get("rubric_sha256", report.get("metadata", {}).get("rubric_sha256"))

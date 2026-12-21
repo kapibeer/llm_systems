@@ -8,13 +8,21 @@ from time import perf_counter
 from typing import Protocol
 
 from domain.catalog import EDITIONS, GAMES, component_prefix, editions_for, family_for, scope_title
-from domain.entities.dialog import Decision, Question, Reply
+from domain.entities.dialog import EVIDENCE_GAPS, CatalogExamples, Decision, Question, Reply
 from domain.entities.errors import ProviderError
 from domain.entities.search import Document
 from infrastructure.telemetry import capture, digest, recording, span
-from usecases.search import TOOL_SCHEMAS, TOOLS, SearchBackend, SearchUseCase, grouped_output
+from usecases.search import (
+    TOOL_SCHEMAS,
+    TOOLS,
+    SearchBackend,
+    SearchUseCase,
+    compact_output,
+    grouped_output,
+)
 
 PROMPT = Path(__file__).with_name("agent_prompt.txt").read_text()
+PHOTO_GUIDANCE = Path(__file__).with_name("photo_guidance.txt").read_text()
 MAX_STEPS = 8
 MAX_RULE_QUERIES = 3
 MAX_CALLS_PER_STEP = 3
@@ -82,20 +90,21 @@ _REFUSALS = {
 }
 
 
-def _refusal_text(data):
-    if (
-        isinstance(data, dict)
-        and data.get("action") == "refuse"
-        and data.get("reason") in _REFUSALS
-    ):
-        data["text"] = _REFUSALS[data.pop("reason")]
-
-
 def _decision(content):
     data = _parse(content)
     reason = data.get("reason") if isinstance(data, dict) else None
-    _refusal_text(data)
-    return Decision.model_validate(data), reason
+    gap = note = None
+    if isinstance(data, dict) and data.get("action") == "refuse" and reason in _REFUSALS:
+        data["text"] = _REFUSALS[data.pop("reason")]
+        if reason == "no_evidence":
+            # Не тратим дополнительный вызов на исправление служебных полей.
+            value = data.pop("gap", None)
+            if isinstance(value, str) and value in EVIDENCE_GAPS:
+                gap = value
+            detail = data.pop("missing_evidence", None)
+            if isinstance(detail, str):
+                note = " ".join(detail.split())[:160]
+    return Decision.model_validate(data), reason, gap, note
 
 
 class SearchBudget:
@@ -190,11 +199,13 @@ def messages_for(
 
 class Agent:
     prompt = PROMPT
-    version = 13
+    version = 16
+    photo_guidance = PHOTO_GUIDANCE
     group_rules = True
+    compact_search = False
     catalog_only = True
     show_editions = True
-    reference_limit = 5
+    reference_limit = 3
     timeout = REQUEST_TIMEOUT
 
     def __init__(
@@ -231,7 +242,9 @@ class Agent:
         except ProviderError as error:
             reply = Reply(
                 "error",
-                "Не удалось получить ответ от сервиса. Попробуйте позже.",
+                "Слишком много данных для одного ответа. Сократите вопрос или пришлите один фрагмент фото."
+                if str(error) == "context_limit"
+                else "Не удалось получить ответ от сервиса. Попробуйте позже.",
                 reason=str(error),
             )
         reply.trace = trace
@@ -262,7 +275,10 @@ class Agent:
             "Образцы из справочника для сравнения с фото игрока. Совпадений может не быть. "
             "В component_ids включайте только объекты, о которых спросил игрок."
         )
-        return {"role": "user", "content": [{"type": "text", "text": hint}, *parts]}
+        return {
+            "role": "user",
+            "content": CatalogExamples([{"type": "text", "text": hint}, *parts]),
+        }
 
     async def _chat(self, messages, tools, event, final=False):
         start = perf_counter()
@@ -314,14 +330,18 @@ class Agent:
         self, question: Question, trace: list[dict], on_progress: Progress | None
     ) -> Reply:
         began = perf_counter()
+        prompt = self.prompt
+        if self.photo_guidance and (question.photo or question.context_photo):
+            prompt += "\n" + self.photo_guidance
         messages = messages_for(
             question,
-            prompt=self.prompt,
+            prompt=prompt,
             legacy_prefix=not self.catalog_only,
             show_editions=self.show_editions,
         )
         search = self.search(question.scope) if question.scope else None
         shown: set[str] = set()
+        shown_rules: set[str] = set()
         budget = SearchBudget()
         repaired = False
         stalled = False
@@ -390,6 +410,13 @@ class Agent:
             for call, result in zip(calls, outputs):
                 if isinstance(result, Reply):
                     return result
+                # Process parallel results in message order, independent of completion order.
+                if (
+                    self.compact_search
+                    and self.group_rules
+                    and call["function"]["name"] in ("search_rules", "search_symbols")
+                ):
+                    result = compact_output(result, shown_rules)
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
             # Сначала закрываем все tool_calls, затем передаём картинки одним сообщением.
             if (question.photo or question.context_photo) and len(shown) < self.reference_limit:
@@ -526,10 +553,15 @@ class Agent:
                 event["ms"] = round((perf_counter() - start) * 1000)
 
     def _validate(self, content, search, question, trace) -> Reply:
-        decision, reason = _decision(content)
+        decision, reason, gap, note = _decision(content)
         text = public_text(decision.text)
         _check_length(decision.action, text)
         pages = self._citations(decision, search)
+        if reason == "no_evidence" and trace:
+            event = trace[-1]
+            event["gap"] = gap or "unspecified"
+            if note:
+                capture(event, missing_evidence=note)
         components = []
         if decision.action == "answer" and (question.photo or question.context_photo):
             known = {key for event in trace for key in event.get("symbol_ids", [])}

@@ -40,17 +40,18 @@ def test_judge_cli_writes_metrics_json(tmp_path, monkeypatch, capsys):
 
     argv.append("--execute")
     asyncio.run(judge.main())
-    metrics = json.loads((tmp_path / "baseline-judge-all.json").read_text())["metrics"]
+    metrics = json.loads((tmp_path / "baseline-judge-balanced-all.json").read_text())["metrics"]
     assert metrics["M01"]["percent"] == 85  # 68 единиц и 12 автоматических нулей
     assert metrics["clarification"]["percent"] == 42.86
-    assert metrics["M02"]["percent"] == 35.05
+    assert metrics["M02"]["total"] == 59 and metrics["M02"]["correct"] == 26
+    assert metrics["M02_answered"]["percent"] == 35.05
     assert metrics["M05"]["pending"] == 1 and metrics["M05"]["percent"] is None
     assert metrics["M06"]["total"] == 16 and metrics["M07"]["total"] == 123
     assert "M01: 68/80" in capsys.readouterr().out
 
     argv.extend(["--ids", "005", "013"])
     asyncio.run(judge.main())
-    subset = json.loads((tmp_path / "baseline-judge-subset.json").read_text())["metrics"]
+    subset = json.loads((tmp_path / "baseline-judge-balanced-subset.json").read_text())["metrics"]
     assert subset["M01"]["total"] == 2 and subset["M01"]["percent"] == 100
     assert subset["M05"]["total"] == 0 and subset["M05"]["percent"] is None
     assert {file.suffix for file in tmp_path.iterdir()} == {".json"}

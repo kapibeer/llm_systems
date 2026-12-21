@@ -106,10 +106,11 @@ def test_full_eval_routes_and_replays(tmp_path):
             info = json.loads(path.read_text())
             assert set(info["results"]) == set(cases)
             assert "review_model" not in info["metadata"]
-            assert info["metadata"]["agent_version"] == 13
+            assert info["metadata"]["agent_version"] == 16
+            assert info["metadata"]["photo_guidance"]
             assert info["metadata"]["reasoning_effort"] == "low"
             assert info["metadata"]["temperature"] is None
-            assert info["metadata"]["reference_limit"] == 5
+            assert info["metadata"]["reference_limit"] == 3
             for key, result in info["results"].items():
                 assert result["action"] != "error"
                 assert all(t["phase"] == "agent" for t in result["trace"] if t["type"] == "model")
@@ -214,7 +215,7 @@ def test_log_expiry_and_dashboard(tmp_path):
     )
     assert counts["health_pct"] == 66.67
     assert counts["rub_total"] is None
-    assert counts["error_pct"] == 50 and counts["ttft_e2e_p95_ms"] == 30000
+    assert counts["error_pct"] == 50 and counts["e2e_p95_ms"] == 30000
 
 
 def test_control_is_a_fixed_slice_of_the_original_set(tmp_path):

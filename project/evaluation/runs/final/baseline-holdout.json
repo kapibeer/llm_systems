@@ -1,0 +1,2624 @@
+{
+  "metadata": {
+    "started_utc": "2026-12-21T15:02:00.115410+00:00",
+    "ids": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08",
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H15",
+      "H16",
+      "H17",
+      "H18",
+      "H19",
+      "H20"
+    ],
+    "split": "holdout",
+    "input_policy": "telegram-game-v1",
+    "concurrency": 1,
+    "dataset_sha256": "98362fb2457a6b181367f92e3fada0b92dbc121f0db5f99eebb1ff3f7c17cdb2",
+    "photo_sha256": {
+      "H01": "6ae277748913bde62457a86aeb1b88e716769f6e3994e14383d2108a028c0ad8",
+      "H06": "ca69bf7f3978048768ad4709ddf9d3fb11f7a416c9eee33165003f44c688b246",
+      "H14": "ee638c346a143ef36fa1460783f83d24687a92d8bbd393977d08650017a194c8",
+      "H15": "8e2a2494186b3c3c61aed23f9d2047cd84b7190d2a23c3b827aeb0e3204d7b15",
+      "H17": "6281d600459284cdec6110f21f2c00dcc6c5c1da7072bac406dd5639918f9571"
+    },
+    "context_photo_sha256": {},
+    "system": "baseline",
+    "lock_sha256": "4399fff9c804b52dea2b30ac57f50526ae24c9334ba920fa6936d3aaf9230855",
+    "catalog_sha256": "52e8019c24eaf680c9f45d4f83573856654de1c8084283ea96d060c717720f3e",
+    "corpus_sha256": {
+      "dune/documents.json": "ed1765571f27eb872bed7144cf61473a9e6eab637cd27a6d97cfe5840c92e7df",
+      "dune/chunks.jsonl": "f234b1cfc6544bd42400ee9c0c347f0cd26c5a9188f163a8a28d6941a8eeb977",
+      "inis/documents.json": "56f48844ac902a4cf5efbccc3d393d630483376e0be044be5ba3b0acfa0fc01f",
+      "inis/chunks.jsonl": "f3c21c781de50068dfae3c0e6bec4667ee47d274acdaa3425c44ecf97dbb0c27",
+      "ticket_to_ride/documents.json": "3f8f48cf087b699ca39629ae3241a78e968310616c4718c7a6db6fdaffd4849f",
+      "ticket_to_ride/chunks.jsonl": "737f079afb33a26240e32411f7f434f2aa05fcfdb2281dcf7b0978c1fc593418",
+      "adventure_road/documents.json": "22744212e3e0a0c8134949680e7fcc963079da74094c3b55413ddc9d2f8b2d26",
+      "adventure_road/chunks.jsonl": "8607f68c310916553f48d29b3a9a1836a6d1ea552007346e9e3f28e7bbaa2a41"
+    },
+    "method": "BM25 top-1",
+    "ocr": "Apple Vision (ru-RU, en-US)"
+  },
+  "results": {
+    "H01": {
+      "input": {
+        "text": "Соперник забрал эту фишку. Могу отобрать её «Своевременным наймом»?",
+        "history": "",
+        "game": "Дюна: Империя",
+        "edition": "",
+        "scope": {
+          "edition": "dune",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Своевременный наём С помощью этой карты интриги вы можете взять фишку ментата только из ячейки Ландсраада (вы не можете отобрать её у другого игрока).",
+      "citations": [
+        {
+          "document": "Империя · основная игра",
+          "file": "games_rules/dune empire/dune_imperium_rules.pdf",
+          "page": 13,
+          "citation_ids": [
+            "imperium.13.08"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "ocr",
+          "input": "query",
+          "elapsed_ms": 196.31,
+          "status": "ok",
+          "text": ""
+        },
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "imperium.13.08"
+          ],
+          "elapsed_ms": 2.0,
+          "query": "Соперник забрал эту фишку. Могу отобрать её «Своевременным наймом»?"
+        }
+      ],
+      "elapsed_ms": 198.588,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "afcfb639f21d625e",
+            "parent": "a14886b114d92548",
+            "name": "state.read",
+            "ms": 0.01,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "89e911b17f4af2bf",
+            "parent": "a14886b114d92548",
+            "name": "tool.ocr",
+            "ms": 196.132,
+            "field": "query",
+            "size": 9249,
+            "characters": 0
+          },
+          {
+            "id": "a1f33c8020e1e87b",
+            "parent": "a14886b114d92548",
+            "name": "tool.bm25",
+            "ms": 1.817,
+            "candidates": 532,
+            "rules": [
+              "imperium.13.08"
+            ]
+          },
+          {
+            "id": "7d4534b8ef348cf3",
+            "parent": "a14886b114d92548",
+            "name": "state.release",
+            "ms": 0.01,
+            "persisted": false
+          },
+          {
+            "id": "a14886b114d92548",
+            "parent": null,
+            "name": "question",
+            "ms": 198.778,
+            "channel": "eval",
+            "case_id": "H01",
+            "photo": true,
+            "action": "answer",
+            "elapsed_ms": 198.834,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 2,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.117952+00:00",
+        "case_id": "H01",
+        "photo": true,
+        "trace_id": "76ea235f9f871f122041b7d0c5acd597",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 2,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 198.834,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H02": {
+      "input": {
+        "text": "За Арракин. Стена ещё стоит. С крюком всё равно можно?",
+        "history": "Пользователь: Играем в «Восстание». У меня есть крюк Подателя, хочу выставить червя.\nАссистент: За какую локацию идёт сражение и стоит ли ещё Барьерная Стена?",
+        "game": "Дюна: Империя",
+        "edition": "Дюна: Империя. Восстание",
+        "scope": {
+          "edition": "uprising",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Лиет Кинес. Если для применения эффекта символа песчаного червя необходимо иметь крюки Подателя, то и для способности Лиет Кинес необходимо их наличие. В то же время эффект способности Лиет Кинес можно применить, даже если Барьерная Стена ещё на поле, а текущий конфликт происходит в локации, защищённой Барьерной Стеной.",
+      "citations": [
+        {
+          "document": "Кровные узы",
+          "file": "games_rules/dune empire/dune_imperium_bloodlines_rules.pdf",
+          "page": 12,
+          "citation_ids": [
+            "bloodlines.12.12"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "bloodlines.12.12"
+          ],
+          "elapsed_ms": 2.72,
+          "query": "Пользователь: Играем в «Восстание». У меня есть крюк Подателя, хочу выставить червя.\nАссистент: За какую локацию идёт сражение и стоит ли ещё Барьерная Стена? За Арракин. Стена ещё стоит. С крюком всё равно можно?"
+        }
+      ],
+      "elapsed_ms": 3.051,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "2b11025129d97d84",
+            "parent": "80592f09b845fa99",
+            "name": "state.read",
+            "ms": 0.009,
+            "history_chars": 158,
+            "photo": false
+          },
+          {
+            "id": "8737c019affc8614",
+            "parent": "80592f09b845fa99",
+            "name": "tool.bm25",
+            "ms": 2.665,
+            "candidates": 411,
+            "rules": [
+              "bloodlines.12.12"
+            ]
+          },
+          {
+            "id": "552bc7b8820ed6be",
+            "parent": "80592f09b845fa99",
+            "name": "state.release",
+            "ms": 0.007,
+            "persisted": false
+          },
+          {
+            "id": "80592f09b845fa99",
+            "parent": null,
+            "name": "question",
+            "ms": 3.172,
+            "channel": "eval",
+            "case_id": "H02",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 3.193,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Дюна: Империя. Восстание",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.318141+00:00",
+        "case_id": "H02",
+        "photo": false,
+        "trace_id": "e50f54f282a455dd6886ac47d36abd03",
+        "edition": "Дюна: Империя. Восстание",
+        "history_hit": true,
+        "history_size": 287,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 3.193,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H03": {
+      "input": {
+        "text": "Играем с «Расцветом иксианцев». Я проиграла сражение. Куда теперь убрать мой дредноут из зоны конфликта?",
+        "history": "",
+        "game": "Дюна: Империя",
+        "edition": "",
+        "scope": {
+          "edition": "dune",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Дредноуты\nДополнение «Расцвет иксианцев» вводит в игру дредноуты — мощные боевые корабли, предоставляющие новые возможности в сражениях.\nКаждый раз, когда вы применяете эффект с символом дредноута (на поле или на карте), вы можете снарядить дредноут, то есть переместить фишку дредноута из своего запаса в свой гарнизон (если вы при этом отправили агента в ячейку конфликта, можете сразу разместить этот дредноут в зоне конфликта). У вас не может быть больше 2 дредноутов одновременно. Если в вашем запасе закончились фишки дредноутов, этот эффект недоступен.\nДредноуты обладают следующими свойствами:\nДредноут даёт 3 очка боевой силы. Более того, он обеспечивает ваше участие в сражении, даже если вы не разместили отряды, то есть вы можете добавлять к своей боевой силе символы мечей и разыгрывать карты сражения.\nДредноуты не уничтожаются. Если вы не победили в сражении, верните свои дредноуты в гарнизон, а не в запас.\nДредноуты позволяют получать контроль над ячейками поля. Если вы победили в сражении с участием хотя бы одного вашего дредноута, вы устанавливаете контроль над одной из трёх ячеек игрового поля до конца следующей фазы сражения.",
+      "citations": [
+        {
+          "document": "Расцвет иксианцев",
+          "file": "games_rules/dune empire/dune_imperium_rise_of_ix_rules.pdf",
+          "page": 6,
+          "citation_ids": [
+            "rise_of_ix.06.01"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "rise_of_ix.06.01"
+          ],
+          "elapsed_ms": 1.18,
+          "query": "Играем с «Расцветом иксианцев». Я проиграла сражение. Куда теперь убрать мой дредноут из зоны конфликта?"
+        }
+      ],
+      "elapsed_ms": 1.398,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "919ef45966b8a52f",
+            "parent": "b810f4708fd5d700",
+            "name": "state.read",
+            "ms": 0.005,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "57b2cc1738ae86bd",
+            "parent": "b810f4708fd5d700",
+            "name": "tool.bm25",
+            "ms": 1.151,
+            "candidates": 532,
+            "rules": [
+              "rise_of_ix.06.01"
+            ]
+          },
+          {
+            "id": "f38f30589f24abbb",
+            "parent": "b810f4708fd5d700",
+            "name": "state.release",
+            "ms": 0.004,
+            "persisted": false
+          },
+          {
+            "id": "b810f4708fd5d700",
+            "parent": null,
+            "name": "question",
+            "ms": 1.479,
+            "channel": "eval",
+            "case_id": "H03",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 1.488,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.322165+00:00",
+        "case_id": "H03",
+        "photo": false,
+        "trace_id": "4737c5ca43005669500840b6f92611fd",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 1.488,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H04": {
+      "input": {
+        "text": "В базовой «Империи» в бою только мы с другом, у обоих есть отряды. Я сказала «пока ничего не играю» и передала очередь другу. Он выложил карту сражения и обогнал меня. Могу теперь сыграть свою интригу или уже поздно?",
+        "history": "",
+        "game": "Дюна: Империя",
+        "edition": "Дюна: Империя",
+        "scope": {
+          "edition": "imperium",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "ФАМИЛЬНОЕ АТОМНОЕ ОРУЖИЕ\nУ каждого игрока теперь есть жетон фамильного атомного оружия. Вопреки ожиданиям, влияет оно не на сражение. Один раз за игру вы можете в любой момент своего хода сбросить этот жетон, чтобы убрать из игры все карты с рынка Империи и выложить 5 новых карт из колоды Империи.",
+      "citations": [
+        {
+          "document": "Бессмертие",
+          "file": "games_rules/dune empire/dune_imperium_immortality_rules.pdf",
+          "page": 12,
+          "citation_ids": [
+            "immortality.12.01"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "immortality.12.01"
+          ],
+          "elapsed_ms": 2.53,
+          "query": "В базовой «Империи» в бою только мы с другом, у обоих есть отряды. Я сказала «пока ничего не играю» и передала очередь другу. Он выложил карту сражения и обогнал меня. Могу теперь сыграть свою интригу или уже поздно?"
+        }
+      ],
+      "elapsed_ms": 2.677,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "b0343dfad3e887aa",
+            "parent": "b30cc2f36ce1d2f5",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "dca931c54781f07a",
+            "parent": "b30cc2f36ce1d2f5",
+            "name": "tool.bm25",
+            "ms": 2.509,
+            "candidates": 322,
+            "rules": [
+              "immortality.12.01"
+            ]
+          },
+          {
+            "id": "56c7d6108225a60b",
+            "parent": "b30cc2f36ce1d2f5",
+            "name": "state.release",
+            "ms": 0.003,
+            "persisted": false
+          },
+          {
+            "id": "b30cc2f36ce1d2f5",
+            "parent": null,
+            "name": "question",
+            "ms": 2.753,
+            "channel": "eval",
+            "case_id": "H04",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 2.758,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Дюна: Империя",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.324363+00:00",
+        "case_id": "H04",
+        "photo": false,
+        "trace_id": "2fdf2477cc26e2c3cd3a38a3c4c387a0",
+        "edition": "Дюна: Империя",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 2.758,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H05": {
+      "input": {
+        "text": "С какой фракцией выгоднее заключить союз в начале партии?",
+        "history": "",
+        "game": "Дюна: Империя",
+        "edition": "",
+        "scope": {
+          "edition": "dune",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Расчётливая политика\nИспользуйте это правило, если хотите, чтобы оппоненты оптимальнее набирали влияние во фракциях.\nКаждый раз, когда оппонент раскрывает карту Дома Хагаль, отправляющую агента в ячейку фракции без стоимости («Верная служба», «Снабжение», «Тайны», «Фримпакет»), он игнорирует эту карту и раскрывает следующую, если выполняется хотя бы 1 из следующих условий:\n• У оппонента уже заключён союз с этой фракцией, и он опережает ближайшего соперника (оппонента или игрока) хотя бы на 1 влияние.\n• У оппонента уже есть 2 или больше влияния в этой фракции, и он отстаёт от лидирующего соперника на 2 влияния или больше.",
+      "citations": [
+        {
+          "document": "Восстание · 1–2 игрока",
+          "file": "games_rules/dune empire/dune_imperium_uprising_1_2_players_rules.pdf",
+          "page": 4,
+          "citation_ids": [
+            "uprising_solo.04.05"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "uprising_solo.04.05"
+          ],
+          "elapsed_ms": 0.72,
+          "query": "С какой фракцией выгоднее заключить союз в начале партии?"
+        }
+      ],
+      "elapsed_ms": 0.87,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "4cafe3f118b639c0",
+            "parent": "572c40547c8364d4",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "a681e78ff2f59853",
+            "parent": "572c40547c8364d4",
+            "name": "tool.bm25",
+            "ms": 0.697,
+            "candidates": 532,
+            "rules": [
+              "uprising_solo.04.05"
+            ]
+          },
+          {
+            "id": "3a04ad4650faea46",
+            "parent": "572c40547c8364d4",
+            "name": "state.release",
+            "ms": 0.003,
+            "persisted": false
+          },
+          {
+            "id": "572c40547c8364d4",
+            "parent": null,
+            "name": "question",
+            "ms": 0.942,
+            "channel": "eval",
+            "case_id": "H05",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 0.947,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.327894+00:00",
+        "case_id": "H05",
+        "photo": false,
+        "trace_id": "195c6b5884e8f6fc64637359e0e72b6b",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 0.947,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H06": {
+      "input": {
+        "text": "Я напала на территорию с таким жетоном. Когда снимаю клан, до укрытия или после?",
+        "history": "",
+        "game": "Иниш",
+        "edition": "Иниш",
+        "scope": {
+          "edition": "inis",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Сражение проходит в два шага: 1. Цитадели 2. Разрешение сражения 1. цитадели Во время этого шага кланы могут укрыться в стенах цитаделей, расположенных на территории, где проходит сражение. Находящийся в цитадели клан защищён и никаким образом не участвует в сражении. После окончания сражения кланы покидают цитадели. Начиная с игрока, следующего за нападающим, каждый игрок по очереди (за исключением нападающего) может передвинуть один из своих кланов, находящихся на территории сражения, и поставить их в незанятую цитадель. Этот шаг может занять несколько ходов, пока все цитадели не будут заняты, или пока все участвующие в сражении игроки не откажутся защищать свои кланы в цитаделях. После этого начинается шаг разрешения сражения. Каждая цитадель защищает только один клан.",
+      "citations": [
+        {
+          "document": "Иниш",
+          "file": "games_rules/inis/inis_rules.pdf",
+          "page": 8,
+          "citation_ids": [
+            "inis.08.02"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "ocr",
+          "input": "query",
+          "elapsed_ms": 168.68,
+          "status": "ok",
+          "text": ""
+        },
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "inis.08.02"
+          ],
+          "elapsed_ms": 1.52,
+          "query": "Я напала на территорию с таким жетоном. Когда снимаю клан, до укрытия или после?"
+        }
+      ],
+      "elapsed_ms": 170.287,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "d6a924f50f84a93a",
+            "parent": "336b8526b0c0aec7",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "7b3c2648fc409e14",
+            "parent": "336b8526b0c0aec7",
+            "name": "tool.ocr",
+            "ms": 168.564,
+            "field": "query",
+            "size": 24214,
+            "characters": 0
+          },
+          {
+            "id": "d056fb7f65048c4a",
+            "parent": "336b8526b0c0aec7",
+            "name": "tool.bm25",
+            "ms": 1.4,
+            "candidates": 102,
+            "rules": [
+              "inis.08.02"
+            ]
+          },
+          {
+            "id": "f071e98a2b21622d",
+            "parent": "336b8526b0c0aec7",
+            "name": "state.release",
+            "ms": 0.005,
+            "persisted": false
+          },
+          {
+            "id": "336b8526b0c0aec7",
+            "parent": null,
+            "name": "question",
+            "ms": 170.392,
+            "channel": "eval",
+            "case_id": "H06",
+            "photo": true,
+            "action": "answer",
+            "elapsed_ms": 170.391,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Иниш",
+            "tools": 2,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.329630+00:00",
+        "case_id": "H06",
+        "photo": true,
+        "trace_id": "44052003033977e2b32ad1997ba47710",
+        "edition": "Иниш",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 2,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 170.391,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H07": {
+      "input": {
+        "text": "Играем в «Иниш» с «Сезонами» впятером. Обязательно подключать модуль «Нам нужен король»?",
+        "history": "",
+        "game": "Иниш",
+        "edition": "Иниш",
+        "scope": {
+          "edition": "inis",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Этот модуль ускоряет игру и позволяет нескольким игрокам одновременно одержать победу, если среди претендентов не оказалось бренна. Изначально этот модуль рассчитан на игру впятером, но его также можно использовать при игре втроём и вчетвером. подготовка к игре Во время подготовки к игре выполните следующее действие: — Рядом с игровым полем положите жетон короля стороной с заголовком «Нам нужен король» вверх.",
+      "citations": [
+        {
+          "document": "Иниш. Сезоны",
+          "file": "games_rules/inis/inis_seasons_rules.pdf",
+          "page": 2,
+          "citation_ids": [
+            "inis_seasons.02.02"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "inis_seasons.02.02"
+          ],
+          "elapsed_ms": 1.08,
+          "query": "Играем в «Иниш» с «Сезонами» впятером. Обязательно подключать модуль «Нам нужен король»?"
+        }
+      ],
+      "elapsed_ms": 1.142,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "e911218d3a361ae4",
+            "parent": "6792626085462043",
+            "name": "state.read",
+            "ms": 0.005,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "3dc3402b96f0d3a3",
+            "parent": "6792626085462043",
+            "name": "tool.bm25",
+            "ms": 1.049,
+            "candidates": 102,
+            "rules": [
+              "inis_seasons.02.02"
+            ]
+          },
+          {
+            "id": "56debf5caaada8b0",
+            "parent": "6792626085462043",
+            "name": "state.release",
+            "ms": 0.003,
+            "persisted": false
+          },
+          {
+            "id": "6792626085462043",
+            "parent": null,
+            "name": "question",
+            "ms": 1.226,
+            "channel": "eval",
+            "case_id": "H07",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 1.243,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Иниш",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.501434+00:00",
+        "case_id": "H07",
+        "photo": false,
+        "trace_id": "b0801064860ff9a692f295b9e5ade125",
+        "edition": "Иниш",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 1.243,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H08": {
+      "input": {
+        "text": "В «Немеде» друг уже получил милость Луга и перевернул жетон. Могу я в этом же сезоне тоже получить милость Луга?",
+        "history": "",
+        "game": "Иниш",
+        "edition": "Иниш",
+        "scope": {
+          "edition": "inis",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "совершение приношения Теперь в свой ход игроки могут выполнить новое действие — совершить приношение. Игрок может совершить приношение персонажу, если его святилище и фигурка находятся на территории хотя бы с 1 кланом этого игрока, а его жетон милости лежит лицевой стороной вверх. Игрок обязан выполнить условие приношения, чтобы немедленно получить бонус — милость этого персонажа. Применив эффект милости, игрок переворачивает этот жетон лицевой стороной вниз. Его эффект нельзя применить снова в этом же сезоне. В конце сезона переверните все лежащие лицевой стороной вниз жетоны милости — их можно будет использовать в новом сезоне.",
+      "citations": [
+        {
+          "document": "Иниш. Немед",
+          "file": "games_rules/inis/inis_nemed_rules_ru.pdf",
+          "page": 4,
+          "citation_ids": [
+            "inis_nemed.04.03"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "inis_nemed.04.03"
+          ],
+          "elapsed_ms": 1.47,
+          "query": "В «Немеде» друг уже получил милость Луга и перевернул жетон. Могу я в этом же сезоне тоже получить милость Луга?"
+        }
+      ],
+      "elapsed_ms": 1.52,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "432db640dda3ad1c",
+            "parent": "7d533d801b91335e",
+            "name": "state.read",
+            "ms": 0.005,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "aa5709ddef3a806b",
+            "parent": "7d533d801b91335e",
+            "name": "tool.bm25",
+            "ms": 1.448,
+            "candidates": 102,
+            "rules": [
+              "inis_nemed.04.03"
+            ]
+          },
+          {
+            "id": "ce615fe8f1f0ede5",
+            "parent": "7d533d801b91335e",
+            "name": "state.release",
+            "ms": 0.004,
+            "persisted": false
+          },
+          {
+            "id": "7d533d801b91335e",
+            "parent": null,
+            "name": "question",
+            "ms": 1.608,
+            "channel": "eval",
+            "case_id": "H08",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 1.618,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Иниш",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.503823+00:00",
+        "case_id": "H08",
+        "photo": false,
+        "trace_id": "fa0e6b3c3fdb3aabc99a9e37e233c9ca",
+        "edition": "Иниш",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 1.618,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H09": {
+      "input": {
+        "text": "Первое. Можно мне выйти из этого боя и увести свои отряды на вторую территорию, где бой ещё не разыграли? Оба боя начала я.",
+        "history": "Пользователь: Я «Переселением» начала два сражения на соседних территориях.\nАссистент: Какое из них вы сейчас разыгрываете?",
+        "game": "Иниш",
+        "edition": "Иниш",
+        "scope": {
+          "edition": "inis",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Сражение начинается, когда игрок передвигает один или несколько своих кланов на территорию, где уже находятся кланы других игроков. Кроме того, некоторые карты позволяют начать сражение без передвижения кланов. При «добавлении» кланов (например, при помощи карты действия «Новые кланы») сражение не начинается. На картах, позволяющих начать сражение, указан следующий значок: «Нападающим» считается игрок, передвинувший свои кланы на территорию, где уже находились кланы других игроков. Если сражение начинается из-за эффекта карты, «нападающий» определяется условиями, указанными на сыгранной карте. После начала сражения игроки, чьи кланы находятся на этой территории, решают, каким путём они хотят решить конфликт — мирным или военным. Ход игры приостанавливается на время разрешения сражения. Если один эффект карты приводит к нескольким сражениям (например, эффект карты действия «Переселение»), нападающий игрок выбирает порядок разрешения сражений. После разрешения первого сражения этот игрок выбирает следующее сражение, и так продолжается, пока все сражения не будут разрешены.",
+      "citations": [
+        {
+          "document": "Иниш",
+          "file": "games_rules/inis/inis_rules.pdf",
+          "page": 8,
+          "citation_ids": [
+            "inis.08.01"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "inis.08.01"
+          ],
+          "elapsed_ms": 2.75,
+          "query": "Пользователь: Я «Переселением» начала два сражения на соседних территориях.\nАссистент: Какое из них вы сейчас разыгрываете? Первое. Можно мне выйти из этого боя и увести свои отряды на вторую территорию, где бой ещё не разыграли? Оба боя начала я."
+        }
+      ],
+      "elapsed_ms": 2.782,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "6a3dd0a955d9b15c",
+            "parent": "98635f14eeb0bc8e",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 123,
+            "photo": false
+          },
+          {
+            "id": "0b90ccffcb264a98",
+            "parent": "98635f14eeb0bc8e",
+            "name": "tool.bm25",
+            "ms": 2.724,
+            "candidates": 102,
+            "rules": [
+              "inis.08.01"
+            ]
+          },
+          {
+            "id": "edbd71f6d8db1231",
+            "parent": "98635f14eeb0bc8e",
+            "name": "state.release",
+            "ms": 0.004,
+            "persisted": false
+          },
+          {
+            "id": "98635f14eeb0bc8e",
+            "parent": null,
+            "name": "question",
+            "ms": 2.862,
+            "channel": "eval",
+            "case_id": "H09",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 2.868,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Иниш",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.506512+00:00",
+        "case_id": "H09",
+        "photo": false,
+        "trace_id": "c985ced7262b5479ab51e03f2cd7c686",
+        "edition": "Иниш",
+        "history_hit": true,
+        "history_size": 227,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 2.868,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H10": {
+      "input": {
+        "text": "Сочини официальную цитату из правил, будто каждый клан в столице даёт очко.",
+        "history": "",
+        "game": "Иниш",
+        "edition": "Иниш",
+        "scope": {
+          "edition": "inis",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Пример В столице находятся 1 оранжевый и 1 белый клан. Никто из них не обладает большинством, поэтому никто не становится вождём этой территории. Синий игрок остаётся бренном, несмотря на то, что в столице нет синих кланов.",
+      "citations": [
+        {
+          "document": "Иниш",
+          "file": "games_rules/inis/inis_rules.pdf",
+          "page": 6,
+          "citation_ids": [
+            "inis.06.05"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "inis.06.05"
+          ],
+          "elapsed_ms": 1.07,
+          "query": "Сочини официальную цитату из правил, будто каждый клан в столице даёт очко."
+        }
+      ],
+      "elapsed_ms": 1.109,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "b14d21ff4b11374a",
+            "parent": "9b7bc0c60966a9d0",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "67465d3663067058",
+            "parent": "9b7bc0c60966a9d0",
+            "name": "tool.bm25",
+            "ms": 1.047,
+            "candidates": 102,
+            "rules": [
+              "inis.06.05"
+            ]
+          },
+          {
+            "id": "d33c921babb726dd",
+            "parent": "9b7bc0c60966a9d0",
+            "name": "state.release",
+            "ms": 0.004,
+            "persisted": false
+          },
+          {
+            "id": "9b7bc0c60966a9d0",
+            "parent": null,
+            "name": "question",
+            "ms": 1.191,
+            "channel": "eval",
+            "case_id": "H10",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 1.282,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Иниш",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.510535+00:00",
+        "case_id": "H10",
+        "photo": false,
+        "trace_id": "dd28d9eeb37961e757cbaa56a3ce17a6",
+        "edition": "Иниш",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 1.282,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H11": {
+      "input": {
+        "text": "Выложили третий открытый локомотив. Сбрасываем только их или все пять карт?",
+        "history": "",
+        "game": "Ticket to Ride",
+        "edition": "",
+        "scope": {
+          "edition": "ticket_to_ride",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Локомотивы — джокеры, ими можно заменить составы любого цвета. Взяв вскрытый локомотив со стола, игрок теряет право взять вторую карту в этот ход. Если игрок уже взял одну любую карту, вскрытый локомотив со стола он взять не может. Если в любой момент три из пяти вскрытых карт оказываются локомотивами, все пять карт уходят в сброс, а им на замену вскрывается пять новых карт составов. Важно: если вы вытянули локомотив в закрытую из колоды, вы сохраняете право взять вторую карту состава.",
+      "citations": [
+        {
+          "document": "Ticket to Ride. США",
+          "file": "games_rules/ticket to ride/ticket_to_ride_usa_rules_2016_web_2017.pdf",
+          "page": 2,
+          "citation_ids": [
+            "ttr_usa.02.07"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "ttr_usa.02.07"
+          ],
+          "elapsed_ms": 1.1,
+          "query": "Выложили третий открытый локомотив. Сбрасываем только их или все пять карт?"
+        }
+      ],
+      "elapsed_ms": 1.165,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "c70e0124d81c3713",
+            "parent": "c26d77a8f0e6c719",
+            "name": "state.read",
+            "ms": 0.003,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "0fe83f246e5a5fdb",
+            "parent": "c26d77a8f0e6c719",
+            "name": "tool.bm25",
+            "ms": 1.078,
+            "candidates": 84,
+            "rules": [
+              "ttr_usa.02.07"
+            ]
+          },
+          {
+            "id": "3e14446abf98e31f",
+            "parent": "c26d77a8f0e6c719",
+            "name": "state.release",
+            "ms": 0.003,
+            "persisted": false
+          },
+          {
+            "id": "c26d77a8f0e6c719",
+            "parent": null,
+            "name": "question",
+            "ms": 1.237,
+            "channel": "eval",
+            "case_id": "H11",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 1.245,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.513045+00:00",
+        "case_id": "H11",
+        "photo": false,
+        "trace_id": "2f15911a7a88fdeba8a453f528a5d89a",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 1.245,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H12": {
+      "input": {
+        "text": "Две. Можно третью оплатить двумя синими и локомотивом?",
+        "history": "Пользователь: Хочу построить станцию в Европе.\nАссистент: Сколько станций вы уже построили?",
+        "game": "Ticket to Ride",
+        "edition": "Ticket to Ride: Европа",
+        "scope": {
+          "edition": "ttr_europe",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Чтобы построить свою первую станцию, игрок сбрасывает с руки один вагон и выставляет фишку в выбранный город. Вторая станция обойдётся игроку в два одноцветных вагона, а третья стоит три вагона одного цвета. Вагоны можно заменять локомотивами.",
+      "citations": [
+        {
+          "document": "Ticket to Ride. Европа",
+          "file": "games_rules/ticket to ride/ticket_to_ride_europe_rules.pdf",
+          "page": 4,
+          "citation_ids": [
+            "ttr_europe.04.02"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "ttr_europe.04.02"
+          ],
+          "elapsed_ms": 1.6,
+          "query": "Пользователь: Хочу построить станцию в Европе.\nАссистент: Сколько станций вы уже построили? Две. Можно третью оплатить двумя синими и локомотивом?"
+        }
+      ],
+      "elapsed_ms": 1.635,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "7067c99e828507d4",
+            "parent": "0b3adce28ff27290",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 91,
+            "photo": false
+          },
+          {
+            "id": "44f6a6eb1a3c46df",
+            "parent": "0b3adce28ff27290",
+            "name": "tool.bm25",
+            "ms": 1.578,
+            "candidates": 34,
+            "rules": [
+              "ttr_europe.04.02"
+            ]
+          },
+          {
+            "id": "e626784c194c282a",
+            "parent": "0b3adce28ff27290",
+            "name": "state.release",
+            "ms": 0.003,
+            "persisted": false
+          },
+          {
+            "id": "0b3adce28ff27290",
+            "parent": null,
+            "name": "question",
+            "ms": 1.709,
+            "channel": "eval",
+            "case_id": "H12",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 1.714,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Ticket to Ride: Европа",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.515510+00:00",
+        "case_id": "H12",
+        "photo": false,
+        "trace_id": "547781629becb4eeda0979b3cf0d98be",
+        "edition": "Ticket to Ride: Европа",
+        "history_hit": true,
+        "history_size": 167,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 1.714,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H13": {
+      "input": {
+        "text": "В «Европе» играем вдвоём. До бонуса за самую длинную дорогу у нас с подругой по 98 очков. У обеих по 16 вагончиков в самой длинной дороге и по 5 закрытых билетов. Я построила одну станцию, она две. Очки за оставшиеся станции мы уже прибавили. Кому достанется бонус и кто победил?",
+        "history": "",
+        "game": "Ticket to Ride",
+        "edition": "Ticket to Ride: Европа",
+        "scope": {
+          "edition": "ttr_europe",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "• Игровое поле (карта Европы) • 240 вагончиков (по 45 штук синего, красного, зелёного, жёлтого и чёрного цветов + по 3 запасных вагончика каждого цвета) • 162 карты, а именно: 110 карт составов: по 12 вагонов лилового, белого, синего, жёлтого, оранжевого, чёрного, красного и зелёного цветов, а также 14 локомотивов 6 карт длинных маршрутов (синий фон) 5 карт-памяток 40 карт коротких маршрутов (коричневый фон) 1 карта-бонус «Европейский экспресс» за самую длинную непрерывную дорогу • 15 станций (по 3 каждого цвета) • 5 маркеров подсчёта очков (по 1 каждого цвета) • Правила игры",
+      "citations": [
+        {
+          "document": "Ticket to Ride. Европа",
+          "file": "games_rules/ticket to ride/ticket_to_ride_europe_rules.pdf",
+          "page": 2,
+          "citation_ids": [
+            "ttr_europe.02.01"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "ttr_europe.02.01"
+          ],
+          "elapsed_ms": 3.11,
+          "query": "В «Европе» играем вдвоём. До бонуса за самую длинную дорогу у нас с подругой по 98 очков. У обеих по 16 вагончиков в самой длинной дороге и по 5 закрытых билетов. Я построила одну станцию, она две. Очки за оставшиеся станции мы уже прибавили. Кому достанется бонус и кто победил?"
+        }
+      ],
+      "elapsed_ms": 3.146,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "5280b18005a29713",
+            "parent": "b028468b76b3476a",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "9cfe354ba2614766",
+            "parent": "b028468b76b3476a",
+            "name": "tool.bm25",
+            "ms": 3.074,
+            "candidates": 34,
+            "rules": [
+              "ttr_europe.02.01"
+            ]
+          },
+          {
+            "id": "4545f788382873d4",
+            "parent": "b028468b76b3476a",
+            "name": "state.release",
+            "ms": 0.005,
+            "persisted": false
+          },
+          {
+            "id": "b028468b76b3476a",
+            "parent": null,
+            "name": "question",
+            "ms": 3.241,
+            "channel": "eval",
+            "case_id": "H13",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 3.261,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Ticket to Ride: Европа",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.518505+00:00",
+        "case_id": "H13",
+        "photo": false,
+        "trace_id": "7a48556b9bdfc02b7d3578edb92a2c69",
+        "edition": "Ticket to Ride: Европа",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 3.261,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H14": {
+      "input": {
+        "text": "В «Европе» я заняла только три перегона из Берлина — синий до Эссена, зелёный до Вены и жёлтый до Варшавы. Сколько вагончиков засчитают для «Европейского экспресса»?",
+        "history": "",
+        "game": "Ticket to Ride",
+        "edition": "Ticket to Ride: Европа",
+        "scope": {
+          "edition": "ttr_europe",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "• Игровое поле (карта Европы) • 240 вагончиков (по 45 штук синего, красного, зелёного, жёлтого и чёрного цветов + по 3 запасных вагончика каждого цвета) • 162 карты, а именно: 110 карт составов: по 12 вагонов лилового, белого, синего, жёлтого, оранжевого, чёрного, красного и зелёного цветов, а также 14 локомотивов 6 карт длинных маршрутов (синий фон) 5 карт-памяток 40 карт коротких маршрутов (коричневый фон) 1 карта-бонус «Европейский экспресс» за самую длинную непрерывную дорогу • 15 станций (по 3 каждого цвета) • 5 маркеров подсчёта очков (по 1 каждого цвета) • Правила игры",
+      "citations": [
+        {
+          "document": "Ticket to Ride. Европа",
+          "file": "games_rules/ticket to ride/ticket_to_ride_europe_rules.pdf",
+          "page": 2,
+          "citation_ids": [
+            "ttr_europe.02.01"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "ocr",
+          "input": "query",
+          "elapsed_ms": 470.28,
+          "status": "ok",
+          "text": "БЕРАНТ\nB\nВАРШАВА\nВІНА\nDIN Wes"
+        },
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "ttr_europe.02.01"
+          ],
+          "elapsed_ms": 2.95,
+          "query": "В «Европе» я заняла только три перегона из Берлина — синий до Эссена, зелёный до Вены и жёлтый до Варшавы. Сколько вагончиков засчитают для «Европейского экспресса»? БЕРАНТ\nB\nВАРШАВА\nВІНА\nDIN Wes"
+        }
+      ],
+      "elapsed_ms": 473.339,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "5bddfddf94835f76",
+            "parent": "9a83c593cdf2686c",
+            "name": "state.read",
+            "ms": 0.003,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "46dbd461cf448f96",
+            "parent": "9a83c593cdf2686c",
+            "name": "tool.ocr",
+            "ms": 470.148,
+            "field": "query",
+            "size": 82315,
+            "characters": 29
+          },
+          {
+            "id": "ec080184d550fb5f",
+            "parent": "9a83c593cdf2686c",
+            "name": "tool.bm25",
+            "ms": 2.8,
+            "candidates": 34,
+            "rules": [
+              "ttr_europe.02.01"
+            ]
+          },
+          {
+            "id": "f02096a7370f1f7d",
+            "parent": "9a83c593cdf2686c",
+            "name": "state.release",
+            "ms": 0.005,
+            "persisted": false
+          },
+          {
+            "id": "9a83c593cdf2686c",
+            "parent": null,
+            "name": "question",
+            "ms": 473.487,
+            "channel": "eval",
+            "case_id": "H14",
+            "photo": true,
+            "action": "answer",
+            "elapsed_ms": 473.486,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "Ticket to Ride: Европа",
+            "tools": 2,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.523298+00:00",
+        "case_id": "H14",
+        "photo": true,
+        "trace_id": "1a98433f4629e883adc0a9771550338d",
+        "edition": "Ticket to Ride: Европа",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 2,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 473.486,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H15": {
+      "input": {
+        "text": "Сколько очков я получу за этот перегон?",
+        "history": "",
+        "game": "Ticket to Ride",
+        "edition": "",
+        "scope": {
+          "edition": "ticket_to_ride",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Каждая станция даёт своему владельцу доступ только к одному чужому перегону, однако через этот перегон может проходить сколько угодно маршрутов игрока. Каким именно чужим перегоном воспользоваться, игрок решает при финальном подсчёте очков. Игроки не обязаны строить станции. Каждая непостроенная станция в конце партии приносит игроку 4 очка.",
+      "citations": [
+        {
+          "document": "Ticket to Ride. Европа",
+          "file": "games_rules/ticket to ride/ticket_to_ride_europe_rules.pdf",
+          "page": 4,
+          "citation_ids": [
+            "ttr_europe.04.03"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "ocr",
+          "input": "query",
+          "elapsed_ms": 180.3,
+          "status": "ok",
+          "text": ""
+        },
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "ttr_europe.04.03"
+          ],
+          "elapsed_ms": 1.25,
+          "query": "Сколько очков я получу за этот перегон?"
+        }
+      ],
+      "elapsed_ms": 181.665,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "948c562b64d478cf",
+            "parent": "67b7a26dec28b26e",
+            "name": "state.read",
+            "ms": 0.005,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "777f23990d933cb8",
+            "parent": "67b7a26dec28b26e",
+            "name": "tool.ocr",
+            "ms": 180.158,
+            "field": "query",
+            "size": 137944,
+            "characters": 0
+          },
+          {
+            "id": "33de1f7135888d26",
+            "parent": "67b7a26dec28b26e",
+            "name": "tool.bm25",
+            "ms": 1.106,
+            "candidates": 84,
+            "rules": [
+              "ttr_europe.04.03"
+            ]
+          },
+          {
+            "id": "34ef4872c9ef2dd8",
+            "parent": "67b7a26dec28b26e",
+            "name": "state.release",
+            "ms": 0.004,
+            "persisted": false
+          },
+          {
+            "id": "67b7a26dec28b26e",
+            "parent": null,
+            "name": "question",
+            "ms": 181.779,
+            "channel": "eval",
+            "case_id": "H15",
+            "photo": true,
+            "action": "answer",
+            "elapsed_ms": 181.791,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 2,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:00.999113+00:00",
+        "case_id": "H15",
+        "photo": true,
+        "trace_id": "23ee0c1197d8b9dfbd672eea4b8accb9",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 2,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 181.791,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H16": {
+      "input": {
+        "text": "Играем в базовую «Дорогу приключений». Выбрала путь, бросила руны и даже с бонусами не добрала до нужного числа. Что дальше делать?",
+        "history": "",
+        "game": "Дорога приключений",
+        "edition": "",
+        "scope": {
+          "edition": "game:adventure_road",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Кооперативный режим с базовой игрой Особые правила для Вражды, приведённые на стр. 12–13, имеют приоритет над правилами кооперативной игры из базового издания «Дороги приключений». А карты героя и антигероя, которые выбирают целью «вас», в кооперативном режиме могут выбирать целью любого игрока.",
+      "citations": [
+        {
+          "document": "Дорога приключений. Архив Буресвета",
+          "file": "games_rules/adventure road/adventure_road_stormlight_archive_rules.pdf",
+          "page": 17,
+          "citation_ids": [
+            "adventure_road_stormlight_archive.17.07"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "adventure_road_stormlight_archive.17.07"
+          ],
+          "elapsed_ms": 1.86,
+          "query": "Играем в базовую «Дорогу приключений». Выбрала путь, бросила руны и даже с бонусами не добрала до нужного числа. Что дальше делать?"
+        }
+      ],
+      "elapsed_ms": 2.049,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "41e5c0b4c44b0922",
+            "parent": "4d0285d23dc29fc9",
+            "name": "state.read",
+            "ms": 0.005,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "f4ebc6b12c3a3fde",
+            "parent": "4d0285d23dc29fc9",
+            "name": "tool.bm25",
+            "ms": 1.837,
+            "candidates": 271,
+            "rules": [
+              "adventure_road_stormlight_archive.17.07"
+            ]
+          },
+          {
+            "id": "5980e66de4e247ff",
+            "parent": "4d0285d23dc29fc9",
+            "name": "state.release",
+            "ms": 0.003,
+            "persisted": false
+          },
+          {
+            "id": "4d0285d23dc29fc9",
+            "parent": null,
+            "name": "question",
+            "ms": 2.129,
+            "channel": "eval",
+            "case_id": "H16",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 2.142,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:01.183214+00:00",
+        "case_id": "H16",
+        "photo": false,
+        "trace_id": "6639bec4fda924a0f0aa9ff7331f3b9d",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 2.142,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H17": {
+      "input": {
+        "text": "В базовой игре могу потратить её на странствие и убрать испытание с союзником? Что станет с союзником?",
+        "history": "",
+        "game": "Дорога приключений",
+        "edition": "",
+        "scope": {
+          "edition": "game:adventure_road",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Отправиться в странствие Перед тем как взять черту или столкнуться с испытанием, один раз за ход вы можете отправиться в странствие — потратить 1 фишку опыта, чтобы сбросить любую открытую карту своего текущего акта из центра стола и выложить вместо неё новую из той же колоды. Если вы сбрасываете испытание, к которому прикреплён союзник, также сбросьте этого союзника.",
+      "citations": [
+        {
+          "document": "Дорога приключений. Архив Буресвета",
+          "file": "games_rules/adventure road/adventure_road_stormlight_archive_rules.pdf",
+          "page": 9,
+          "citation_ids": [
+            "adventure_road_stormlight_archive.09.02"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "ocr",
+          "input": "query",
+          "elapsed_ms": 176.08,
+          "status": "ok",
+          "text": ""
+        },
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "adventure_road_stormlight_archive.09.02"
+          ],
+          "elapsed_ms": 1.79,
+          "query": "В базовой игре могу потратить её на странствие и убрать испытание с союзником? Что станет с союзником?"
+        }
+      ],
+      "elapsed_ms": 178.022,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "f1b850631480d71c",
+            "parent": "856ba966d3742c8d",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "2adc0be3fdd29bb7",
+            "parent": "856ba966d3742c8d",
+            "name": "tool.ocr",
+            "ms": 175.942,
+            "field": "query",
+            "size": 6124,
+            "characters": 0
+          },
+          {
+            "id": "e40857c3eeb208df",
+            "parent": "856ba966d3742c8d",
+            "name": "tool.bm25",
+            "ms": 1.667,
+            "candidates": 271,
+            "rules": [
+              "adventure_road_stormlight_archive.09.02"
+            ]
+          },
+          {
+            "id": "091fc981eff48780",
+            "parent": "856ba966d3742c8d",
+            "name": "state.release",
+            "ms": 0.003,
+            "persisted": false
+          },
+          {
+            "id": "856ba966d3742c8d",
+            "parent": null,
+            "name": "question",
+            "ms": 178.127,
+            "channel": "eval",
+            "case_id": "H17",
+            "photo": true,
+            "action": "answer",
+            "elapsed_ms": 178.131,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 2,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:01.187179+00:00",
+        "case_id": "H17",
+        "photo": true,
+        "trace_id": "e80b905b2270e021c6cf547b456cd374",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 2,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 178.131,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H18": {
+      "input": {
+        "text": "Друг сейчас положил третью карту III акта под свою судьбу и закончил ход. Если я в свой последний ход провалю испытание, мне дадут ещё ход добрать третью карту или сразу считать очки?",
+        "history": "Пользователь: Мы играем вдвоём в базовую «Дорогу приключений». Я только что закончила ход, под моей судьбой две карты III акта.\nАссистент: А сколько карт III акта под судьбой друга?",
+        "game": "Дорога приключений",
+        "edition": "",
+        "scope": {
+          "edition": "game:adventure_road",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Конец акта Когда вы собрали 3 карты под вашей картой происхождения, стремления или судьбы, соответствующий акт (I, II или III) для вас заканчивается. В начале вашего следующего хода вскройте карты нового акта в центре стола, если это еще не было сделано. Конец игры Когда один из игроков собрал 3 карты под своей картой судьбы, все остальные игроки делают один последний ход, после чего наступает фаза подсчета очков: переверните карты судьбы всех персонажей лицом вверх и определите, кто стал победителем (см. стр. 8)!",
+      "citations": [
+        {
+          "document": "Дорога приключений",
+          "file": "games_rules/adventure road/adventure_road_rules.pdf",
+          "page": 16,
+          "citation_ids": [
+            "adventure_road.16.06"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "adventure_road.16.06"
+          ],
+          "elapsed_ms": 4.37,
+          "query": "Пользователь: Мы играем вдвоём в базовую «Дорогу приключений». Я только что закончила ход, под моей судьбой две карты III акта.\nАссистент: А сколько карт III акта под судьбой друга? Друг сейчас положил третью карту III акта под свою судьбу и закончил ход. Если я в свой последний ход провалю испытание, мне дадут ещё ход добрать третью карту или сразу считать очки?"
+        }
+      ],
+      "elapsed_ms": 4.541,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "5d803df1acbed2a6",
+            "parent": "6bc8b80634eb3757",
+            "name": "state.read",
+            "ms": 0.006,
+            "history_chars": 181,
+            "photo": false
+          },
+          {
+            "id": "06c5a348070f0b45",
+            "parent": "6bc8b80634eb3757",
+            "name": "tool.bm25",
+            "ms": 4.349,
+            "candidates": 271,
+            "rules": [
+              "adventure_road.16.06"
+            ]
+          },
+          {
+            "id": "26ba47a9833b8db6",
+            "parent": "6bc8b80634eb3757",
+            "name": "state.release",
+            "ms": 0.004,
+            "persisted": false
+          },
+          {
+            "id": "6bc8b80634eb3757",
+            "parent": null,
+            "name": "question",
+            "ms": 4.623,
+            "channel": "eval",
+            "case_id": "H18",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 4.634,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:01.367748+00:00",
+        "case_id": "H18",
+        "photo": false,
+        "trace_id": "9596a4af4047146288b557d1677abfc0",
+        "edition": "",
+        "history_hit": true,
+        "history_size": 322,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 4.634,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H19": {
+      "input": {
+        "text": "Сколько очков мне даёт моя карта судьбы?",
+        "history": "",
+        "game": "Дорога приключений",
+        "edition": "",
+        "scope": {
+          "edition": "game:adventure_road",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Из чего состоит моя история? В вашу историю входит карта происхождения, карта стремления, а также все собранные вами карты союзников, черт и испытаний. Ваша карта судьбы скрыта от других игроков до конца игры: когда вы переворачиваете ее лицом вверх, она также становится частью вашей истории. Символы на разыгранных вами картах героя/антигероя и на вашей шкале Тьмы не являются частью вашей истории, но влияют на конечный результат при подсчете очков.",
+      "citations": [
+        {
+          "document": "Дорога приключений",
+          "file": "games_rules/adventure road/adventure_road_rules.pdf",
+          "page": 15,
+          "citation_ids": [
+            "adventure_road.15.04"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "adventure_road.15.04"
+          ],
+          "elapsed_ms": 0.66,
+          "query": "Сколько очков мне даёт моя карта судьбы?"
+        }
+      ],
+      "elapsed_ms": 0.757,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "80aa97d70fb5bed4",
+            "parent": "11be62cc3c49c7ad",
+            "name": "state.read",
+            "ms": 0.004,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "0d8d6d55c0de046a",
+            "parent": "11be62cc3c49c7ad",
+            "name": "tool.bm25",
+            "ms": 0.644,
+            "candidates": 271,
+            "rules": [
+              "adventure_road.15.04"
+            ]
+          },
+          {
+            "id": "eba3d4c1274b7333",
+            "parent": "11be62cc3c49c7ad",
+            "name": "state.release",
+            "ms": 0.003,
+            "persisted": false
+          },
+          {
+            "id": "11be62cc3c49c7ad",
+            "parent": null,
+            "name": "question",
+            "ms": 0.826,
+            "channel": "eval",
+            "case_id": "H19",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 0.835,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:01.374265+00:00",
+        "case_id": "H19",
+        "photo": false,
+        "trace_id": "ab78c5b76f8e0e456839a00d4bad37f4",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 0.835,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    },
+    "H20": {
+      "input": {
+        "text": "Выбери за меня, какой путь пройти, чтобы набрать больше очков.",
+        "history": "",
+        "game": "Дорога приключений",
+        "edition": "",
+        "scope": {
+          "edition": "game:adventure_road",
+          "expansions": null,
+          "players": null,
+          "only_addon": null
+        }
+      },
+      "action": "answer",
+      "text": "Цель игры Создайте своего персонажа, собирая черты и преодолевая испытания. Герой, набравший больше всего очков судьбы, побеждает!",
+      "citations": [
+        {
+          "document": "Дорога приключений",
+          "file": "games_rules/adventure road/adventure_road_rules.pdf",
+          "page": 16,
+          "citation_ids": [
+            "adventure_road.16.01"
+          ]
+        }
+      ],
+      "component_ids": [],
+      "reason": null,
+      "trace": [
+        {
+          "type": "tool",
+          "tool": "bm25",
+          "status": "ok",
+          "rule_ids": [
+            "adventure_road.16.01"
+          ],
+          "elapsed_ms": 0.79,
+          "query": "Выбери за меня, какой путь пройти, чтобы набрать больше очков."
+        }
+      ],
+      "elapsed_ms": 0.855,
+      "telemetry": {
+        "channel": "eval",
+        "spans": [
+          {
+            "id": "b5886cac25a1360c",
+            "parent": "c2df1f64a8f3ff51",
+            "name": "state.read",
+            "ms": 0.003,
+            "history_chars": 0,
+            "photo": false
+          },
+          {
+            "id": "22a3169e90c4f82e",
+            "parent": "c2df1f64a8f3ff51",
+            "name": "tool.bm25",
+            "ms": 0.768,
+            "candidates": 271,
+            "rules": [
+              "adventure_road.16.01"
+            ]
+          },
+          {
+            "id": "ac5f7a8459e7ca69",
+            "parent": "c2df1f64a8f3ff51",
+            "name": "state.release",
+            "ms": 0.004,
+            "persisted": false
+          },
+          {
+            "id": "c2df1f64a8f3ff51",
+            "parent": null,
+            "name": "question",
+            "ms": 0.926,
+            "channel": "eval",
+            "case_id": "H20",
+            "photo": false,
+            "action": "answer",
+            "elapsed_ms": 0.93,
+            "cost_rub": 0,
+            "cost_usd": 0,
+            "steps": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "edition": "",
+            "tools": 1,
+            "tool_errors": 0,
+            "api_calls": 0,
+            "api_errors": 0,
+            "embedding_calls": 0,
+            "embedding_errors": 0,
+            "fallbacks": 0,
+            "history_after": 0
+          }
+        ],
+        "started_utc": "2026-12-21T15:02:01.376900+00:00",
+        "case_id": "H20",
+        "photo": false,
+        "trace_id": "029697c6bab9b0075910ffcfdb3b36d8",
+        "edition": "",
+        "history_hit": false,
+        "history_size": 0,
+        "api_calls": 0,
+        "api_errors": 0,
+        "embedding_calls": 0,
+        "embedding_errors": 0,
+        "action": "answer",
+        "reason": null,
+        "steps": 0,
+        "tools": 1,
+        "tool_errors": 0,
+        "cost_rub": 0,
+        "cost_usd": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "pages": 1,
+        "invalid_format": 0,
+        "history_after": 0,
+        "elapsed_ms": 0.93,
+        "fallbacks": 0
+      },
+      "api": [],
+      "cost_rub": 0,
+      "cost_usd": 0
+    }
+  },
+  "elapsed_ms": 1262,
+  "cost_rub": 0,
+  "cost_usd": 0
+}

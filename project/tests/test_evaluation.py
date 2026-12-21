@@ -55,7 +55,8 @@ def test_action_is_not_a_manual_grade():
     metrics = automatic(
         row, dict(result, action="answer", sources=[{"document_id": "inis", "page": 1}])
     )
-    assert metrics["M04"] == metrics["M01"] == metrics["M02"] == 0
+    assert metrics["M04"] == metrics["M01"] == metrics["M02_answered"] == 0
+    assert "M02" not in metrics
     metrics = automatic(dict(row, Expected_action="refuse", Allowed_actions='["refuse"]'), result)
     assert metrics["M05"] == 0 and "M01" not in metrics
 
@@ -126,6 +127,29 @@ def test_allowed_alternatives_are_explicit_and_never_relax_refusals():
         allowed_actions(dict(rows["023"], Expected_action="refuse"))
 
 
+def test_source_coverage_depends_on_the_reference_action():
+    from evaluation.judge import summarize
+
+    refs = visible_rows()
+    page = [{"document_id": "bloodlines", "page": 4}]
+    for action in ("answer", "refuse", "clarify", "error"):
+        result = {"action": action, "sources": page, "text": "Текст", "trace": []}
+        required = automatic(refs["001"], result, page)
+        assert required["M02"] == int(action == "answer")
+        for key in ("007", "040", "087"):
+            metrics = automatic(refs[key], result, page)
+            assert "M02" not in metrics
+            assert ("M02_answered" in metrics) == (action == "answer")
+
+    for path in (RUNS / "baseline.json", RUNS.parent / "improvement/rag.json"):
+        rows = report_data(path, current_rubric=True)["rows"]
+        metrics = summarize(rows, {})
+        assert metrics["M02"]["total"] == 59
+        assert metrics["M02_answered"]["total"] == sum(
+            r["result"]["action"] == "answer" for r in rows
+        )
+
+
 def test_source_alternatives_must_not_mix_pages():
     def page(doc, n):
         return {"document_id": doc, "page": n}
@@ -136,10 +160,74 @@ def test_source_alternatives_must_not_mix_pages():
 
     def score(pages):
         result = {"action": "answer", "sources": pages, "text": "Текст", "trace": []}
-        return automatic(row, result, first, alternatives=[second])["M02"]
+        return automatic(row, result, first, alternatives=[second])["M02_answered"]
 
     assert score(first) == score(second) == 1
     assert score([first[0], second[1]]) == score([first[0]]) == score([]) == 0
+
+
+def test_current_source_groups_are_complete_and_have_unique_judge_pages():
+    from evaluation.judge import reference_facts, reference_pages
+
+    pages = reference_pages()
+    rows = report_data(RUNS / "baseline.json", current_rubric=True)["rows"]
+    assert len(rows) == 100
+    for row in rows:
+        groups = [row["expected"], *row["alternatives"]]
+        keys = [{(p["document_id"], p["page"]) for p in group} for group in groups]
+        for i, group in enumerate(keys):
+            assert all(pages[key].strip() for key in group), row["id"]
+            assert not any(other <= group for j, other in enumerate(keys) if i != j), row["id"]
+        assert len(reference_facts(row, pages)["rules"]) == len(set.union(*keys))
+
+
+def test_current_rubric_accepts_equivalent_pages_but_requires_the_exception():
+    data = report_data(RUNS / "baseline.json", current_rubric=True)
+    rows = {r["id"]: r for r in data["rows"]}
+
+    def score(key, *sources):
+        row = rows[key]
+        result = dict(
+            row["result"],
+            action="answer",
+            sources=[{"document_id": doc, "page": page} for doc, page in sources],
+        )
+        metrics = automatic(row["ref"], result, row["expected"], alternatives=row["alternatives"])
+        return metrics["M02_answered"]
+
+    for page in (11, 20):
+        assert score("021", ("uprising", page), ("bloodlines", 5)) == 1
+        assert score("021", ("uprising", page), ("bloodlines", 12)) == 0
+    assert score("021", ("bloodlines", 5)) == 0
+    assert score("042", ("adventure_road", 15)) == 1
+    assert score("042", ("adventure_road_origins", 9)) == 1
+    assert score("042", ("adventure_road_origins", 22)) == 0
+    for base in (("ttr_europe", 3), ("ttr_usa", 2)):
+        assert score("075", base, ("ttr_netherlands", 2), ("ttr_netherlands", 3)) == 1
+        assert score("075", base, ("ttr_netherlands", 2)) == 0
+    assert score("012") == 0
+
+
+def test_archived_control_uses_its_own_rubric_and_accepts_explicit_rescoring(tmp_path):
+    path = RUNS.parent / "improvement/control_2/rag.json"
+    original = report_data(path)
+    updated = report_data(path, current_rubric=True)
+    assert original["dataset_sha256"] == original["rubric_sha256"] != updated["rubric_sha256"]
+    before = {r["id"]: r for r in original["rows"]}
+    after = {r["id"]: r for r in updated["rows"]}
+    assert [s["page"] for s in before["062"]["expected"]] == [4, 6]
+    for key, pages in (("051", [9, 11]), ("062", [4, 5, 6, 11])):
+        row = after[key]
+        groups = [row["expected"], *row["alternatives"]]
+        assert [[s["page"] for s in group] for group in groups] == [[p] for p in pages]
+
+    sample = json.loads(path.read_text())
+    sample["metadata"]["ids"].append("001")
+    sample["results"]["001"] = sample["results"].pop("051")
+    invalid = tmp_path / "outside-control.json"
+    invalid.write_text(json.dumps(sample))
+    with pytest.raises(ValueError, match="вне контрольной выборки"):
+        report_data(invalid)
 
 
 def test_new_rubric_keeps_original_photo_and_reuses_human_votes(tmp_path, monkeypatch):
@@ -184,7 +272,8 @@ def test_new_rubric_keeps_original_photo_and_reuses_human_votes(tmp_path, monkey
     assert by_id["003"]["ref"]["Image_paths"] != visible_rows()["003"]["Image_paths"]
     assert by_id["006"]["metrics"]["M02"] == 1
     assert by_id["023"]["metrics"]["M01"] is None
-    assert by_id["023"]["metrics"]["M02"] == 1
+    assert by_id["023"]["metrics"]["M02_answered"] == 1
+    assert "M02" not in by_id["023"]["metrics"]
     info = json.loads(messages(by_id["023"], reference_pages())[-1]["content"][-1]["text"])
     assert info["candidate_action"] == "answer"
     assert info["Expected_response"] == info["Answer_criteria"]

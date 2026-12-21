@@ -6,7 +6,9 @@ from time import perf_counter
 
 import httpx
 
+from domain.entities.dialog import CatalogExamples
 from domain.entities.errors import ProviderError
+from infrastructure.clients.context import check_context
 from infrastructure.config.settings import LEGACY_EMBEDDING, OPENAI_EMBEDDINGS, Settings
 from infrastructure.telemetry import span
 
@@ -82,6 +84,7 @@ class ModelClient:
 
     async def _post(self, path: str, body: dict) -> dict:
         if path in ("chat/completions", "responses"):
+            check_context(body)
             provider, url, key = (
                 "openai",
                 f"https://api.openai.com/v1/{path}",
@@ -126,6 +129,9 @@ class ModelClient:
             if not response.is_success:
                 code = response.status_code
                 call.status = f"http_{code}"
+                if code == 400 and b"context_length_exceeded" in response.content:
+                    call.status = "context_limit"
+                    raise ProviderError(call.status)
                 if code == 429 and b"insufficient_quota" in response.content:
                     call.status = "insufficient_quota"
                     raise ProviderError(call.status)
@@ -300,5 +306,7 @@ def _response_input(messages, outputs):
                     else {"type": "input_image", "image_url": p["image_url"]["url"]}
                     for p in content
                 ]
+                if isinstance(msg["content"], CatalogExamples):
+                    content = CatalogExamples(content)
             items.append({"role": role, "content": content})
     return items

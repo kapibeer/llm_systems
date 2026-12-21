@@ -7,11 +7,14 @@ import io
 import json
 
 from evaluation.calibrate import agent_agreement
-from evaluation.dashboard import quantile
+from evaluation.dashboard import attempt_paths, quantile
 from evaluation.dataset import CANARY, CONTROL, visible_rows
 from evaluation.judge import PROMPT, messages, print_metrics, reference_pages, select, summarize
 from evaluation.report import author_scores, author_totals, read_grades, report_data
 from infrastructure.config.settings import DATA, ROOT
+from usecases.agent import PHOTO_GUIDANCE
+from usecases.agent import PROMPT as AGENT_PROMPT
+from usecases.rag import PROMPT_V13, RAG_PROMPT, TextRag
 
 RUNS = ROOT / "evaluation/runs/kt4"
 
@@ -24,8 +27,21 @@ def check_files(meta):
             raise ValueError("Недопустимый путь к файлу базы")
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Файл изменился после прогона {path.name}")
-    if "prompt" in meta and (ROOT / "usecases/agent_prompt.txt").read_text() != meta["prompt"]:
+
+    expected = PROMPT_V13 if meta.get("agent_version") == 13 else AGENT_PROMPT
+    if meta.get("agent_version") in (14, 15):
+        expected = (ROOT / "usecases/agent_prompt_v14.txt").read_text()
+    if meta.get("system") == "text-rag":
+        expected = TextRag.prompt
+    elif meta.get("system") == "rag":
+        expected = RAG_PROMPT
+    elif meta.get("agent_version") == 14 and meta.get("prompt") == expected + "\n" + PHOTO_GUIDANCE:
+        # В первом эксперименте с фото инструкция была частью общего промпта.
+        expected += "\n" + PHOTO_GUIDANCE
+    if "prompt" in meta and expected != meta["prompt"]:
         raise ValueError("Промпт агента изменился после прогона")
+    if meta.get("agent_version") in (15, 16) and meta.get("photo_guidance") != PHOTO_GUIDANCE:
+        raise ValueError("Инструкция для фото изменилась после прогона")
 
 
 def checked_run(path, ids, reference=None):
@@ -50,14 +66,8 @@ def checked_run(path, ids, reference=None):
     history = run["metadata"].get("attempt_history")
     if history:
         latest = {}
-        for source in history["sources"]:
-            original = (path.parent / source["file"]).resolve()
-            if not original.is_relative_to(path.parent):
-                raise ValueError("Недопустимый путь к исходному прогону")
-            raw = original.read_bytes()
-            if hashlib.sha256(raw).hexdigest() != source["sha256"]:
-                raise ValueError(f"Нарушена целостность исходного прогона {source['file']}")
-            latest.update(json.loads(raw)["results"])
+        for original in attempt_paths(path):
+            latest.update(json.loads(original.read_text())["results"])
         if latest != run["results"]:
             raise ValueError(f"Результат не совпадает с последними попытками в {path}")
     return data
@@ -125,7 +135,8 @@ def scores_csv(rows, votes, judge):
                 result["action"],
                 judge.get(key, {}).get("M01"),
                 strict.get("M01"),
-                metrics.get("M02"),
+                # В архивном scores.csv КТ4 M02 считали по фактическим ответам.
+                metrics.get("M02_answered"),
                 metrics["M04"],
                 strict.get("M05"),
                 metrics.get("M06"),

@@ -15,6 +15,7 @@ from opentelemetry.sdk.trace import SpanProcessor, TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.trace import StatusCode
 
+from domain.entities.dialog import EVIDENCE_GAPS
 from infrastructure.config.settings import LOCAL
 
 _current = ContextVar("request", default=None)
@@ -93,11 +94,16 @@ def request(channel, **attrs):
                 record["elapsed_ms"] = round(
                     (perf_counter() - start) * 1000 + record.get("queued_ms", 0), 3
                 )
+                record["fallbacks"] = sum(s.get("fallback") == "bm25" for s in record["spans"])
                 if record.get("action") == "error":
                     root.set_status(StatusCode.ERROR)
                 for key in (
                     "action",
                     "reason",
+                    "gap",
+                    "refusal_explanation",
+                    "rules_seen",
+                    "search_status",
                     "elapsed_ms",
                     "cost_rub",
                     "cost_usd",
@@ -108,6 +114,11 @@ def request(channel, **attrs):
                     "edition",
                     "tools",
                     "tool_errors",
+                    "api_calls",
+                    "api_errors",
+                    "embedding_calls",
+                    "embedding_errors",
+                    "fallbacks",
                     "history_count",
                     "history_after",
                     "evicted",
@@ -165,12 +176,48 @@ PUBLIC_STEP_FIELDS = {
     "rule_ids",
     "symbol_ids",
     "prompt",
+    "gap",
 }
 
 
 def public_steps(trace):
     # Никаких аргументов инструмента, расшифровок фото и ответов модели в логах бота.
     return [{k: v for k, v in e.items() if k in PUBLIC_STEP_FIELDS} for e in trace]
+
+
+def api_fields(calls):
+    embeddings = [c for c in calls if c["kind"] == "embeddings"]
+    return {
+        "api_calls": len(calls),
+        "api_errors": sum(c["status"] != "ok" for c in calls),
+        "embedding_calls": len(embeddings),
+        "embedding_errors": sum(c["status"] != "ok" for c in embeddings),
+    }
+
+
+def refusal_fields(reason, trace):
+    """Only fixed labels and observed retrieval facts go to Telegram logs and OTLP."""
+    rules = {key for step in trace for key in step.get("rule_ids", ())}
+    tools = [step for step in trace if step["type"] == "tool"]
+    status = "hits" if rules else "not_run"
+    if tools and not rules:
+        status = "empty" if any(t["status"] == "ok" for t in tools) else "failed"
+    result = {"rules_seen": len(rules), "search_status": status}
+    if reason == "no_evidence":
+        last = trace[-1] if trace else {}
+        gap = last.get("gap")
+        result["gap"] = gap if gap in EVIDENCE_GAPS else "unspecified"
+        explanation = EVIDENCE_GAPS.get(gap, "Модель не указала, чего не хватило.")
+    else:
+        explanation = {
+            "strategy": "Запрос совета по выбору хода.",
+            "out_of_scope": "Запрос выходит за рамки официальных правил.",
+            "unrelated_image": "Модель сочла фото посторонним.",
+            "unsupported": "Игра или редакция отсутствует в базе.",
+            "no_match": "Поиск не нашёл подходящего фрагмента.",
+            "budget": "Исчерпан лимит шагов или вызовов инструментов.",
+        }.get(reason, "Причина отказа не указана.")
+    return {**result, "refusal_explanation": explanation}
 
 
 def result_fields(reply, calls):
@@ -182,6 +229,8 @@ def result_fields(reply, calls):
         return round(sum(numbers), 9) if None not in numbers else None
 
     return {
+        **api_fields([vars(c) for c in calls]),
+        **(refusal_fields(reply.reason, reply.trace) if reply.action == "refuse" else {}),
         "action": reply.action,
         "reason": reply.reason,
         "steps": len(models),
